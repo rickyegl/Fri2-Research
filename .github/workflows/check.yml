@@ -21,3 +21,22 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: python -m pip install "numpy>=1.22,<3"
       - run: bash scripts/check.sh
+  ros-humble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    container: ros:humble-ros-base-jammy
+    env:
+      ROS_LOCALHOST_ONLY: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install ROS message and image bridge dependencies
+        run: |
+          apt-get update -q
+          apt-get install -y --no-install-recommends python3-numpy ros-humble-control-msgs ros-humble-moveit-msgs ros-humble-nav2-msgs ros-humble-cv-bridge ros-humble-message-filters
+      - name: Check message compatibility without connecting to a robot
+        shell: bash
+        run: |
+          source /opt/ros/humble/setup.bash
+          python3 -m scripts.ros_check
