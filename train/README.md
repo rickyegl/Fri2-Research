@@ -1,4 +1,6 @@
-# L4 training handoff
+# Training handoff
+
+For the 50 Hz grip controller, see [v2 training and restart instructions](../docs/v2.md#colab-handoff). This uses a separate native CPU job.
 
 Start from a clean checkout of [Fri2-Research](https://github.com/rickyegl/Fri2-Research) on the machine that already has Colab access. The [official CLI](https://github.com/googlecolab/google-colab-cli) handles authentication. The runner uploads a small allowlist of training files and only the specified dataset. It allocates a fresh L4, downloads outputs to an ignored archive, then stops the session on exit. An interrupted network connection may require checking `colab sessions` and stopping an orphaned session.
 

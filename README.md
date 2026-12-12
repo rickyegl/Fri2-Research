@@ -2,6 +2,12 @@
 
 RoboCup@Home manipulation research for up to two UFACTORY xArm 6 arms and a Jetson AGX Xavier. The objective is verified, first-attempt placements per minute over complete tasks. The system counts misses and unfinished work.
 
+## Train the 50 Hz grip controller
+
+[Closed-loop PPO and Colab resumption](docs/v2.md) · [V2 pilot and contact diagnostics](https://github.com/rickyegl/Fri2-Research/tree/benchmarks/training/closed-loop-v2)
+
+V2 tests continuous grip and path corrections against the frozen v1 controller, a feedback-only variant and an open-jaw control. It uses native CPU physics and simulated sensors.
+
 ## Learn grasp corrections
 
 [Training, checkpoints and held-out evaluation](docs/grip.md) · [Colab training command](docs/grip.md#colab) · [Pilot benchmark](https://github.com/rickyegl/Fri2-Research/tree/benchmarks/training/grip-v1)

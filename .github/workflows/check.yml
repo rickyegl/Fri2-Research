@@ -71,7 +71,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install -r sim/requirements.txt
-      - run: python -m unittest -v tests.test_physics warpbench.checks.TestNative train.grip.checks
+      - run: python -m unittest -v tests.test_physics warpbench.checks.TestNative train.grip.checks train.v2.checks
       - name: Run paired contact benchmark and audit all 1000 attempts
         shell: bash
         run: |

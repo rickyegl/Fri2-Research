@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 bash -n train/colab.sh
+bash -n train/v2.sh
 python -m compileall -q homebot challenge train
 python -m unittest discover -v
 tmp=$(mktemp -d)
