@@ -4,6 +4,8 @@ Start from a clean checkout of [Fri2-Research](https://github.com/rickyegl/Fri2-
 
 For the dual-arm contact benchmark, follow the [Colab agent handoff](../docs/physics.md#colab-agent-handoff). It uses a separate simulation runner.
 
+For GPU simulation, use [the experimental L4 runner](../docs/warp.md#colab-agent). It downloads diagnostics before reporting a failed comparison.
+
 ## Infrastructure check
 
 ```bash
