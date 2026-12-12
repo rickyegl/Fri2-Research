@@ -1,0 +1,1000 @@
+{
+  "by_seed": {
+    "617034": {
+      "legacy": {
+        "prior": {
+          "n": 1000,
+          "placed": 678,
+          "lifts": 912,
+          "collisions": 49,
+          "both": 228,
+          "seconds": 2330.0,
+          "per_min": 17.459,
+          "gains": 0,
+          "losses": 0,
+          "outcomes": {
+            "success": 678,
+            "no_lift": 84,
+            "collision": 49,
+            "unstable_placement": 94,
+            "outside_target": 93,
+            "lost_grip": 2
+          },
+          "open_placements": 0,
+          "open_lifts": 0,
+          "controls": 0,
+          "suspect_successes": 0
+        },
+        "1080p": {
+          "n": 1000,
+          "placed": 692,
+          "lifts": 910,
+          "collisions": 44,
+          "both": 244,
+          "seconds": 2330.0,
+          "per_min": 17.82,
+          "gains": 40,
+          "losses": 26,
+          "outcomes": {
+            "success": 692,
+            "no_lift": 87,
+            "collision": 44,
+            "unstable_placement": 76,
+            "outside_target": 98,
+            "lost_grip": 3
+          },
+          "open_placements": 0,
+          "open_lifts": 1,
+          "controls": 1000,
+          "suspect_successes": 0,
+          "center_mm": [
+            1.426,
+            3.926
+          ],
+          "width_mm": [
+            0.422,
+            1.614
+          ],
+          "height_mm": [
+            0.348,
+            1.824
+          ]
+        },
+        "720p": {
+          "n": 1000,
+          "placed": 693,
+          "lifts": 908,
+          "collisions": 45,
+          "both": 241,
+          "seconds": 2330.0,
+          "per_min": 17.845,
+          "gains": 45,
+          "losses": 30,
+          "outcomes": {
+            "success": 693,
+            "no_lift": 88,
+            "unstable_placement": 77,
+            "collision": 45,
+            "outside_target": 94,
+            "lost_grip": 3
+          },
+          "open_placements": 0,
+          "open_lifts": 1,
+          "controls": 1000,
+          "suspect_successes": 0,
+          "center_mm": [
+            1.7,
+            4.096
+          ],
+          "width_mm": [
+            0.424,
+            2.877
+          ],
+          "height_mm": [
+            0.402,
+            2.882
+          ]
+        }
+      }
+    },
+    "995000": {
+      "v3": {
+        "prior": {
+          "n": 1000,
+          "placed": 786,
+          "lifts": 895,
+          "collisions": 2,
+          "both": 308,
+          "seconds": 2330.0,
+          "per_min": 20.24,
+          "gains": 0,
+          "losses": 0,
+          "outcomes": {
+            "success": 786,
+            "no_lift": 99,
+            "outside_target": 94,
+            "collision": 2,
+            "lost_grip": 4,
+            "unstable_placement": 15
+          },
+          "open_placements": 0,
+          "open_lifts": 0,
+          "controls": 0,
+          "suspect_successes": 0
+        },
+        "1080p": {
+          "n": 1000,
+          "placed": 791,
+          "lifts": 903,
+          "collisions": 2,
+          "both": 312,
+          "seconds": 2330.0,
+          "per_min": 20.369,
+          "gains": 21,
+          "losses": 16,
+          "outcomes": {
+            "success": 791,
+            "unstable_placement": 27,
+            "no_lift": 93,
+            "outside_target": 85,
+            "collision": 2,
+            "lost_grip": 2
+          },
+          "open_placements": 0,
+          "open_lifts": 1,
+          "controls": 1000,
+          "suspect_successes": 0,
+          "center_mm": [
+            1.446,
+            3.787
+          ],
+          "width_mm": [
+            0.43,
+            1.667
+          ],
+          "height_mm": [
+            0.338,
+            1.788
+          ]
+        },
+        "720p": {
+          "n": 1000,
+          "placed": 793,
+          "lifts": 903,
+          "collisions": 1,
+          "both": 315,
+          "seconds": 2330.0,
+          "per_min": 20.421,
+          "gains": 24,
+          "losses": 17,
+          "outcomes": {
+            "success": 793,
+            "outside_target": 87,
+            "no_lift": 94,
+            "unstable_placement": 23,
+            "lost_grip": 2,
+            "collision": 1
+          },
+          "open_placements": 0,
+          "open_lifts": 1,
+          "controls": 1000,
+          "suspect_successes": 0,
+          "center_mm": [
+            1.688,
+            3.961
+          ],
+          "width_mm": [
+            0.442,
+            2.947
+          ],
+          "height_mm": [
+            0.386,
+            3.109
+          ]
+        }
+      },
+      "v4": {
+        "prior": {
+          "n": 1000,
+          "placed": 899,
+          "lifts": 1000,
+          "collisions": 10,
+          "both": 411,
+          "seconds": 2550.93,
+          "per_min": 21.145,
+          "gains": 0,
+          "losses": 0,
+          "outcomes": {
+            "success": 899,
+            "unstable_placement": 33,
+            "outside_target": 58,
+            "collision": 10
+          },
+          "open_placements": 0,
+          "open_lifts": 0,
+          "controls": 0,
+          "suspect_successes": 0
+        },
+        "1080p": {
+          "n": 1000,
+          "placed": 894,
+          "lifts": 1000,
+          "collisions": 12,
+          "both": 408,
+          "seconds": 2552.984,
+          "per_min": 21.011,
+          "gains": 3,
+          "losses": 8,
+          "outcomes": {
+            "success": 894,
+            "outside_target": 74,
+            "unstable_placement": 20,
+            "collision": 12
+          },
+          "open_placements": 0,
+          "open_lifts": 0,
+          "controls": 1000,
+          "suspect_successes": 0,
+          "center_mm": [
+            1.446,
+            3.787
+          ],
+          "width_mm": [
+            0.43,
+            1.667
+          ],
+          "height_mm": [
+            0.338,
+            1.788
+          ]
+        },
+        "720p": {
+          "n": 1000,
+          "placed": 898,
+          "lifts": 1000,
+          "collisions": 6,
+          "both": 409,
+          "seconds": 2547.94,
+          "per_min": 21.146,
+          "gains": 6,
+          "losses": 7,
+          "outcomes": {
+            "success": 898,
+            "unstable_placement": 23,
+            "outside_target": 73,
+            "collision": 6
+          },
+          "open_placements": 0,
+          "open_lifts": 0,
+          "controls": 1000,
+          "suspect_successes": 0,
+          "center_mm": [
+            1.688,
+            3.961
+          ],
+          "width_mm": [
+            0.442,
+            2.947
+          ],
+          "height_mm": [
+            0.386,
+            3.109
+          ]
+        }
+      },
+      "v4_revised": {
+        "prior": {
+          "n": 1000,
+          "placed": 1000,
+          "lifts": 1000,
+          "collisions": 0,
+          "both": 500,
+          "seconds": 2550.93,
+          "per_min": 23.521,
+          "gains": 0,
+          "losses": 0,
+          "outcomes": {
+            "success": 1000
+          },
+          "open_placements": 0,
+          "open_lifts": 0,
+          "controls": 0,
+          "suspect_successes": 0
+        },
+        "1080p": {
+          "n": 1000,
+          "placed": 992,
+          "lifts": 1000,
+          "collisions": 0,
+          "both": 492,
+          "seconds": 2553.222,
+          "per_min": 23.312,
+          "gains": 0,
+          "losses": 8,
+          "outcomes": {
+            "success": 992,
+            "unstable_placement": 8
+          },
+          "open_placements": 0,
+          "open_lifts": 5,
+          "controls": 1000,
+          "suspect_successes": 1,
+          "center_mm": [
+            1.454,
+            3.749
+          ],
+          "width_mm": [
+            0.426,
+            1.539
+          ],
+          "height_mm": [
+            0.336,
+            1.732
+          ]
+        },
+        "720p": {
+          "n": 1000,
+          "placed": 992,
+          "lifts": 1000,
+          "collisions": 0,
+          "both": 492,
+          "seconds": 2548.002,
+          "per_min": 23.359,
+          "gains": 0,
+          "losses": 8,
+          "outcomes": {
+            "success": 992,
+            "unstable_placement": 8
+          },
+          "open_placements": 0,
+          "open_lifts": 3,
+          "controls": 1000,
+          "suspect_successes": 0,
+          "center_mm": [
+            1.685,
+            3.828
+          ],
+          "width_mm": [
+            0.446,
+            2.847
+          ],
+          "height_mm": [
+            0.4,
+            2.88
+          ]
+        }
+      }
+    },
+    "996000": {
+      "v3": {
+        "prior": {
+          "n": 1000,
+          "placed": 784,
+          "lifts": 896,
+          "collisions": 5,
+          "both": 300,
+          "seconds": 2330.0,
+          "per_min": 20.189,
+          "gains": 0,
+          "losses": 0,
+          "outcomes": {
+            "success": 784,
+            "outside_target": 101,
+            "no_lift": 96,
+            "unstable_placement": 11,
+            "collision": 5,
+            "lost_grip": 3
+          },
+          "open_placements": 0,
+          "open_lifts": 0,
+          "controls": 0,
+          "suspect_successes": 0
+        },
+        "1080p": {
+          "n": 1000,
+          "placed": 788,
+          "lifts": 904,
+          "collisions": 5,
+          "both": 303,
+          "seconds": 2330.0,
+          "per_min": 20.292,
+          "gains": 20,
+          "losses": 16,
+          "outcomes": {
+            "success": 788,
+            "outside_target": 90,
+            "no_lift": 93,
+            "unstable_placement": 23,
+            "collision": 5,
+            "lost_grip": 1
+          },
+          "open_placements": 0,
+          "open_lifts": 5,
+          "controls": 1000,
+          "suspect_successes": 0,
+          "center_mm": [
+            1.432,
+            3.967
+          ],
+          "width_mm": [
+            0.403,
+            1.778
+          ],
+          "height_mm": [
+            0.33,
+            1.89
+          ]
+        },
+        "720p": {
+          "n": 1000,
+          "placed": 785,
+          "lifts": 902,
+          "collisions": 6,
+          "both": 301,
+          "seconds": 2330.0,
+          "per_min": 20.215,
+          "gains": 17,
+          "losses": 16,
+          "outcomes": {
+            "success": 785,
+            "outside_target": 97,
+            "no_lift": 94,
+            "collision": 6,
+            "unstable_placement": 17,
+            "lost_grip": 1
+          },
+          "open_placements": 0,
+          "open_lifts": 3,
+          "controls": 1000,
+          "suspect_successes": 0,
+          "center_mm": [
+            1.695,
+            3.939
+          ],
+          "width_mm": [
+            0.46,
+            3.106
+          ],
+          "height_mm": [
+            0.397,
+            3.206
+          ]
+        }
+      },
+      "v4": {
+        "prior": {
+          "n": 1000,
+          "placed": 901,
+          "lifts": 1000,
+          "collisions": 6,
+          "both": 409,
+          "seconds": 2543.32,
+          "per_min": 21.256,
+          "gains": 0,
+          "losses": 0,
+          "outcomes": {
+            "success": 901,
+            "outside_target": 59,
+            "unstable_placement": 34,
+            "collision": 6
+          },
+          "open_placements": 0,
+          "open_lifts": 0,
+          "controls": 0,
+          "suspect_successes": 0
+        },
+        "1080p": {
+          "n": 1000,
+          "placed": 897,
+          "lifts": 1000,
+          "collisions": 8,
+          "both": 406,
+          "seconds": 2535.594,
+          "per_min": 21.226,
+          "gains": 2,
+          "losses": 6,
+          "outcomes": {
+            "success": 897,
+            "outside_target": 70,
+            "unstable_placement": 25,
+            "collision": 8
+          },
+          "open_placements": 0,
+          "open_lifts": 0,
+          "controls": 1000,
+          "suspect_successes": 0,
+          "center_mm": [
+            1.432,
+            3.967
+          ],
+          "width_mm": [
+            0.403,
+            1.778
+          ],
+          "height_mm": [
+            0.33,
+            1.89
+          ]
+        },
+        "720p": {
+          "n": 1000,
+          "placed": 898,
+          "lifts": 1000,
+          "collisions": 4,
+          "both": 405,
+          "seconds": 2535.434,
+          "per_min": 21.251,
+          "gains": 3,
+          "losses": 6,
+          "outcomes": {
+            "success": 898,
+            "outside_target": 70,
+            "unstable_placement": 28,
+            "collision": 4
+          },
+          "open_placements": 0,
+          "open_lifts": 0,
+          "controls": 1000,
+          "suspect_successes": 0,
+          "center_mm": [
+            1.695,
+            3.939
+          ],
+          "width_mm": [
+            0.46,
+            3.106
+          ],
+          "height_mm": [
+            0.397,
+            3.206
+          ]
+        }
+      },
+      "v4_revised": {
+        "prior": {
+          "n": 1000,
+          "placed": 1000,
+          "lifts": 1000,
+          "collisions": 0,
+          "both": 500,
+          "seconds": 2543.32,
+          "per_min": 23.591,
+          "gains": 0,
+          "losses": 0,
+          "outcomes": {
+            "success": 1000
+          },
+          "open_placements": 0,
+          "open_lifts": 0,
+          "controls": 0,
+          "suspect_successes": 0
+        },
+        "1080p": {
+          "n": 1000,
+          "placed": 993,
+          "lifts": 1000,
+          "collisions": 0,
+          "both": 493,
+          "seconds": 2535.536,
+          "per_min": 23.498,
+          "gains": 0,
+          "losses": 7,
+          "outcomes": {
+            "success": 993,
+            "unstable_placement": 7
+          },
+          "open_placements": 1,
+          "open_lifts": 4,
+          "controls": 1000,
+          "suspect_successes": 1,
+          "center_mm": [
+            1.436,
+            3.871
+          ],
+          "width_mm": [
+            0.408,
+            1.682
+          ],
+          "height_mm": [
+            0.336,
+            1.802
+          ]
+        },
+        "720p": {
+          "n": 1000,
+          "placed": 995,
+          "lifts": 1000,
+          "collisions": 0,
+          "both": 495,
+          "seconds": 2535.396,
+          "per_min": 23.547,
+          "gains": 0,
+          "losses": 5,
+          "outcomes": {
+            "success": 995,
+            "unstable_placement": 5
+          },
+          "open_placements": 0,
+          "open_lifts": 3,
+          "controls": 1000,
+          "suspect_successes": 2,
+          "center_mm": [
+            1.693,
+            3.838
+          ],
+          "width_mm": [
+            0.443,
+            3.042
+          ],
+          "height_mm": [
+            0.384,
+            2.932
+          ]
+        }
+      }
+    }
+  },
+  "aggregate": {
+    "legacy": {
+      "prior": {
+        "n": 1000,
+        "placed": 678,
+        "lifts": 912,
+        "collisions": 49,
+        "both": 228,
+        "seconds": 2330.0,
+        "per_min": 17.459,
+        "gains": 0,
+        "losses": 0,
+        "outcomes": {
+          "success": 678,
+          "no_lift": 84,
+          "collision": 49,
+          "unstable_placement": 94,
+          "outside_target": 93,
+          "lost_grip": 2
+        },
+        "open_placements": 0,
+        "open_lifts": 0,
+        "controls": 0,
+        "suspect_successes": 0
+      },
+      "1080p": {
+        "n": 1000,
+        "placed": 692,
+        "lifts": 910,
+        "collisions": 44,
+        "both": 244,
+        "seconds": 2330.0,
+        "per_min": 17.82,
+        "gains": 40,
+        "losses": 26,
+        "outcomes": {
+          "success": 692,
+          "no_lift": 87,
+          "collision": 44,
+          "unstable_placement": 76,
+          "outside_target": 98,
+          "lost_grip": 3
+        },
+        "open_placements": 0,
+        "open_lifts": 1,
+        "controls": 1000,
+        "suspect_successes": 0,
+        "center_mm": [
+          1.426,
+          3.926
+        ],
+        "width_mm": [
+          0.422,
+          1.614
+        ],
+        "height_mm": [
+          0.348,
+          1.824
+        ]
+      },
+      "720p": {
+        "n": 1000,
+        "placed": 693,
+        "lifts": 908,
+        "collisions": 45,
+        "both": 241,
+        "seconds": 2330.0,
+        "per_min": 17.845,
+        "gains": 45,
+        "losses": 30,
+        "outcomes": {
+          "success": 693,
+          "no_lift": 88,
+          "unstable_placement": 77,
+          "collision": 45,
+          "outside_target": 94,
+          "lost_grip": 3
+        },
+        "open_placements": 0,
+        "open_lifts": 1,
+        "controls": 1000,
+        "suspect_successes": 0,
+        "center_mm": [
+          1.7,
+          4.096
+        ],
+        "width_mm": [
+          0.424,
+          2.877
+        ],
+        "height_mm": [
+          0.402,
+          2.882
+        ]
+      }
+    },
+    "v3": {
+      "prior": {
+        "n": 2000,
+        "placed": 1570,
+        "lifts": 1791,
+        "collisions": 7,
+        "both": 608,
+        "seconds": 4660.0,
+        "per_min": 20.215,
+        "gains": 0,
+        "losses": 0,
+        "outcomes": {
+          "success": 1570,
+          "no_lift": 195,
+          "outside_target": 195,
+          "collision": 7,
+          "lost_grip": 7,
+          "unstable_placement": 26
+        },
+        "open_placements": 0,
+        "open_lifts": 0,
+        "controls": 0,
+        "suspect_successes": 0
+      },
+      "1080p": {
+        "n": 2000,
+        "placed": 1579,
+        "lifts": 1807,
+        "collisions": 7,
+        "both": 615,
+        "seconds": 4660.0,
+        "per_min": 20.33,
+        "gains": 41,
+        "losses": 32,
+        "outcomes": {
+          "success": 1579,
+          "unstable_placement": 50,
+          "no_lift": 186,
+          "outside_target": 175,
+          "collision": 7,
+          "lost_grip": 3
+        },
+        "open_placements": 0,
+        "open_lifts": 6,
+        "controls": 2000,
+        "suspect_successes": 0,
+        "center_mm": [
+          1.437,
+          3.894
+        ],
+        "width_mm": [
+          0.421,
+          1.723
+        ],
+        "height_mm": [
+          0.334,
+          1.875
+        ]
+      },
+      "720p": {
+        "n": 2000,
+        "placed": 1578,
+        "lifts": 1805,
+        "collisions": 7,
+        "both": 616,
+        "seconds": 4660.0,
+        "per_min": 20.318,
+        "gains": 41,
+        "losses": 33,
+        "outcomes": {
+          "success": 1578,
+          "outside_target": 184,
+          "no_lift": 188,
+          "unstable_placement": 40,
+          "lost_grip": 3,
+          "collision": 7
+        },
+        "open_placements": 0,
+        "open_lifts": 4,
+        "controls": 2000,
+        "suspect_successes": 0,
+        "center_mm": [
+          1.693,
+          3.953
+        ],
+        "width_mm": [
+          0.448,
+          3.042
+        ],
+        "height_mm": [
+          0.394,
+          3.146
+        ]
+      }
+    },
+    "v4": {
+      "prior": {
+        "n": 2000,
+        "placed": 1800,
+        "lifts": 2000,
+        "collisions": 16,
+        "both": 820,
+        "seconds": 5094.25,
+        "per_min": 21.2,
+        "gains": 0,
+        "losses": 0,
+        "outcomes": {
+          "success": 1800,
+          "unstable_placement": 67,
+          "outside_target": 117,
+          "collision": 16
+        },
+        "open_placements": 0,
+        "open_lifts": 0,
+        "controls": 0,
+        "suspect_successes": 0
+      },
+      "1080p": {
+        "n": 2000,
+        "placed": 1791,
+        "lifts": 2000,
+        "collisions": 20,
+        "both": 814,
+        "seconds": 5088.578,
+        "per_min": 21.118,
+        "gains": 5,
+        "losses": 14,
+        "outcomes": {
+          "success": 1791,
+          "outside_target": 144,
+          "unstable_placement": 45,
+          "collision": 20
+        },
+        "open_placements": 0,
+        "open_lifts": 0,
+        "controls": 2000,
+        "suspect_successes": 0,
+        "center_mm": [
+          1.437,
+          3.894
+        ],
+        "width_mm": [
+          0.421,
+          1.723
+        ],
+        "height_mm": [
+          0.334,
+          1.875
+        ]
+      },
+      "720p": {
+        "n": 2000,
+        "placed": 1796,
+        "lifts": 2000,
+        "collisions": 10,
+        "both": 814,
+        "seconds": 5083.374,
+        "per_min": 21.199,
+        "gains": 9,
+        "losses": 13,
+        "outcomes": {
+          "success": 1796,
+          "unstable_placement": 51,
+          "outside_target": 143,
+          "collision": 10
+        },
+        "open_placements": 0,
+        "open_lifts": 0,
+        "controls": 2000,
+        "suspect_successes": 0,
+        "center_mm": [
+          1.693,
+          3.953
+        ],
+        "width_mm": [
+          0.448,
+          3.042
+        ],
+        "height_mm": [
+          0.394,
+          3.146
+        ]
+      }
+    },
+    "v4_revised": {
+      "prior": {
+        "n": 2000,
+        "placed": 2000,
+        "lifts": 2000,
+        "collisions": 0,
+        "both": 1000,
+        "seconds": 5094.25,
+        "per_min": 23.556,
+        "gains": 0,
+        "losses": 0,
+        "outcomes": {
+          "success": 2000
+        },
+        "open_placements": 0,
+        "open_lifts": 0,
+        "controls": 0,
+        "suspect_successes": 0
+      },
+      "1080p": {
+        "n": 2000,
+        "placed": 1985,
+        "lifts": 2000,
+        "collisions": 0,
+        "both": 985,
+        "seconds": 5088.758,
+        "per_min": 23.405,
+        "gains": 0,
+        "losses": 15,
+        "outcomes": {
+          "success": 1985,
+          "unstable_placement": 15
+        },
+        "open_placements": 1,
+        "open_lifts": 9,
+        "controls": 2000,
+        "suspect_successes": 2,
+        "center_mm": [
+          1.446,
+          3.81
+        ],
+        "width_mm": [
+          0.421,
+          1.64
+        ],
+        "height_mm": [
+          0.336,
+          1.757
+        ]
+      },
+      "720p": {
+        "n": 2000,
+        "placed": 1987,
+        "lifts": 2000,
+        "collisions": 0,
+        "both": 987,
+        "seconds": 5083.398,
+        "per_min": 23.453,
+        "gains": 0,
+        "losses": 13,
+        "outcomes": {
+          "success": 1987,
+          "unstable_placement": 13
+        },
+        "open_placements": 0,
+        "open_lifts": 6,
+        "controls": 2000,
+        "suspect_successes": 2,
+        "center_mm": [
+          1.688,
+          3.832
+        ],
+        "width_mm": [
+          0.444,
+          2.912
+        ],
+        "height_mm": [
+          0.394,
+          2.919
+        ]
+      }
+    }
+  }
+}
