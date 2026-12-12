@@ -111,7 +111,10 @@ def schedule(items,seed,index,base,opened=False,dispatch=True,*,observations=Non
     # Check spare jaw travel along the estimated closing axis.
     direct = r.kind in ('fruit','box','fold','can')
     spare = GAP['R']-r.size[0]
-    cross_first = guard and direct and spare<.004
+    # On nearly round fruit the minor axis is weakly constrained. Reserve
+    # 3 mm on each side before preferring the narrower hand.
+    round_fruit = r.kind=='fruit' and r.size[1]/r.size[0]<1.03
+    cross_first = guard and direct and spare<(.006 if round_fruit else .004)
     wide = r.kind in ('fold','can') and r.size[0] > GAP['R']-.009
     can_parallel = not wide and all(it.name!='plate' for it in items)
     def parallel():

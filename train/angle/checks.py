@@ -11,7 +11,9 @@ from train.v4.geometry import model
 from train.v4.plan import schedule
 from warpbench.native import compile_trace
 from .fit import observations
-from .bench import evaluate
+from .bench import evaluate, run
+from train.v4.world import execute
+from sim.scene import DT
 from .report import compare
 
 
@@ -62,6 +64,24 @@ class Angle(unittest.TestCase):
                         self.assertNotEqual(row['open_outcome'],'success')
                         if key==(996000,127) and row['arm']=='R':
                             self.assertEqual(row['strategy'],'clamp')
+
+    def test_overlap_keeps_control_and_route(self):
+        seed,i = 998000,449
+        items = [sample(seed,i,s) for s in SIDES]
+        m = model(items,True)
+        obs = observations(items,clouds(m,seed,i,'1080p'))[1]
+        with tempfile.TemporaryDirectory() as tmp:
+            lib = compile_trace(tmp)
+            for opened in (False,True):
+                moves = schedule(items,seed,i,BASE,opened,observations=obs,guard=True)
+                self.assertEqual(moves[0].strategy,'cross')
+                ref = execute(lib,m,items,moves,seed,i,False)
+                result = run(lib,m,items,obs,seed,i,True,opened)
+                for a,b in zip(ref,result):
+                    self.assertEqual(a['world_steps']-b['world_steps'],round(.20/DT))
+                    self.assertEqual(a['strategy'],b['strategy'])
+                    self.assertEqual(b['success'],not opened)
+                    self.assertEqual(b['sustained_lift'],not opened)
 
     def test_gates(self):
         base = dict(seed='1',scene='0',name='cube',mode='720p',ticks='1000',

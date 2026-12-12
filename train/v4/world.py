@@ -81,7 +81,7 @@ def approach(m,path,clock,move,items):
     return out
 
 
-def execute(lib,m,items,moves,seed,index,fast=False,compensate=True):
+def execute(lib,m,items,moves,seed,index,fast=False,compensate=True,*,overlap=False):
     clock = CLOCK if fast else PHASE
     if any(sum(bool(move.owners[j]) for move in moves)!=1 for j in range(2)):
         raise ValueError('expected one assignment per item')
@@ -107,12 +107,23 @@ def execute(lib,m,items,moves,seed,index,fast=False,compensate=True):
         return t
 
     for k,move in enumerate(moves):
-        if k:
-            apply(bridge(moves[k-1].path[-1],move.path[0]),None)
         path = retime(move.path) if fast else move.path
         if compensate:
             path = approach(m,path,clock,move,items)
-        trace = apply(path,move)
+        if k+1<len(moves):
+            transition = bridge(move.path[-1],moves[k+1].path[0])
+            # After retreat, observe the object during the first 200 ms of
+            # unloaded travel. All bridge contacts use the stricter empty-hand
+            # mapping. Keep the entire scoring window and the full bridge.
+            n = round(.20/DT) if overlap else 0
+            if n and (n>len(transition) or not (clock[-n:]=='rest').all()):
+                raise ValueError('overlap outside rest or bridge')
+            trace = apply(path[:len(path)-n],move)
+            travel = apply(transition,None)
+            if n:
+                trace = np.concatenate((trace,travel[:n]))
+        else:
+            trace = apply(path,move)
         flags = trace[:,:,4].astype(int)
         for j,who in enumerate(move.owners):
             if not who:

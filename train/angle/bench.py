@@ -16,7 +16,7 @@ from train.v4.world import execute
 from warpbench.native import compile_trace
 from .fit import observations
 
-SEEDS = (995000,996000,997000,998000)
+SEEDS = (995000,996000,997000,998000,999000)
 MODES = ('1080p','720p')
 
 
@@ -24,7 +24,7 @@ def run(lib,m,items,obs,seed,i,guard,opened):
     if any(it is None for it in obs):
         return None
     moves = schedule(items,seed,i,BASE,opened,observations=obs,guard=guard)
-    return execute(lib,m,items,moves,seed,i,items[1].kind!='fruit')
+    return execute(lib,m,items,moves,seed,i,items[1].kind!='fruit',overlap=guard)
 
 
 def evaluate(key,lib,reader=clouds):
