@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "synthetic": true,
+  "workload_sha256": "fb6bc3bb4c4ac6a8a05b2a19cae38696133f78ae37a85b985284453e2ef74e08",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "arch": "x86_64",
+    "os": "Linux"
+  },
+  "courses": {
+    "1": {
+      "planned_s": 487,
+      "elapsed_s": 421.0,
+      "stop": "deadline exceeded",
+      "correct_transfers": 12,
+      "completed_per_minute": 1.71,
+      "failed_or_duplicate_attempts": [],
+      "missing": [
+        "open_milk",
+        "pour_cereal",
+        "pour_milk"
+      ],
+      "clean_complete": false,
+      "clean_rate": 0,
+      "max_score_reported": false
+    },
+    "2": {
+      "planned_s": 421,
+      "elapsed_s": 421.0,
+      "stop": "deadline exceeded",
+      "correct_transfers": 12,
+      "completed_per_minute": 1.71,
+      "failed_or_duplicate_attempts": [],
+      "missing": [],
+      "clean_complete": false,
+      "clean_rate": 0,
+      "max_score_reported": false
+    }
+  },
+  "replay_cases": {
+    "none": {
+      "ok": true,
+      "closed": true,
+      "halted": false,
+      "last_stage": "retreat",
+      "error": null
+    },
+    "stale": {
+      "ok": false,
+      "closed": false,
+      "halted": true,
+      "last_stage": null,
+      "error": "stale or future observation"
+    },
+    "moved": {
+      "ok": false,
+      "closed": false,
+      "halted": true,
+      "last_stage": "approach",
+      "error": "target moved"
+    },
+    "blocked": {
+      "ok": false,
+      "closed": false,
+      "halted": true,
+      "last_stage": null,
+      "error": "no feasible complete path"
+    },
+    "slip": {
+      "ok": false,
+      "closed": true,
+      "halted": true,
+      "last_stage": "probe",
+      "error": "unstable grasp"
+    },
+    "wrong": {
+      "ok": false,
+      "closed": true,
+      "halted": true,
+      "last_stage": "retreat",
+      "error": "unverified destination"
+    }
+  },
+  "cpu": {
+    "propose": {
+      "samples": 100,
+      "p50_ms": 0.2626,
+      "p95_ms": 0.2843
+    },
+    "replay": {
+      "samples": 100,
+      "p50_ms": 1.105,
+      "p95_ms": 1.177
+    },
+    "plan_single": {
+      "samples": 100,
+      "p50_ms": 2.7338,
+      "p95_ms": 3.6026
+    },
+    "plan_paired": {
+      "samples": 100,
+      "p50_ms": 3.0576,
+      "p95_ms": 3.9679
+    }
+  },
+  "source": "f3ecdbcd6cf4e76db3e88d26bdee093b11aa95b4",
+  "timestamp": "2026-12-12T09:38:32+00:00"
+}
