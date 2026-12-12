@@ -1,0 +1,117 @@
+{
+  "source": "b207b415fab4f9f7d41883e33d3652878c2f1f22",
+  "run_label": "development",
+  "config": {
+    "fingerprint": "66673cbbd40e4b309bc7ad2c447951ceff3bd5bb27cbb7edc8cccd5838b11044",
+    "worlds": 60,
+    "init": 378,
+    "seed": 930000,
+    "parameters": 248645,
+    "baseline_sha256": "0c4063c091b7f4848ca52d5e37647a2a52e44666a8491331bb7d9f00a120f391"
+  },
+  "steps": 10065600,
+  "actions": 1477440,
+  "update_seconds": 330.937,
+  "checkpoint_sha256": "7260c3a9c9d4ac335e69f4a1a0d3b37afa793f8eb263177934c8800a0dac54b4",
+  "actor_sha256": "c2d915816b985702e6e6e3ec33ba616a6a4127311adf6dfc882be979e3f6926c",
+  "actor_parameters": 124804,
+  "contexts": [
+    [
+      "hand_towel",
+      "R"
+    ],
+    [
+      "peach",
+      "L"
+    ],
+    [
+      "mangostane",
+      "L"
+    ],
+    [
+      "soju",
+      "L"
+    ]
+  ],
+  "validation": {
+    "base": {
+      "overall": {
+        "attempts": 1800,
+        "successes": 1274,
+        "success_fraction": 0.7077777777777777,
+        "sustained_lifts": 1624,
+        "collisions": 55,
+        "early_touches": 221,
+        "outcomes": {
+          "collision": 55,
+          "lost_grip": 8,
+          "no_lift": 159,
+          "outside_target": 176,
+          "success": 1274,
+          "unstable_placement": 128
+        }
+      },
+      "trials_sha256": "79f3b4c8763166ab476eead03d7fe72aac79340c0063463233feff607c8ffc23",
+      "both": 455,
+      "rate": 18.226037195994273
+    },
+    "raw": {
+      "overall": {
+        "attempts": 1800,
+        "successes": 1331,
+        "success_fraction": 0.7394444444444445,
+        "sustained_lifts": 1636,
+        "collisions": 16,
+        "early_touches": 175,
+        "outcomes": {
+          "collision": 16,
+          "lost_grip": 6,
+          "no_lift": 153,
+          "outside_target": 174,
+          "success": 1331,
+          "unstable_placement": 120
+        }
+      },
+      "trials_sha256": "d9c8951ccf050439fd83e608f53ab4156e99db4caecbe44d2993af1ee3b94410",
+      "both": 490,
+      "rate": 19.0414878397711,
+      "comparison": {
+        "gained": 87,
+        "lost": 30,
+        "events": {
+          "new_drop": 9,
+          "lost_placement": 30,
+          "lost_lift": 12,
+          "new_collision": 1,
+          "new_early_contact": 2
+        }
+      }
+    },
+    "final": {
+      "overall": {
+        "attempts": 1800,
+        "successes": 1289,
+        "success_fraction": 0.7161111111111111,
+        "sustained_lifts": 1628,
+        "collisions": 55,
+        "early_touches": 216,
+        "outcomes": {
+          "collision": 55,
+          "lost_grip": 8,
+          "no_lift": 155,
+          "outside_target": 176,
+          "success": 1289,
+          "unstable_placement": 117
+        }
+      },
+      "trials_sha256": "5bcc79e9a23dcce442d379eaca0742943727eac54ae2d7582b20714ff7e42b90",
+      "both": 466,
+      "rate": 18.440629470672388,
+      "comparison": {
+        "gained": 15,
+        "lost": 0,
+        "events": {}
+      }
+    }
+  }
+}

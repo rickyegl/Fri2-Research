@@ -1,0 +1,339 @@
+{
+  "seed": 617037,
+  "attempts": 1000,
+  "gained": 7,
+  "lost": 0,
+  "delta_percentage_points": 0.7000000000000001,
+  "block_interval_pp": [
+    0.3125,
+    1.1458333333333335
+  ],
+  "interval_attempts": 960,
+  "regressions": [],
+  "open_placements": 0,
+  "no_regression": true,
+  "improvement_without_regression": true,
+  "zero_misses": false,
+  "reference": {
+    "attempts": 1000,
+    "successes": 697,
+    "success_fraction": 0.697,
+    "sustained_lifts": 894,
+    "collisions": 31,
+    "early_touches": 117,
+    "outcomes": {
+      "collision": 31,
+      "lost_grip": 2,
+      "no_lift": 101,
+      "outside_target": 98,
+      "success": 697,
+      "unstable_placement": 71
+    }
+  },
+  "policy": {
+    "attempts": 1000,
+    "successes": 704,
+    "success_fraction": 0.704,
+    "sustained_lifts": 895,
+    "collisions": 31,
+    "early_touches": 116,
+    "outcomes": {
+      "collision": 31,
+      "lost_grip": 2,
+      "no_lift": 100,
+      "outside_target": 98,
+      "success": 704,
+      "unstable_placement": 65
+    }
+  },
+  "paired_success": [
+    235,
+    239
+  ],
+  "placements_per_sim_minute": [
+    17.948497854077253,
+    18.128755364806864
+  ],
+  "by_arm": {
+    "L": [
+      390,
+      396
+    ],
+    "R": [
+      307,
+      308
+    ]
+  },
+  "by_object": {
+    "white_shirt": [
+      18,
+      18,
+      33
+    ],
+    "grey_shirt": [
+      25,
+      25,
+      34
+    ],
+    "blue_shirt": [
+      16,
+      16,
+      32
+    ],
+    "black_shirt": [
+      23,
+      23,
+      33
+    ],
+    "hand_towel": [
+      32,
+      33,
+      34
+    ],
+    "rubiks_cube": [
+      34,
+      34,
+      34
+    ],
+    "pringles": [
+      16,
+      16,
+      32
+    ],
+    "seaweed": [
+      33,
+      33,
+      33
+    ],
+    "apple": [
+      24,
+      24,
+      33
+    ],
+    "peach": [
+      26,
+      30,
+      33
+    ],
+    "mangostane": [
+      33,
+      34,
+      34
+    ],
+    "lemon": [
+      0,
+      0,
+      33
+    ],
+    "yellow_bellpepper": [
+      0,
+      0,
+      34
+    ],
+    "red_bellpepper": [
+      0,
+      0,
+      34
+    ],
+    "instant_noodles": [
+      12,
+      12,
+      33
+    ],
+    "cornflakes": [
+      33,
+      33,
+      33
+    ],
+    "coke": [
+      32,
+      32,
+      32
+    ],
+    "red_bull": [
+      20,
+      20,
+      34
+    ],
+    "milk": [
+      31,
+      31,
+      33
+    ],
+    "soju": [
+      32,
+      33,
+      33
+    ],
+    "pepsi": [
+      34,
+      34,
+      34
+    ],
+    "dishwasher_tab": [
+      34,
+      34,
+      34
+    ],
+    "sponge": [
+      33,
+      33,
+      33
+    ],
+    "toothpaste": [
+      34,
+      34,
+      34
+    ],
+    "cup": [
+      22,
+      22,
+      33
+    ],
+    "spoon": [
+      33,
+      33,
+      33
+    ],
+    "plate": [
+      0,
+      0,
+      34
+    ],
+    "knife": [
+      33,
+      33,
+      33
+    ],
+    "fork": [
+      34,
+      34,
+      34
+    ],
+    "bowl": [
+      0,
+      0,
+      34
+    ]
+  },
+  "policy_sha256": "c2d915816b985702e6e6e3ec33ba616a6a4127311adf6dfc882be979e3f6926c",
+  "active_contexts": 4,
+  "training_steps": 10065600,
+  "feedback_only": {
+    "attempts": 1000,
+    "successes": 687,
+    "success_fraction": 0.687,
+    "sustained_lifts": 896,
+    "collisions": 31,
+    "early_touches": 116,
+    "outcomes": {
+      "collision": 31,
+      "lost_grip": 2,
+      "no_lift": 99,
+      "outside_target": 98,
+      "success": 687,
+      "unstable_placement": 83
+    }
+  },
+  "neural_gains": 18,
+  "neural_losses": 1,
+  "audited": {
+    "base": {
+      "overall": {
+        "attempts": 1000,
+        "successes": 697,
+        "success_fraction": 0.697,
+        "sustained_lifts": 894,
+        "collisions": 31,
+        "early_touches": 117,
+        "outcomes": {
+          "collision": 31,
+          "lost_grip": 2,
+          "no_lift": 101,
+          "outside_target": 98,
+          "success": 697,
+          "unstable_placement": 71
+        }
+      },
+      "trials_sha256": "09c63a991e1ccd07cdb030a6b63f6b323d2f7365dc8c838d663ba3c6ba2798fd",
+      "both": 235,
+      "rate": 17.948497854077253
+    },
+    "closed": {
+      "overall": {
+        "attempts": 1000,
+        "successes": 704,
+        "success_fraction": 0.704,
+        "sustained_lifts": 895,
+        "collisions": 31,
+        "early_touches": 116,
+        "outcomes": {
+          "collision": 31,
+          "lost_grip": 2,
+          "no_lift": 100,
+          "outside_target": 98,
+          "success": 704,
+          "unstable_placement": 65
+        }
+      },
+      "trials_sha256": "8de20483ed657c941816fe87e55af375cb898d684ee6290a6ff5d205ffd53743",
+      "both": 239,
+      "rate": 18.128755364806864
+    },
+    "open_control": {
+      "overall": {
+        "attempts": 1000,
+        "successes": 0,
+        "success_fraction": 0.0,
+        "sustained_lifts": 1,
+        "collisions": 22,
+        "early_touches": 116,
+        "outcomes": {
+          "collision": 22,
+          "no_lift": 977,
+          "unstable_placement": 1
+        }
+      },
+      "trials_sha256": "7af23637219ddd233468f4bade7e2a8a08a4cd09f26957e0a35359fde1563db6",
+      "both": 0,
+      "rate": 0.0
+    },
+    "feedback_only": {
+      "overall": {
+        "attempts": 1000,
+        "successes": 687,
+        "success_fraction": 0.687,
+        "sustained_lifts": 896,
+        "collisions": 31,
+        "early_touches": 116,
+        "outcomes": {
+          "collision": 31,
+          "lost_grip": 2,
+          "no_lift": 99,
+          "outside_target": 98,
+          "success": 687,
+          "unstable_placement": 83
+        }
+      },
+      "trials_sha256": "2c32bc79d1baf758f6e44712fc9c471a15dddac42d31bfa2bec93c08b52471fe",
+      "both": 230,
+      "rate": 17.690987124463522
+    }
+  },
+  "feedback_to_neural": {
+    "gained": 18,
+    "lost": 1,
+    "events": {
+      "lost_placement": 1,
+      "lost_lift": 1
+    }
+  },
+  "open_lifts": [
+    [
+      93,
+      "R",
+      "black_shirt",
+      "unstable_placement"
+    ]
+  ]
+}

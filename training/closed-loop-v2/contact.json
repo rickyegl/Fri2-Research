@@ -1,0 +1,160 @@
+{
+  "seed": 617034,
+  "controller": "analytical",
+  "cases": {
+    "native337_default": {
+      "overall": {
+        "attempts": 1000,
+        "successes": 678,
+        "success_fraction": 0.678,
+        "sustained_lifts": 912,
+        "collisions": 49,
+        "early_touches": 113,
+        "outcomes": {
+          "collision": 49,
+          "lost_grip": 2,
+          "no_lift": 84,
+          "outside_target": 93,
+          "success": 678,
+          "unstable_placement": 94
+        }
+      },
+      "trials_sha256": "5b0e1fe95c6e9f600af005273928c0d8e94d883c00bc1fb3ff26a82484a8193f",
+      "both": 228,
+      "rate": 17.459227467811157
+    },
+    "native337_on": {
+      "overall": {
+        "attempts": 1000,
+        "successes": 786,
+        "success_fraction": 0.786,
+        "sustained_lifts": 911,
+        "collisions": 3,
+        "early_touches": 113,
+        "outcomes": {
+          "collision": 3,
+          "lost_grip": 4,
+          "no_lift": 83,
+          "outside_target": 93,
+          "success": 786,
+          "unstable_placement": 31
+        }
+      },
+      "trials_sha256": "78fcea8ec242b41c4e43c44fae796b19de2f7cadcfc18332ec374530ea1d6fae",
+      "both": 307,
+      "rate": 20.240343347639485
+    },
+    "native313_default": {
+      "overall": {
+        "attempts": 1000,
+        "successes": 786,
+        "success_fraction": 0.786,
+        "sustained_lifts": 916,
+        "collisions": 4,
+        "early_touches": 113,
+        "outcomes": {
+          "collision": 4,
+          "lost_grip": 5,
+          "no_lift": 77,
+          "outside_target": 92,
+          "success": 786,
+          "unstable_placement": 36
+        }
+      },
+      "trials_sha256": "fe18dbabf2708da8d4db47a8f0a27ea79302a797d8a44356246a6a17c4cfe7a5",
+      "both": 308,
+      "rate": 20.240343347639485
+    },
+    "native313_off": {
+      "overall": {
+        "attempts": 1000,
+        "successes": 679,
+        "success_fraction": 0.679,
+        "sustained_lifts": 908,
+        "collisions": 49,
+        "early_touches": 113,
+        "outcomes": {
+          "collision": 49,
+          "lost_grip": 4,
+          "no_lift": 86,
+          "outside_target": 93,
+          "success": 679,
+          "unstable_placement": 89
+        }
+      },
+      "trials_sha256": "7e4f220bad9e86ccb1e66b3c4f8e634303be11da8287a7436d45489139b0b74a",
+      "both": 230,
+      "rate": 17.484978540772534
+    },
+    "warp313_cpu": {
+      "overall": {
+        "attempts": 1000,
+        "successes": 758,
+        "success_fraction": 0.758,
+        "sustained_lifts": 903,
+        "collisions": 3,
+        "early_touches": 114,
+        "outcomes": {
+          "collision": 3,
+          "lost_grip": 9,
+          "no_lift": 86,
+          "outside_target": 94,
+          "success": 758,
+          "unstable_placement": 50
+        }
+      },
+      "trials_sha256": "28e9fbb4e6f8d34a0fbd9176df037a5102f488153353870183c4693103b535c3",
+      "both": 291,
+      "rate": 19.51931330472103
+    }
+  },
+  "paired": {
+    "native337_default to native337_on": {
+      "gained": 108,
+      "lost": 0,
+      "events": {
+        "lost_lift": 1
+      }
+    },
+    "native313_default to native313_off": {
+      "gained": 0,
+      "lost": 107,
+      "events": {
+        "lost_placement": 107,
+        "new_collision": 48,
+        "lost_lift": 8,
+        "new_drop": 4
+      }
+    },
+    "native337_default to native313_off": {
+      "gained": 15,
+      "lost": 14,
+      "events": {
+        "lost_placement": 14,
+        "new_drop": 2,
+        "lost_lift": 6
+      }
+    },
+    "native337_on to native313_default": {
+      "gained": 3,
+      "lost": 3,
+      "events": {
+        "new_collision": 3,
+        "lost_placement": 3,
+        "lost_lift": 3,
+        "new_drop": 1
+      }
+    },
+    "native313_default to warp313_cpu": {
+      "gained": 0,
+      "lost": 28,
+      "events": {
+        "lost_placement": 28,
+        "lost_lift": 13,
+        "new_drop": 2,
+        "new_collision": 2,
+        "new_early_contact": 1
+      }
+    }
+  }
+}
