@@ -10,6 +10,8 @@ V4 assigns both requests to parallel or sequential grasps and counts the transit
 
 ## Test coordinated plate grasps and placement
 
+[Plate profiles and simulated ZED 2 depth](docs/plates.md) · [Paired placement report](https://github.com/rickyegl/Fri2-Research/tree/benchmarks/training/plates-zed2)
+
 [Two-arm plate grasp, contact controls and mixed-object evaluation](docs/v3.md) · [V3 benchmarks](https://github.com/rickyegl/Fri2-Research/tree/benchmarks/training/manipulation-v3)
 
 The plate task uses both grippers on one object. The mixed benchmark still scores two independent attempts per scene. Both are simulation experiments.

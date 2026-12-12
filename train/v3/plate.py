@@ -8,16 +8,16 @@ from train.grip.env import ramp, STEPS
 from warpbench.native import recorder, reduce_trace, PHASE
 
 
-def commands(item, opened=False):
+def commands(item, opened=False, *, tip_height=.008, inset=.003):
     """Pick a diametrically opposed pair of facets closest to the line of the bases."""
     if item.name != 'plate':
         raise ValueError('expected a plate')
     yaw = item.yaw + item.yaw_error
     angle = yaw + np.rint((np.pi/2-yaw)/(np.pi/6))*(np.pi/6)
-    reach = (item.size[0]/2-.003)*np.array([np.cos(angle), np.sin(angle)])
+    reach = (item.size[0]/2-inset)*np.array([np.cos(angle), np.sin(angle)])
     start = np.asarray(item.xy)+item.error
     xy = start + (np.asarray(item.goal)-start)*ramp('carry')[:,None]
-    z = (.008 + .145*(1-ramp('descend')+ramp('lift')-ramp('lower')+ramp('retreat'))
+    z = (tip_height + .145*(1-ramp('descend')+ramp('lift')-ramp('lower')+ramp('retreat'))
          +.001*(ramp('lower')-ramp('retreat')))
     gap = np.full(STEPS,.029)
     if not opened:
