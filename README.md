@@ -31,3 +31,16 @@ A run qualifies as clean only when the twelve transfers and seven additional act
 The replay and training pipeline are research software. There are no trained competition weights or physical performance measurements in this repository. Unseen rigid objects need a mask. Handles, cloth and rims need a contact patch. Large shared loads need dedicated coordinated trajectories. The route optimizer treats each calibrated trip as an indivisible action. A suggested paired route does not certify simultaneous motion.
 
 Keep calibration, camera data, identities, credentials and model artifacts outside Git. Use a separate branch for experimental training changes. Review third-party code, model and dataset licenses before using or redistributing them.
+
+## Robot integration and run metrics
+
+See [commissioning](docs/commissioning.md) for the ROS 2 camera bridge, MoveIt planning client, gripper interfaces and Nav2 recipe runner. Default stationary mode is plan-only. The full-course runner needs externally commissioned station skills, actuator calibration and sensor feedback. The repository does not include a trained perception model, hardware-specific skill servers or a validated autonomous competition run.
+
+```bash
+mkdir -p local
+python3 -m challenge.run --log local/demo.json
+python3 -m challenge.run --miss cup --log local/miss.json
+python3 -m challenge.metrics local/demo.json local/miss.json
+```
+
+The synthetic timing fixture intentionally illustrates a 421-second timeout. The metric counts elapsed time for every start. Measured and synthetic runs must be analyzed separately.
