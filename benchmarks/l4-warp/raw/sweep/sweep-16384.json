@@ -1,0 +1,72 @@
+{
+  "source": "b45c9a7e0aa59069fedec674daec64e3460828ee",
+  "device": "cuda:0",
+  "gpu": "NVIDIA L4",
+  "seed": 617034,
+  "scene_bank": [
+    2,
+    8,
+    13,
+    27,
+    30,
+    32,
+    62,
+    65,
+    67,
+    71,
+    90,
+    93,
+    142,
+    144,
+    150,
+    163,
+    189,
+    233,
+    236,
+    239,
+    256,
+    281,
+    297,
+    317,
+    325,
+    331,
+    341,
+    407,
+    412,
+    414,
+    417,
+    423
+  ],
+  "worlds": 16384,
+  "steps_per_world": 2330,
+  "measured_seconds": [
+    44.72539611900015,
+    44.77519400999995,
+    44.9960787949999
+  ],
+  "setup_with_warmup_seconds": 111.98049064800011,
+  "warmup_seconds": 44.21525064899993,
+  "attempts_per_repeat": 32768,
+  "results": [
+    {
+      "success": 30208,
+      "lifts": 30208,
+      "collisions": 0,
+      "drops": 0
+    },
+    {
+      "success": 30208,
+      "lifts": 30208,
+      "collisions": 0,
+      "drops": 0
+    },
+    {
+      "success": 30208,
+      "lifts": 30208,
+      "collisions": 0,
+      "drops": 0
+    }
+  ],
+  "median_replay_sps": 852586.3671629023,
+  "scope": "repeated can/box worlds, synchronized controller + dynamics + scoring kernels"
+}
