@@ -6,6 +6,8 @@ For the dual-arm contact benchmark, follow the [Colab agent handoff](../docs/phy
 
 For GPU simulation, use [the experimental L4 runner](../docs/warp.md#colab-agent). It downloads diagnostics before reporting a failed comparison.
 
+For the manipulation policy, use [the native grasp training pipeline](../docs/grip.md). This is a separate job from the synthetic ranker smoke test and the experimental Warp diagnostic.
+
 ## Infrastructure check
 
 ```bash

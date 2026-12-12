@@ -2,6 +2,12 @@
 
 RoboCup@Home manipulation research for up to two UFACTORY xArm 6 arms and a Jetson AGX Xavier. The objective is verified, first-attempt placements per minute over complete tasks. The system counts misses and unfinished work.
 
+## Learn grasp corrections
+
+[Training, checkpoints and held-out evaluation](docs/grip.md) · [Colab training command](docs/grip.md#colab) · [Pilot benchmark](https://github.com/rickyegl/Fri2-Research/tree/benchmarks/training/grip-v1)
+
+The simulation-only policy selects bounded corrections to the analytical controller. It runs on the verified native engine. The existing simulator and hardware defaults remain unchanged.
+
 ## Dual xArm 6 in MuJoCo
 
 [Accelerated native runner and experimental L4 benchmark](docs/warp.md) · [Colab GPU command](docs/warp.md#colab-agent)

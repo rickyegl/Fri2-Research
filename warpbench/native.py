@@ -69,6 +69,11 @@ def reduce_trace(t, item, pair, bad):
 def episode_fast(lib, seed, opened, index):
     items = [sample(seed,index,s) for s in SIDES]
     m,d,path = initial(items,opened)
+    return score_path(lib, seed, index, items, m, d, path)
+
+
+def score_path(lib, seed, index, items, m, d, path):
+    """Score a full fixed-cycle path on the initialized dual-arm model."""
     ctrl = np.ascontiguousarray(path, dtype=np.float64)
     body = np.array([m.body(s+'item').id for s in SIDES],np.int32)
     lookup = np.ascontiguousarray(contact_map(m),dtype=np.uint8)
