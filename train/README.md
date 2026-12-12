@@ -56,3 +56,9 @@ The selected checkpoint minimizes validation Brier score. Compare test Brier to 
 ## Return contract
 
 Keep weights, input data and the environment dump in private artifact storage. For each run record the source commit, anonymized dataset revision, split counts, accelerator, elapsed time, metrics and SHA-256 of the exported file. Submit only sanitized reports and source changes on a training branch for review. Do not put credentials or direct download URLs with access tokens in commits. Never deploy automatically to a physical robot.
+
+## Colab environment and recovery
+
+The physics, grip, v2 and Warp launchers package a shared bootstrap helper. If the runtime lacks ensurepip they use uv with a seeded environment. A final fallback uses host pip with --python to install pip in a new environment. Keep the helper and launcher at the same committed revision.
+
+Grip and v2 publish an incomplete recovery ZIP at stage boundaries and about once per minute during training. A connection failure triggers a download attempt before session cleanup. An incomplete ZIP fails verification by design. If present, extract training/checkpoint.npz for a v2 resume. Recovery requires the session and download connection to remain available. Warp refreshes its diagnostic archive between steps and tracks GPU and host memory. The [L4 diagnostic](https://github.com/rickyegl/Fri2-Research/tree/benchmark/l4-dual-xarm6-warp/benchmarks/l4-warp) still fails physics parity.

@@ -3,9 +3,8 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import shutil
+import runpy
 import subprocess
-import sys
 import tempfile
 import time
 import zipfile
@@ -20,13 +19,18 @@ def main():
         root = Path(tmp)
         with zipfile.ZipFile(home/'v2.zip') as z:
             z.extractall(root)
+        runtime = runpy.run_path(str(root/'train/colab_runtime.py'))
         out = root/'outputs'
         out.mkdir()
         py = str(root/'venv/bin/python')
         status = dict(source=sha,updates=int(updates),mode=mode,stage=stage,complete=False)
 
+        archive = home/'v2-results.zip'
+
         def run(name, args):
             print('Starting',name,flush=True)
+            runtime['recovery'](out,archive,status)
+            next_save = time.monotonic()+60
             log = out/(name+'.log')
             with log.open('w') as f:
                 with subprocess.Popen(args,cwd=root,env=env,stdout=f,stderr=subprocess.STDOUT) as proc:
@@ -35,6 +39,9 @@ def main():
                         try:
                             proc.wait(timeout=10)
                         except subprocess.TimeoutExpired:
+                            if name=='train' and time.monotonic()>=next_save:
+                                runtime['recovery'](out,archive,status)
+                                next_save = time.monotonic()+60
                             lines = log.read_text(errors='replace').splitlines()
                             print(name,int(time.monotonic()-start),'seconds',
                                   lines[-1][-160:] if lines else '',flush=True)
@@ -43,7 +50,7 @@ def main():
                 raise RuntimeError(name+' failed, inspect the logs')
 
         try:
-            run('env',[sys.executable,'-m','venv','venv'])
+            run('env',runtime['environment']('venv'))
             run('install',[py,'-m','pip','install','-q','-r','sim/requirements.txt'])
             run('tests',[py,'-m','unittest','-v','train.v2.checks'])
             extra = [] if mode=='analytical' else ['--'+mode,str(home/'v2-input')]
@@ -66,7 +73,7 @@ def main():
             status['sha256'] = {str(p.relative_to(out)):hashlib.sha256(p.read_bytes()).hexdigest()
                                 for p in out.rglob('*') if p.is_file()}
             (out/'status.json').write_text(json.dumps(status,indent=2))
-            shutil.make_archive(str(home/'v2-results'),'zip',out)
+            runtime['publish'](out,archive)
 
 
 main()

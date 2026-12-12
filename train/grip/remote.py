@@ -2,9 +2,8 @@
 import json
 import os
 from pathlib import Path
-import shutil
+import runpy
 import subprocess
-import sys
 import tempfile
 import time
 import zipfile
@@ -19,13 +18,18 @@ def main():
         root = Path(tmp)
         with zipfile.ZipFile(home/'grip.zip') as z:
             z.extractall(root)
+        runtime = runpy.run_path(str(root/'train/colab_runtime.py'))
         out = root/'outputs'
         out.mkdir()
         py = str(root/'venv/bin/python')
         status = dict(source=sha, updates=int(updates), complete=False)
 
+        archive = home/'grip-results.zip'
+
         def run(name, cmd):
             print('Starting',name,flush=True)
+            runtime['recovery'](out,archive,status)
+            next_save = time.monotonic()+60
             with (out/(name+'.log')).open('w') as log:
                 with subprocess.Popen(cmd,cwd=root,env=env,stdout=log,stderr=subprocess.STDOUT) as proc:
                     start = time.monotonic()
@@ -33,13 +37,16 @@ def main():
                         try:
                             proc.wait(timeout=10)
                         except subprocess.TimeoutExpired:
+                            if name=='train' and time.monotonic()>=next_save:
+                                runtime['recovery'](out,archive,status)
+                                next_save = time.monotonic()+60
                             print(name,int(time.monotonic()-start),'seconds',flush=True)
             print((out/(name+'.log')).read_text(errors='replace')[-1000:],flush=True)
             if proc.returncode:
                 raise RuntimeError(name+' failed, check the archived log')
 
         try:
-            run('env',[sys.executable,'-m','venv','venv'])
+            run('env',runtime['environment']('venv'))
             run('install',[py,'-m','pip','install','-q','-r','sim/requirements.txt'])
             run('train',[py,'-m','train.grip.fit','--out','outputs/training','--updates',updates])
             run('evaluate',[py,'-m','train.grip.evaluate','--out','outputs/evaluation',
@@ -50,7 +57,7 @@ def main():
             status['error'] = str(e)
         finally:
             (out/'status.json').write_text(json.dumps(status))
-            shutil.make_archive(str(home/'grip-results'),'zip',out)
+            runtime['publish'](out,archive)
 
 
 main()

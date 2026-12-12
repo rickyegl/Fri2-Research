@@ -1,6 +1,7 @@
 """Executed on a fresh Colab VM by physics.sh. Heartbeats cover installs and long simulations."""
-import os, shutil, sys, subprocess, zipfile, tempfile, time
+import os, subprocess, zipfile, tempfile, time
 from pathlib import Path
+import runpy
 
 def main():
     os.chdir('/content')
@@ -8,6 +9,7 @@ def main():
     with tempfile.TemporaryDirectory(dir='/content') as tmp:
         with zipfile.ZipFile('fri2.zip') as z:
             z.extractall(tmp)
+        runtime = runpy.run_path(str(Path(tmp)/'train/colab_runtime.py'))
         python=str(Path(tmp)/'env/bin/python')
         env=dict(os.environ,FRI2_SOURCE=sha,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')
         def run(cmd):
@@ -23,9 +25,9 @@ def main():
                         break
                     except subprocess.TimeoutExpired:
                         print('Fri2 job active for',int(time.monotonic()-start),'seconds',flush=True)
-        run([sys.executable,'-m','venv','env'])
+        run(runtime['environment']('env'))
         run([python,'-m','pip','install','-q','-r','sim/requirements.txt'])
         run([python,'-m','sim.benchmark','--seed',seed,'--attempts',count,'--workers',workers,'--out','results'])
-        shutil.make_archive('/content/fri2-results','zip',Path(tmp)/'results')
+        runtime['publish'](Path(tmp)/'results',Path('/content/fri2-results.zip'))
 
 main()
