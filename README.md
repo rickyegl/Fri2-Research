@@ -2,7 +2,7 @@
 
 **Synthetic fixtures only.** Course times come from a scripted clock. CPU latency is measured on the runner. No Xavier, physical robot or trained model was used.
 
-Source [14829bcf48](https://github.com/rickyegl/Fri2-Research/commit/14829bcf4811990c82a460e37ad85cd0858fa33d) · 2026-12-12T08:05:15+00:00 · [JSON history](history)
+Source [df4b0a43b6](https://github.com/rickyegl/Fri2-Research/commit/df4b0a43b6e5a588cbc77a5a88e16d8fc88fa364) · 2026-12-12T08:09:25+00:00 · [JSON history](history)
 
 ## Seven-minute course
 
@@ -17,10 +17,10 @@ The single-arm limit allows either hand on the same rig. A timeout or failed att
 
 | Operation | Samples | Median (ms) | p95 (ms) |
 |---|---:|---:|---:|
-| propose | 100 | 0.3273 | 0.3540 |
-| replay | 100 | 1.3805 | 1.4286 |
-| plan_single | 100 | 3.0394 | 4.3284 |
-| plan_paired | 100 | 3.3756 | 5.0675 |
+| propose | 100 | 0.2573 | 0.2761 |
+| replay | 100 | 1.0740 | 1.1025 |
+| plan_single | 100 | 2.6423 | 3.3072 |
+| plan_paired | 100 | 2.9734 | 3.5901 |
 
 Repeated timings exclude five warmups. Shared runner speeds vary. Proposal timing starts with a point cloud. Replay includes scripted sensor and actuator responses.
 
@@ -34,3 +34,5 @@ Repeated timings exclude five warmups. Shared runner speeds vary. Proposal timin
 | blocked | no feasible complete path | Before motion |
 | slip | unstable grasp | probe |
 | wrong | unverified destination | retreat |
+
+[MuJoCo paired contact results](physics/README.md)
