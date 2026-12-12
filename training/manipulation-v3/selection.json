@@ -1,0 +1,38 @@
+{
+  "seed": 973000,
+  "worlds": 900,
+  "selected": [
+    {
+      "item": "pringles",
+      "arm": "R",
+      "mode": "align"
+    },
+    {
+      "item": "apple",
+      "arm": "L",
+      "mode": "align"
+    },
+    {
+      "item": "peach",
+      "arm": "L",
+      "mode": "align"
+    },
+    {
+      "item": "peach",
+      "arm": "R",
+      "mode": "align"
+    },
+    {
+      "item": "mangostane",
+      "arm": "L",
+      "mode": "align"
+    }
+  ],
+  "reference": 1408,
+  "combined": 1426,
+  "proposals": {
+    "align": 1441,
+    "gentle": 1394
+  },
+  "base_sha256": "0c4063c091b7f4848ca52d5e37647a2a52e44666a8491331bb7d9f00a120f391"
+}

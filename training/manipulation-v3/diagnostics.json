@@ -1,0 +1,275 @@
+{
+  "source": "development",
+  "mujoco": "3.3.7",
+  "seed": 981002,
+  "blocks": 20,
+  "peak_spin_limit": 0.4,
+  "idle_bowls": 40,
+  "rolling": [
+    {
+      "mode": "reference",
+      "rolling_m": 0.0,
+      "overall": {
+        "attempts": 120,
+        "successes": 2,
+        "success_fraction": 0.016666666666666666,
+        "sustained_lifts": 120,
+        "collisions": 0,
+        "early_touches": 15,
+        "outcomes": {
+          "outside_target": 112,
+          "success": 2,
+          "unstable_placement": 6
+        }
+      },
+      "median_error_mm": 105.6675,
+      "successes": {
+        "lemon": 2
+      }
+    },
+    {
+      "mode": "align",
+      "rolling_m": 0.0,
+      "overall": {
+        "attempts": 120,
+        "successes": 0,
+        "success_fraction": 0.0,
+        "sustained_lifts": 120,
+        "collisions": 0,
+        "early_touches": 12,
+        "outcomes": {
+          "outside_target": 102,
+          "unstable_placement": 18
+        }
+      },
+      "median_error_mm": 95.1055,
+      "successes": {}
+    },
+    {
+      "mode": "gentle",
+      "rolling_m": 0.0,
+      "overall": {
+        "attempts": 120,
+        "successes": 0,
+        "success_fraction": 0.0,
+        "sustained_lifts": 120,
+        "collisions": 0,
+        "early_touches": 12,
+        "outcomes": {
+          "outside_target": 114,
+          "unstable_placement": 6
+        }
+      },
+      "median_error_mm": 102.6195,
+      "successes": {}
+    },
+    {
+      "mode": "reference",
+      "rolling_m": 0.00012,
+      "overall": {
+        "attempts": 120,
+        "successes": 1,
+        "success_fraction": 0.008333333333333333,
+        "sustained_lifts": 120,
+        "collisions": 0,
+        "early_touches": 15,
+        "outcomes": {
+          "outside_target": 111,
+          "success": 1,
+          "unstable_placement": 8
+        }
+      },
+      "median_error_mm": 101.19449999999999,
+      "successes": {
+        "red_bellpepper": 1
+      }
+    },
+    {
+      "mode": "align",
+      "rolling_m": 0.00012,
+      "overall": {
+        "attempts": 120,
+        "successes": 1,
+        "success_fraction": 0.008333333333333333,
+        "sustained_lifts": 120,
+        "collisions": 0,
+        "early_touches": 12,
+        "outcomes": {
+          "outside_target": 98,
+          "success": 1,
+          "unstable_placement": 21
+        }
+      },
+      "median_error_mm": 92.988,
+      "successes": {
+        "lemon": 1
+      }
+    },
+    {
+      "mode": "gentle",
+      "rolling_m": 0.00012,
+      "overall": {
+        "attempts": 120,
+        "successes": 0,
+        "success_fraction": 0.0,
+        "sustained_lifts": 120,
+        "collisions": 0,
+        "early_touches": 12,
+        "outcomes": {
+          "outside_target": 117,
+          "unstable_placement": 3
+        }
+      },
+      "median_error_mm": 98.32549999999999,
+      "successes": {}
+    },
+    {
+      "mode": "reference",
+      "rolling_m": 0.0006,
+      "overall": {
+        "attempts": 120,
+        "successes": 30,
+        "success_fraction": 0.25,
+        "sustained_lifts": 120,
+        "collisions": 0,
+        "early_touches": 13,
+        "outcomes": {
+          "outside_target": 63,
+          "success": 30,
+          "unstable_placement": 27
+        }
+      },
+      "median_error_mm": 46.242000000000004,
+      "successes": {
+        "lemon": 20,
+        "yellow_bellpepper": 5,
+        "red_bellpepper": 5
+      }
+    },
+    {
+      "mode": "align",
+      "rolling_m": 0.0006,
+      "overall": {
+        "attempts": 120,
+        "successes": 55,
+        "success_fraction": 0.4583333333333333,
+        "sustained_lifts": 120,
+        "collisions": 0,
+        "early_touches": 11,
+        "outcomes": {
+          "outside_target": 39,
+          "success": 55,
+          "unstable_placement": 26
+        }
+      },
+      "median_error_mm": 5.5115,
+      "successes": {
+        "lemon": 33,
+        "yellow_bellpepper": 15,
+        "red_bellpepper": 7
+      }
+    },
+    {
+      "mode": "gentle",
+      "rolling_m": 0.0006,
+      "overall": {
+        "attempts": 120,
+        "successes": 34,
+        "success_fraction": 0.2833333333333333,
+        "sustained_lifts": 120,
+        "collisions": 0,
+        "early_touches": 11,
+        "outcomes": {
+          "outside_target": 54,
+          "success": 34,
+          "unstable_placement": 32
+        }
+      },
+      "median_error_mm": 22.8415,
+      "successes": {
+        "lemon": 25,
+        "yellow_bellpepper": 7,
+        "red_bellpepper": 2
+      }
+    },
+    {
+      "mode": "reference",
+      "rolling_m": 0.0015,
+      "overall": {
+        "attempts": 120,
+        "successes": 97,
+        "success_fraction": 0.8083333333333333,
+        "sustained_lifts": 120,
+        "collisions": 0,
+        "early_touches": 13,
+        "outcomes": {
+          "outside_target": 10,
+          "success": 97,
+          "unstable_placement": 13
+        }
+      },
+      "median_error_mm": 2.932,
+      "successes": {
+        "lemon": 40,
+        "red_bellpepper": 28,
+        "yellow_bellpepper": 29
+      }
+    },
+    {
+      "mode": "align",
+      "rolling_m": 0.0015,
+      "overall": {
+        "attempts": 120,
+        "successes": 107,
+        "success_fraction": 0.8916666666666667,
+        "sustained_lifts": 120,
+        "collisions": 0,
+        "early_touches": 11,
+        "outcomes": {
+          "outside_target": 10,
+          "success": 107,
+          "unstable_placement": 3
+        }
+      },
+      "median_error_mm": 1.1039999999999999,
+      "successes": {
+        "lemon": 40,
+        "red_bellpepper": 31,
+        "yellow_bellpepper": 36
+      }
+    },
+    {
+      "mode": "gentle",
+      "rolling_m": 0.0015,
+      "overall": {
+        "attempts": 120,
+        "successes": 104,
+        "success_fraction": 0.8666666666666667,
+        "sustained_lifts": 120,
+        "collisions": 0,
+        "early_touches": 11,
+        "outcomes": {
+          "outside_target": 13,
+          "success": 104,
+          "unstable_placement": 3
+        }
+      },
+      "median_error_mm": 2.0475,
+      "successes": {
+        "lemon": 40,
+        "red_bellpepper": 27,
+        "yellow_bellpepper": 37
+      }
+    }
+  ],
+  "legacy": {
+    "above_limit": 40,
+    "median_peak_rad_s": 0.508297603022623,
+    "max_peak_rad_s": 1.6042153350946984
+  },
+  "multi": {
+    "above_limit": 0,
+    "median_peak_rad_s": 0.0008389059530622279,
+    "max_peak_rad_s": 0.0009930793723713321
+  }
+}

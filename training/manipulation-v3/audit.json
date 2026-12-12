@@ -1,0 +1,35 @@
+{
+  "revision": "f3ecdbcd6cf4e76db3e88d26bdee093b11aa95b4",
+  "mixed_ledgers": {
+    "981000": {
+      "legacy": "971b775a82a518e0a034a7b532e0b24bf21654f15b3abca159b8726c467d5317",
+      "contact": "e34009d40efebd0cfbdef12506d83ce8d2c1d8ae6c223447425f3bb91d954ba1",
+      "candidate": "1f7b84cb2b4e431dc7f07ecaa2f9929fffda92d73a6a3a9f2a94e41a6dba15c4",
+      "open": "555064117ce01ecd6aec540afe659e5730cdf0ce7cf81ae29e0ea7275cc4215e",
+      "contact_open": "efbed053781f0726f935c145eb50a738ce20a61fe48a0eb2d79a5453459faa40"
+    },
+    "981003": {
+      "legacy": "0def99052163184cc196a82aedb20e00d4c5c28128be9f6e163b3db8310b0e2f",
+      "contact": "5aa5db2f517c1673a89c882d7d2f4452feb9d4569d0fb7917bafadab0df96883",
+      "candidate": "76fc4b8c0e5511898a83d97d6d806a4a9be9739b42e9b4c94f835d1a93e2fc72",
+      "open": "e94030b9c0013073f4d1381d1a546f574734da8332a0b910d75104c0a870a624"
+    }
+  },
+  "negative_controls": {
+    "981000": {
+      "open_placements": 0,
+      "sustained_lifts": {
+        "instant_noodles": 1,
+        "blue_shirt": 2,
+        "black_shirt": 1,
+        "white_shirt": 2
+      }
+    },
+    "981003": {
+      "open_placements": 0,
+      "sustained_lifts": {
+        "black_shirt": 1
+      }
+    }
+  }
+}

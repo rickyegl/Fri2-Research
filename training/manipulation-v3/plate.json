@@ -1,0 +1,101 @@
+{
+  "source": "development",
+  "sim_sha256": "ce58cd4d497a1ae492b3336998527dd82c48c3c3a0e4fb1498980aad7533918d",
+  "mujoco": "3.3.7",
+  "seed": 981001,
+  "multiple_contacts": true,
+  "thresholds": {
+    "lift_m": 0.09,
+    "target_m": 0.035,
+    "min_bilateral": 0.9,
+    "max_tilt_deg": 15.0,
+    "rest_s": 0.25,
+    "max_speed_m_s": 0.03,
+    "max_spin_rad_s": 0.4,
+    "max_release_height_m": 0.02,
+    "max_unsupported_s": 0.02
+  },
+  "seconds_per_cycle": 4.66,
+  "seconds_elapsed": 150.85688310399928,
+  "workers": 4,
+  "solo": {
+    "attempts": 1000,
+    "successes": 99,
+    "success_fraction": 0.099,
+    "sustained_lifts": 100,
+    "collisions": 33,
+    "early_touches": 0,
+    "outcomes": {
+      "collision": 33,
+      "lost_grip": 129,
+      "no_lift": 739,
+      "success": 99
+    },
+    "sha256": "26eba816aac6e466a66714f4167a5241c734ada0393d2a70d3c574ea8e6ac7c6",
+    "successes_by_source": {
+      "L": 47,
+      "R": 52
+    },
+    "placements_per_sim_minute": 1.2746781115879828
+  },
+  "dual": {
+    "attempts": 1000,
+    "successes": 998,
+    "success_fraction": 0.998,
+    "sustained_lifts": 1000,
+    "collisions": 2,
+    "early_touches": 0,
+    "outcomes": {
+      "collision": 2,
+      "success": 998
+    },
+    "sha256": "44e962188fb13efff48f4a86a131ac4311e5e1993ca4481db343324c9a4fb741",
+    "successes_by_source": {
+      "L": 500,
+      "R": 498
+    },
+    "placements_per_sim_minute": 12.849785407725323,
+    "min_four_pad_fraction": 1.0
+  },
+  "open": {
+    "attempts": 1000,
+    "successes": 0,
+    "success_fraction": 0.0,
+    "sustained_lifts": 0,
+    "collisions": 49,
+    "early_touches": 0,
+    "outcomes": {
+      "collision": 49,
+      "lost_grip": 1,
+      "no_lift": 950
+    },
+    "sha256": "2da750506d7ba61fd44aa6d6500eb00d7dc3f7d7ec506e34f8b2e5b6efa0c986",
+    "successes_by_source": {
+      "L": 0,
+      "R": 0
+    },
+    "placements_per_sim_minute": 0.0,
+    "min_four_pad_fraction": 0.0
+  },
+  "gained": 899,
+  "lost": 0,
+  "new_collisions": 0,
+  "lost_lifts": 0,
+  "new_early_touches": 0,
+  "new_drops": 0,
+  "qualified": true,
+  "max_final_error_mm": 8.658000000000001,
+  "min_carry_rise_mm": 142.175,
+  "dual_failures": [
+    {
+      "scene": 2154,
+      "arm": "R",
+      "cause": "Litem/Lbase"
+    },
+    {
+      "scene": 8938,
+      "arm": "R",
+      "cause": "Litem/Lbase"
+    }
+  ]
+}

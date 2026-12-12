@@ -1,0 +1,245 @@
+{
+  "seed": 981000,
+  "attempts": 1000,
+  "gained": 80,
+  "lost": 0,
+  "delta_percentage_points": 8.0,
+  "block_interval_pp": [
+    6.875000000000001,
+    9.166666666666668
+  ],
+  "interval_attempts": 960,
+  "regressions": [
+    [
+      193,
+      "R",
+      "pringles",
+      [
+        "new_collision"
+      ]
+    ],
+    [
+      400,
+      "R",
+      "instant_noodles",
+      [
+        "lost_lift"
+      ]
+    ]
+  ],
+  "open_placements": 0,
+  "no_regression": false,
+  "improvement_without_regression": false,
+  "zero_misses": false,
+  "reference": {
+    "attempts": 1000,
+    "successes": 700,
+    "success_fraction": 0.7,
+    "sustained_lifts": 900,
+    "collisions": 31,
+    "early_touches": 121,
+    "outcomes": {
+      "collision": 31,
+      "lost_grip": 2,
+      "no_lift": 94,
+      "outside_target": 97,
+      "success": 700,
+      "unstable_placement": 76
+    }
+  },
+  "policy": {
+    "attempts": 1000,
+    "successes": 780,
+    "success_fraction": 0.78,
+    "sustained_lifts": 901,
+    "collisions": 4,
+    "early_touches": 121,
+    "outcomes": {
+      "collision": 4,
+      "lost_grip": 1,
+      "no_lift": 95,
+      "outside_target": 97,
+      "success": 780,
+      "unstable_placement": 23
+    }
+  },
+  "paired_success": [
+    248,
+    301
+  ],
+  "placements_per_sim_minute": [
+    18.025751072961373,
+    20.085836909871247
+  ],
+  "by_arm": {
+    "L": [
+      392,
+      431
+    ],
+    "R": [
+      308,
+      349
+    ]
+  },
+  "by_object": {
+    "white_shirt": [
+      19,
+      19,
+      34
+    ],
+    "grey_shirt": [
+      26,
+      26,
+      34
+    ],
+    "blue_shirt": [
+      19,
+      19,
+      34
+    ],
+    "black_shirt": [
+      24,
+      24,
+      34
+    ],
+    "hand_towel": [
+      32,
+      32,
+      33
+    ],
+    "rubiks_cube": [
+      34,
+      34,
+      34
+    ],
+    "pringles": [
+      11,
+      27,
+      32
+    ],
+    "seaweed": [
+      33,
+      33,
+      33
+    ],
+    "apple": [
+      22,
+      22,
+      33
+    ],
+    "peach": [
+      31,
+      31,
+      34
+    ],
+    "mangostane": [
+      32,
+      32,
+      32
+    ],
+    "lemon": [
+      0,
+      0,
+      34
+    ],
+    "yellow_bellpepper": [
+      0,
+      0,
+      34
+    ],
+    "red_bellpepper": [
+      0,
+      0,
+      33
+    ],
+    "instant_noodles": [
+      13,
+      17,
+      33
+    ],
+    "cornflakes": [
+      33,
+      33,
+      33
+    ],
+    "coke": [
+      33,
+      34,
+      34
+    ],
+    "red_bull": [
+      20,
+      34,
+      34
+    ],
+    "milk": [
+      30,
+      30,
+      33
+    ],
+    "soju": [
+      29,
+      32,
+      32
+    ],
+    "pepsi": [
+      33,
+      34,
+      34
+    ],
+    "dishwasher_tab": [
+      33,
+      33,
+      33
+    ],
+    "sponge": [
+      32,
+      32,
+      32
+    ],
+    "toothpaste": [
+      34,
+      34,
+      34
+    ],
+    "cup": [
+      25,
+      32,
+      33
+    ],
+    "spoon": [
+      33,
+      33,
+      33
+    ],
+    "plate": [
+      0,
+      3,
+      34
+    ],
+    "knife": [
+      34,
+      34,
+      34
+    ],
+    "fork": [
+      33,
+      33,
+      33
+    ],
+    "bowl": [
+      2,
+      33,
+      33
+    ]
+  },
+  "open_lifts": 6,
+  "events": {
+    "new_collision": 1,
+    "lost_lift": 1
+  },
+  "source": "development",
+  "sim_sha256": "ce58cd4d497a1ae492b3336998527dd82c48c3c3a0e4fb1498980aad7533918d",
+  "mujoco": "3.3.7",
+  "selection_sha256": "ff67e817aca4821ea7c0d67da026d480c3ff3795a1eee9225774f97f575df075"
+}
