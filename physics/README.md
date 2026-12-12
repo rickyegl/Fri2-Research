@@ -2,7 +2,7 @@
 
 Seed 617034 · 500 simultaneous two-object scenes · baseline · MuJoCo 3.3.7
 
-Source revision `68e19e4a7005e5af1c99c915335f48d3828a11ca`
+Source revision `6a78dd7615fd82726916318bde01b3c5bb51a74a`
 
 This measures a fixed tabletop motion in simulation. The controller receives perturbed object poses and known dimensions. Objects and parallel jaws are approximations. The simulation excludes camera inference, approach from home, navigation and reset time.
 
@@ -58,4 +58,4 @@ One cycle lasts 4.66 simulated seconds. The controller delivered 17.43 placement
 
 The native trace matched every trial byte for byte. The open control verified zero placements.
 
-[Raw trials and summary](history/48961202671-1/)
+[Raw trials and summary](history/48965160256-1/)
