@@ -85,7 +85,7 @@ def audit(log):
     for i,e in enumerate(attempts):
         t=e['task']
         check(t in INDEX,t)
-        if (e.get('ok') is not True or t in done or
+        if (e.get('ok') is not True or e.get('attempts',1)!=1 or t in done or
             (t in TRANSFERS and e.get('destination_verified') is not True)):
             faults.append([i+1,t])
         elif t not in done: done.add(t)

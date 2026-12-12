@@ -1,0 +1,76 @@
+"""Run a complete timed itinerary. Stop on the first missing piece of evidence."""
+import argparse
+import json
+import math
+import time
+from pathlib import Path
+from .plan import solve,audit,TRANSFERS,ROOT,check
+
+def run(data,driver,*,demo=False,limit=2,clock=time.monotonic):
+    check(demo or data.get('measured') is True,'unmeasured station times')
+    check(not demo or isinstance(driver,Scripted),'demo times cannot drive a robot')
+    solution=solve(data,limit,demo)
+    check(solution is not None,'no complete itinerary')
+    total,order=solution
+    routes={r['name']:r for r in data['routes']}
+    log=dict(attempts=[],incident_free=False,referee_points=None,estimated_s=total,
+             synthetic=demo,history=[])
+    if not demo:
+        check(total<=420,'predicted timeout')
+        driver.preflight([routes[n] for n,_,_ in order])
+    start=clock()
+    def remaining():
+        t=420-(clock()-start)
+        check(math.isfinite(t) and t>0,'deadline exceeded')
+        return t
+    try:
+        driver.enter(data['entry_end'],remaining())
+        at=data['entry_end']
+        for name,move,duration in order:
+            route=routes[name]
+            if at!=route['start']: driver.navigate(at,route['start'],remaining())
+            evidence=driver.perform(route,remaining())
+            check(set(evidence)==set(route['tasks']),'incomplete route result')
+            clean=True
+            for task in route['tasks']:
+                e=evidence[task]
+                ok=e.get('ok') is True and e.get('attempts')==1
+                if task in TRANSFERS:ok=ok and e.get('destination_verified') is True
+                log['attempts'].append(dict(e,task=task,ok=ok))
+                clean=clean and ok
+            log['history'].append(dict(name=name,elapsed_s=clock()-start))
+            check(clean,'miss on '+name)
+            at=route['end']
+        check(clock()-start<=420,'deadline exceeded')
+        log['incident_free']=True
+    except Exception as exc:
+        log['error']=str(exc)
+        driver.stop()
+    log['elapsed_s']=max(clock()-start,1e-9)
+    return log
+
+class Scripted:
+    """Logical clock for checking dispatch order, timeouts and auditing only."""
+    def __init__(self,data,miss=None):
+        self.data,self.miss=data,miss
+        self.t=0.
+        self.stopped=False
+    def enter(self,station,budget):self.t+=self.data['entry_seconds']
+    def navigate(self,a,b,budget):self.t+=self.data['travel'][a][b]
+    def perform(self,route,budget):
+        self.t+=route['seconds']
+        return {k:dict(ok=k!=self.miss,attempts=1,destination_verified=k!=self.miss)
+                for k in route['tasks']}
+    def stop(self):self.stopped=True
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('--miss',choices=TRANSFERS)
+    p.add_argument('--log',type=Path)
+    args=p.parse_args()
+    d=json.loads((ROOT/'example.json').read_text())
+    io=Scripted(d,args.miss)
+    log=run(d,io,demo=True,clock=lambda:io.t)
+    if args.log:args.log.write_text(json.dumps(log,indent=2))
+    print(json.dumps(dict(synthetic=True,elapsed_s=log['elapsed_s'],
+                          error=log.get('error'),**audit(log)),indent=2))
