@@ -1,0 +1,92 @@
+{
+  "source": "c8b316477a37f02a8044036254e3d0f84bcfb133",
+  "seed": 617035,
+  "workers": 7,
+  "worlds": 500,
+  "steps": 1165000,
+  "engine": "MuJoCo 3.3.7",
+  "runs": {
+    "reference": {
+      "seconds": 22.918937184000242,
+      "sps": 50831.32741483706,
+      "sha256": "985dcc3ab16b07713bde31fb54d24ae2cf09949e61db9c4b6217feb6f225b4c2",
+      "both_success": 224,
+      "overall": {
+        "attempts": 1000,
+        "successes": 680,
+        "success_fraction": 0.68,
+        "sustained_lifts": 902,
+        "collisions": 50,
+        "early_touches": 116,
+        "outcomes": {
+          "collision": 50,
+          "lost_grip": 3,
+          "no_lift": 92,
+          "outside_target": 94,
+          "success": 680,
+          "unstable_placement": 81
+        }
+      }
+    },
+    "trace": {
+      "seconds": 9.46400930200025,
+      "sps": 123097.93479955407,
+      "sha256": "985dcc3ab16b07713bde31fb54d24ae2cf09949e61db9c4b6217feb6f225b4c2",
+      "both_success": 224,
+      "overall": {
+        "attempts": 1000,
+        "successes": 680,
+        "success_fraction": 0.68,
+        "sustained_lifts": 902,
+        "collisions": 50,
+        "early_touches": 116,
+        "outcomes": {
+          "collision": 50,
+          "lost_grip": 3,
+          "no_lift": 92,
+          "outside_target": 94,
+          "success": 680,
+          "unstable_placement": 81
+        }
+      }
+    },
+    "reference-open": {
+      "seconds": 18.700036516000182,
+      "sps": 62299.34358701381,
+      "sha256": "162036a4ead5b038f891306731c97046b33513dbc5fe5773e0e1148f36ab99de",
+      "both_success": 0,
+      "overall": {
+        "attempts": 1000,
+        "successes": 0,
+        "success_fraction": 0,
+        "sustained_lifts": 4,
+        "collisions": 24,
+        "early_touches": 116,
+        "outcomes": {
+          "collision": 24,
+          "no_lift": 972,
+          "unstable_placement": 4
+        }
+      }
+    },
+    "trace-open": {
+      "seconds": 7.577465654000207,
+      "sps": 153745.3356037301,
+      "sha256": "162036a4ead5b038f891306731c97046b33513dbc5fe5773e0e1148f36ab99de",
+      "both_success": 0,
+      "overall": {
+        "attempts": 1000,
+        "successes": 0,
+        "success_fraction": 0,
+        "sustained_lifts": 4,
+        "collisions": 24,
+        "early_touches": 116,
+        "outcomes": {
+          "collision": 24,
+          "no_lift": 972,
+          "unstable_placement": 4
+        }
+      }
+    }
+  }
+}

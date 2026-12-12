@@ -20,3 +20,11 @@ Seed 617034, 500 simultaneous two-object scenes. Each row covers 1,165,000 world
 * [CI run](https://github.com/rickyegl/Fri2-Research/actions/runs/48952579731)
 
 The timing runs used the development workspace before commit. The published code adds an explicit Warp solver configuration check and records its effective tolerance. The native trace is an opt-in optimization. The original simulator remains the default.
+
+## Independent verification
+
+The [GitHub two-worker run](../../history/48952579731-1/) on the published code produced 23,445 steps/s with the Python reference and 50,768 with the compiled trace. Both ledgers matched byte for byte. Both recorded 677 placements and 912 lifts on seed 617034. The one-placement difference from the local host also appears in the original [cross-host comparison](../617034/).
+
+On [seed 617035](independent-617035.json), seven local workers ran the same 500 new scenes through each path. The reference did 50,831 steps/s and the compiled trace did 123,098 steps/s. Both delivered 680 verified placements, 902 sustained lifts and 224 successful pairs. The open controls produced four sustained lifts through incidental contact and zero verified placements. Both 1,000-row ledgers matched byte for byte between implementations. Each rate is a single observation. Differences in timing between seeds include host load and scene complexity.
+
+For this secondary check we called sim.trial.episode and warpbench.native.episode_fast in separate process pools on indices 0 through 499, with seed 617035 and the open flag set first to false, then to true. Each timed pass included creation of its worker pool and JSONL output. Native times also include trace compilation. We compared complete sorted-key rows in scene and arm order.
