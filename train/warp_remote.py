@@ -1,4 +1,5 @@
 """Run inside an isolated Colab session. Archive partial diagnostics on subprocess failure."""
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -40,7 +41,13 @@ def main():
 
         try:
             if not run('hardware',['nvidia-smi']): return
-            if not run('venv',[sys.executable,'-m','venv','venv']): return
+            # Colab's system Python can ship without ensurepip, which breaks `python -m venv`.
+            # Fall back to uv (preinstalled on Colab) to create the same isolated venv with pip.
+            if importlib.util.find_spec('ensurepip'):
+                venv = [sys.executable,'-m','venv','venv']
+            else:
+                venv = ['uv','venv','--seed','--python',sys.executable,'venv']
+            if not run('venv',venv): return
             if not run('install',[py,'-m','pip','install','-q','-r','warpbench/requirements.txt']): return
             if not run('grip_tests',
                        [py,'-m','unittest','-v','warpbench.checks.TestWarp']): return
