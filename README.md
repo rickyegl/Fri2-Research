@@ -2,6 +2,12 @@
 
 RoboCup@Home manipulation research for up to two UFACTORY xArm 6 arms and a Jetson AGX Xavier. The objective is verified, first-attempt placements per minute over complete tasks. The system counts misses and unfinished work.
 
+## Dual xArm 6 in MuJoCo
+
+[Run, replay or export the scene](docs/physics.md) · [Colab agent commands](docs/physics.md#colab-agent-handoff) · [Initial results by object](sim/results/617034/) · [Latest physics benchmark](https://github.com/rickyegl/Fri2-Research/tree/benchmarks/physics)
+
+The first 500 paired scenes produced 912 sustained lifts and 678 verified placements in 1,000 attempts. Both arms succeeded in 228 scenes. A matched open-jaw control produced zero verified placements. This is a simulated tabletop baseline using approximate grippers, rigid objects and noisy known poses.
+
 ## Start with a CPU replay
 
 Use Python 3.10+ and NumPy. Run from the checkout root.

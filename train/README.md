@@ -2,6 +2,8 @@
 
 Start from a clean checkout of [Fri2-Research](https://github.com/rickyegl/Fri2-Research) on the machine that already has Colab access. The [official CLI](https://github.com/googlecolab/google-colab-cli) handles authentication. The runner uploads a small allowlist of training files and only the specified dataset. It allocates a fresh L4, downloads outputs to an ignored archive, then stops the session on exit. An interrupted network connection may require checking `colab sessions` and stopping an orphaned session.
 
+For the dual-arm contact benchmark, follow the [Colab agent handoff](../docs/physics.md#colab-agent-handoff). It uses a separate simulation runner.
+
 ## Infrastructure check
 
 ```bash

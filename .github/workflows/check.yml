@@ -57,9 +57,37 @@ jobs:
         run: |
           source /opt/ros/humble/setup.bash
           python3 -m scripts.ros_check
+  physics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r sim/requirements.txt
+      - run: python -m unittest -v tests.test_physics
+      - name: Run paired contact benchmark and audit all 1000 attempts
+        shell: bash
+        run: |
+          python -m sim.benchmark --workers 2 --attempts 1000 --seed 617034 --out "$RUNNER_TEMP/physics"
+          python -m scripts.physics_audit "$RUNNER_TEMP/physics" --attempts 1000
+          cat "$RUNNER_TEMP/physics/README.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: physics-report
+          path: ${{ runner.temp }}/physics/
+          if-no-files-found: error
+          retention-days: 7
   save-benchmark:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule')
-    needs: [test, ros-humble]
+    needs: [test, ros-humble, physics]
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions:
@@ -75,6 +103,10 @@ jobs:
         with:
           name: synthetic-report
           path: ${{ runner.temp }}/report
+      - uses: actions/download-artifact@v4
+        with:
+          name: physics-report
+          path: ${{ runner.temp }}/physics
       - name: Append report without changing main
         shell: bash
         run: |
@@ -94,13 +126,23 @@ jobs:
           test ! -e "$entry"
           cp "$report/result.json" "$entry"
           git add -- "$entry"
+          physics="$RUNNER_TEMP/physics"
+          jq -e --arg head "$GITHUB_SHA" '.source==$head and .engine=="MuJoCo" and .overall.attempts==1000' "$physics/summary.json"
+          folder="physics/history/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          test ! -e "$folder"
+          mkdir -p "$folder"
+          cp "$physics"/{summary.json,trials.jsonl,README.md} "$folder/"
+          git add -- "$folder"
           # A slower, older run may finish after a newer push.
           latest=$(git ls-remote origin refs/heads/main | cut -f1)
           if [[ "$latest" == "$GITHUB_SHA" || ! -e README.md ]]; then
             cp "$report/README.md" README.md
-            git add -- README.md
+            printf '\n[MuJoCo paired contact results](physics/README.md)\n' >> README.md
+            cp "$physics/README.md" physics/README.md
+            printf '\n[Raw trials and summary](history/%s-%s/)\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> physics/README.md
+            git add -- README.md physics/README.md
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Record synthetic benchmark for ${GITHUB_SHA:0:10} (run $GITHUB_RUN_ID)"
+          git commit -m "Record MuJoCo and synthetic benchmarks for ${GITHUB_SHA:0:10} (run $GITHUB_RUN_ID)"
           git push origin HEAD:refs/heads/benchmarks
