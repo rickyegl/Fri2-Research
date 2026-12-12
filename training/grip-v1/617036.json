@@ -1,0 +1,235 @@
+{
+  "seed": 617036,
+  "attempts": 1000,
+  "gained": 27,
+  "lost": 1,
+  "delta_percentage_points": 2.6,
+  "block_interval_pp": [
+    1.979166666666667,
+    3.4375000000000004
+  ],
+  "interval_attempts": 960,
+  "regressions": [
+    [
+      482,
+      "L",
+      "instant_noodles",
+      [
+        "lost_placement"
+      ]
+    ]
+  ],
+  "open_placements": 0,
+  "no_regression": false,
+  "zero_misses": false,
+  "reference": {
+    "attempts": 1000,
+    "successes": 664,
+    "success_fraction": 0.664,
+    "sustained_lifts": 890,
+    "collisions": 49,
+    "early_touches": 124,
+    "outcomes": {
+      "collision": 49,
+      "lost_grip": 2,
+      "no_lift": 105,
+      "outside_target": 92,
+      "premature_release": 1,
+      "success": 664,
+      "unstable_placement": 87
+    }
+  },
+  "policy": {
+    "attempts": 1000,
+    "successes": 690,
+    "success_fraction": 0.69,
+    "sustained_lifts": 890,
+    "collisions": 32,
+    "early_touches": 124,
+    "outcomes": {
+      "collision": 32,
+      "lost_grip": 2,
+      "no_lift": 105,
+      "outside_target": 92,
+      "premature_release": 1,
+      "success": 690,
+      "unstable_placement": 78
+    }
+  },
+  "paired_success": [
+    226,
+    241
+  ],
+  "placements_per_sim_minute": [
+    17.098712446351932,
+    17.76824034334764
+  ],
+  "by_arm": {
+    "L": [
+      373,
+      395
+    ],
+    "R": [
+      291,
+      295
+    ]
+  },
+  "by_object": {
+    "white_shirt": [
+      20,
+      20,
+      34
+    ],
+    "grey_shirt": [
+      25,
+      25,
+      33
+    ],
+    "blue_shirt": [
+      19,
+      19,
+      34
+    ],
+    "black_shirt": [
+      20,
+      20,
+      34
+    ],
+    "hand_towel": [
+      33,
+      33,
+      34
+    ],
+    "rubiks_cube": [
+      33,
+      33,
+      33
+    ],
+    "pringles": [
+      13,
+      13,
+      33
+    ],
+    "seaweed": [
+      33,
+      33,
+      33
+    ],
+    "apple": [
+      23,
+      23,
+      34
+    ],
+    "peach": [
+      25,
+      25,
+      33
+    ],
+    "mangostane": [
+      30,
+      30,
+      34
+    ],
+    "lemon": [
+      0,
+      0,
+      33
+    ],
+    "yellow_bellpepper": [
+      0,
+      0,
+      33
+    ],
+    "red_bellpepper": [
+      0,
+      0,
+      33
+    ],
+    "instant_noodles": [
+      11,
+      16,
+      34
+    ],
+    "cornflakes": [
+      32,
+      32,
+      32
+    ],
+    "coke": [
+      33,
+      33,
+      34
+    ],
+    "red_bull": [
+      1,
+      16,
+      32
+    ],
+    "milk": [
+      30,
+      30,
+      34
+    ],
+    "soju": [
+      29,
+      32,
+      32
+    ],
+    "pepsi": [
+      32,
+      32,
+      33
+    ],
+    "dishwasher_tab": [
+      34,
+      34,
+      34
+    ],
+    "sponge": [
+      33,
+      33,
+      33
+    ],
+    "toothpaste": [
+      33,
+      33,
+      33
+    ],
+    "cup": [
+      22,
+      22,
+      34
+    ],
+    "spoon": [
+      33,
+      33,
+      33
+    ],
+    "plate": [
+      0,
+      0,
+      33
+    ],
+    "knife": [
+      34,
+      34,
+      34
+    ],
+    "fork": [
+      33,
+      33,
+      33
+    ],
+    "bowl": [
+      0,
+      3,
+      34
+    ]
+  },
+  "policy_sha256": "33032293389159936d10b14f47e801f46ae3434f6764f19100fa31a37d9f7971",
+  "ledger_sha256": {
+    "original": "b0557003b774bf6351b3ebbab8ff7d515f9cea19ef10d43672bfa79eec1e73e5",
+    "policy_result": "c5f080fdfb9e8c096560ad31711641dac2cb05203793826519416ed84476bb98",
+    "open_control": "8df1d77a2baa320e44d371d7329d97fd0547f6673a506ee3240e762fcff925fe"
+  }
+}

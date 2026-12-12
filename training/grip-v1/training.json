@@ -1,0 +1,219 @@
+{
+  "code": "7f89f87870964f81397300190f1af746159fb0ac",
+  "training": "local development workspace",
+  "config": {
+    "schema": 1,
+    "fingerprint": "d0564a0568f7f26a485de0fe18efbe9d622a6a6f13d23fe75b268cbb7ee873f7",
+    "worlds": 240,
+    "demo_worlds": 240,
+    "demo_seed": 810000,
+    "policy_seed": 9214,
+    "actions": [
+      "original",
+      "settle",
+      "light",
+      "clearance",
+      "high",
+      "high_light",
+      "early_open",
+      "soft_land"
+    ]
+  },
+  "history": [
+    {
+      "clip_fraction": 0.16875,
+      "entropy": 1.6089917903314068,
+      "value_mse": 0.09520109751606451,
+      "update": 1,
+      "seed": 810001,
+      "pose_noise": 0.4,
+      "mean_reward": 0.7677708333333333,
+      "placements": 337,
+      "collisions": 9,
+      "world_steps": 5032800,
+      "elapsed_s": 4.56
+    },
+    {
+      "clip_fraction": 0.12291666666666666,
+      "entropy": 1.5574613221836477,
+      "value_mse": 0.06854463302443786,
+      "update": 2,
+      "seed": 810002,
+      "pose_noise": 0.55,
+      "mean_reward": 0.7951249999999999,
+      "placements": 345,
+      "collisions": 4,
+      "world_steps": 5592000,
+      "elapsed_s": 4.278
+    },
+    {
+      "clip_fraction": 0.12291666666666666,
+      "entropy": 1.5365900824104277,
+      "value_mse": 0.07770287402457204,
+      "update": 3,
+      "seed": 810003,
+      "pose_noise": 0.7,
+      "mean_reward": 0.7902291666666665,
+      "placements": 343,
+      "collisions": 6,
+      "world_steps": 6151200,
+      "elapsed_s": 4.503
+    },
+    {
+      "clip_fraction": 0.12083333333333333,
+      "entropy": 1.5060414595562093,
+      "value_mse": 0.08427222756397156,
+      "update": 4,
+      "seed": 810004,
+      "pose_noise": 0.85,
+      "mean_reward": 0.7724999999999999,
+      "placements": 333,
+      "collisions": 3,
+      "world_steps": 6710400,
+      "elapsed_s": 4.565
+    },
+    {
+      "clip_fraction": 0.1125,
+      "entropy": 1.4623307801458776,
+      "value_mse": 0.07955650989923851,
+      "update": 5,
+      "seed": 810005,
+      "pose_noise": 1.0,
+      "mean_reward": 0.7964999999999999,
+      "placements": 346,
+      "collisions": 7,
+      "world_steps": 7269600,
+      "elapsed_s": 4.631
+    },
+    {
+      "clip_fraction": 0.08958333333333333,
+      "entropy": 1.4635689257844988,
+      "value_mse": 0.06926625870559656,
+      "update": 6,
+      "seed": 810006,
+      "pose_noise": 1.0,
+      "mean_reward": 0.7941458333333332,
+      "placements": 344,
+      "collisions": 4,
+      "world_steps": 7828800,
+      "elapsed_s": 4.385
+    },
+    {
+      "clip_fraction": 0.11041666666666666,
+      "entropy": 1.458310356225099,
+      "value_mse": 0.061788626993418805,
+      "update": 7,
+      "seed": 810007,
+      "pose_noise": 1.0,
+      "mean_reward": 0.7831666666666665,
+      "placements": 340,
+      "collisions": 4,
+      "world_steps": 8388000,
+      "elapsed_s": 4.329
+    },
+    {
+      "clip_fraction": 0.10208333333333333,
+      "entropy": 1.4647265891642292,
+      "value_mse": 0.060360943644316135,
+      "update": 8,
+      "seed": 810008,
+      "pose_noise": 1.0,
+      "mean_reward": 0.7919583333333332,
+      "placements": 342,
+      "collisions": 3,
+      "world_steps": 8947200,
+      "elapsed_s": 4.597
+    },
+    {
+      "clip_fraction": 0.0875,
+      "entropy": 1.447455263296313,
+      "value_mse": 0.050258100563975165,
+      "update": 9,
+      "seed": 810009,
+      "pose_noise": 1.0,
+      "mean_reward": 0.7906458333333332,
+      "placements": 339,
+      "collisions": 0,
+      "world_steps": 9506400,
+      "elapsed_s": 4.627
+    },
+    {
+      "clip_fraction": 0.10625,
+      "entropy": 1.4535974903935065,
+      "value_mse": 0.05689501129076232,
+      "update": 10,
+      "seed": 810010,
+      "pose_noise": 1.0,
+      "mean_reward": 0.8034166666666666,
+      "placements": 347,
+      "collisions": 3,
+      "world_steps": 10065600,
+      "elapsed_s": 4.488
+    }
+  ],
+  "validation": {
+    "validation_original": {
+      "attempts": 3600,
+      "successes": 2447,
+      "success_fraction": 0.6797222222222222,
+      "sustained_lifts": 3244,
+      "collisions": 163,
+      "early_touches": 418,
+      "outcomes": {
+        "collision": 163,
+        "lost_grip": 11,
+        "no_lift": 335,
+        "outside_target": 342,
+        "success": 2447,
+        "unstable_placement": 302
+      }
+    },
+    "validation_ppo": {
+      "attempts": 3600,
+      "successes": 2612,
+      "success_fraction": 0.7255555555555555,
+      "sustained_lifts": 3236,
+      "collisions": 15,
+      "early_touches": 404,
+      "outcomes": {
+        "collision": 15,
+        "no_lift": 358,
+        "outside_target": 342,
+        "success": 2612,
+        "unstable_placement": 273
+      }
+    },
+    "rejected-1": {
+      "attempts": 3600,
+      "successes": 2513,
+      "success_fraction": 0.6980555555555555,
+      "sustained_lifts": 3245,
+      "collisions": 114,
+      "early_touches": 417,
+      "outcomes": {
+        "collision": 114,
+        "lost_grip": 11,
+        "no_lift": 335,
+        "outside_target": 342,
+        "success": 2513,
+        "unstable_placement": 285
+      }
+    },
+    "validation_guarded": {
+      "attempts": 3600,
+      "successes": 2506,
+      "success_fraction": 0.6961111111111111,
+      "sustained_lifts": 3245,
+      "collisions": 114,
+      "early_touches": 417,
+      "outcomes": {
+        "collision": 114,
+        "lost_grip": 11,
+        "no_lift": 335,
+        "outside_target": 342,
+        "success": 2506,
+        "unstable_placement": 292
+      }
+    }
+  }
+}
