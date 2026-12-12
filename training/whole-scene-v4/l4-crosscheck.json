@@ -1,0 +1,91 @@
+{
+  "seed": 617034,
+  "l4_commit": "3f040eb1afdd5151df2f4a9fc1a2e1475fb85465",
+  "l4_input_sha256": "18b3b3f61d51f1101022ad13b2f042626c4a15f63bb099179577ef321c3551ff",
+  "comparisons": {
+    "baseline": {
+      "trials_sha256": "5b0e1fe95c6e9f600af005273928c0d8e94d883c00bc1fb3ff26a82484a8193f",
+      "placements": 678,
+      "disputed_outcomes": {
+        "collision": 46
+      },
+      "l4_gained": 106,
+      "l4_lost": 20
+    },
+    "probe337-on": {
+      "trials_sha256": "78fcea8ec242b41c4e43c44fae796b19de2f7cadcfc18332ec374530ea1d6fae",
+      "placements": 786,
+      "disputed_outcomes": {
+        "success": 46
+      },
+      "l4_gained": 2,
+      "l4_lost": 24
+    },
+    "native313": {
+      "trials_sha256": "fe18dbabf2708da8d4db47a8f0a27ea79302a797d8a44356246a6a17c4cfe7a5",
+      "placements": 786,
+      "disputed_outcomes": {
+        "success": 46
+      },
+      "l4_gained": 1,
+      "l4_lost": 23
+    },
+    "full/baseline": {
+      "trials_sha256": "28e9fbb4e6f8d34a0fbd9176df037a5102f488153353870183c4693103b535c3",
+      "placements": 758,
+      "disputed_outcomes": {
+        "success": 46
+      },
+      "l4_gained": 6,
+      "l4_lost": 0
+    }
+  },
+  "ids": [
+    "3R",
+    "4R",
+    "18L",
+    "31R",
+    "36L",
+    "65L",
+    "67L",
+    "72R",
+    "83L",
+    "93L",
+    "111R",
+    "121R",
+    "144L",
+    "150L",
+    "173R",
+    "181R",
+    "198L",
+    "209L",
+    "224R",
+    "233L",
+    "239L",
+    "241R",
+    "243R",
+    "245L",
+    "256L",
+    "270R",
+    "277L",
+    "281L",
+    "303R",
+    "326L",
+    "326R",
+    "343L",
+    "350R",
+    "375L",
+    "407L",
+    "410R",
+    "414L",
+    "416R",
+    "422R",
+    "427L",
+    "429L",
+    "447R",
+    "451R",
+    "453L",
+    "482R",
+    "488R"
+  ]
+}

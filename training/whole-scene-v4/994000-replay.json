@@ -1,0 +1,182 @@
+{
+  "seed": 994000,
+  "source": "68e19e4a7005e5af1c99c915335f48d3828a11ca",
+  "integrated": {
+    "overall": {
+      "attempts": 1000,
+      "successes": 1000,
+      "success_fraction": 1.0,
+      "sustained_lifts": 1000,
+      "collisions": 0,
+      "early_touches": 0,
+      "outcomes": {
+        "success": 1000
+      }
+    },
+    "both": 500,
+    "attempted_scenes": 500,
+    "world_steps": 1278425,
+    "sim_seconds": 2556.85,
+    "placements_per_sim_minute": 23.466374640671138,
+    "complete_pair_placements_per_sim_minute": 23.466374640671138,
+    "serial_scenes": 123,
+    "max_joint_speed_rad_s": 3.84567,
+    "by_strategy": {
+      "clamp": {
+        "attempts": 88,
+        "successes": 88,
+        "success_fraction": 1.0,
+        "sustained_lifts": 88,
+        "collisions": 0,
+        "early_touches": 0,
+        "outcomes": {
+          "success": 88
+        }
+      },
+      "parallel": {
+        "attempts": 754,
+        "successes": 754,
+        "success_fraction": 1.0,
+        "sustained_lifts": 754,
+        "collisions": 0,
+        "early_touches": 0,
+        "outcomes": {
+          "success": 754
+        }
+      },
+      "rim": {
+        "attempts": 34,
+        "successes": 34,
+        "success_fraction": 1.0,
+        "sustained_lifts": 34,
+        "collisions": 0,
+        "early_touches": 0,
+        "outcomes": {
+          "success": 34
+        }
+      },
+      "single": {
+        "attempts": 124,
+        "successes": 124,
+        "success_fraction": 1.0,
+        "sustained_lifts": 124,
+        "collisions": 0,
+        "early_touches": 0,
+        "outcomes": {
+          "success": 124
+        }
+      }
+    },
+    "sha256": "3b209c9dadd1972e83dca0794b2896c0f81d9d112f0022a420490d5a31bf91d0"
+  },
+  "shape_open": {
+    "overall": {
+      "attempts": 1000,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 52,
+      "early_touches": 0,
+      "outcomes": {
+        "collision": 52,
+        "no_lift": 948
+      }
+    },
+    "both": 0,
+    "attempted_scenes": 500,
+    "world_steps": 1278425,
+    "sim_seconds": 2556.85,
+    "placements_per_sim_minute": 0.0,
+    "complete_pair_placements_per_sim_minute": 0.0,
+    "serial_scenes": 123,
+    "max_joint_speed_rad_s": 8.08798,
+    "by_strategy": {
+      "clamp": {
+        "attempts": 88,
+        "successes": 0,
+        "success_fraction": 0.0,
+        "sustained_lifts": 0,
+        "collisions": 23,
+        "early_touches": 0,
+        "outcomes": {
+          "collision": 23,
+          "no_lift": 65
+        }
+      },
+      "parallel": {
+        "attempts": 754,
+        "successes": 0,
+        "success_fraction": 0.0,
+        "sustained_lifts": 0,
+        "collisions": 0,
+        "early_touches": 0,
+        "outcomes": {
+          "no_lift": 754
+        }
+      },
+      "rim": {
+        "attempts": 34,
+        "successes": 0,
+        "success_fraction": 0.0,
+        "sustained_lifts": 0,
+        "collisions": 3,
+        "early_touches": 0,
+        "outcomes": {
+          "collision": 3,
+          "no_lift": 31
+        }
+      },
+      "single": {
+        "attempts": 124,
+        "successes": 0,
+        "success_fraction": 0.0,
+        "sustained_lifts": 0,
+        "collisions": 26,
+        "early_touches": 0,
+        "outcomes": {
+          "collision": 26,
+          "no_lift": 98
+        }
+      }
+    },
+    "sha256": "6b1bd8bbaa5db8dfa0edd5b718517e41b92068de75852dcdb6b6e7c9c5d7541b"
+  },
+  "prior_controller": {
+    "gained": 4,
+    "lost": 0,
+    "regressions": [],
+    "rate_ratio": 1.0046679079970469,
+    "events": {},
+    "open_placements": 0,
+    "open_lifts": 0,
+    "qualified": true,
+    "zero_misses": true
+  },
+  "v3_shape_reference": {
+    "gained": 111,
+    "lost": 0,
+    "regressions": [],
+    "rate_ratio": 1.0250591097256045,
+    "events": {},
+    "open_placements": 0,
+    "open_lifts": 0,
+    "qualified": true,
+    "zero_misses": true
+  },
+  "changed_scenes": [
+    280,
+    346
+  ],
+  "before": {
+    "attempts": 1000,
+    "successes": 996,
+    "success_fraction": 0.996,
+    "sustained_lifts": 998,
+    "collisions": 4,
+    "early_touches": 0,
+    "outcomes": {
+      "collision": 4,
+      "success": 996
+    }
+  }
+}
