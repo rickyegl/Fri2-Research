@@ -1,5 +1,5 @@
 """Select a feasible parallel, single-arm or shared transfer from noisy detections."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import numpy as np
 from sim.scene import GAP, SIDES, DT
 from sim.control import ik
@@ -38,7 +38,7 @@ def side_clamp(estimate,opened,compression=.0045,variant='direct',tangent=0.):
         angle = yaw+k*np.pi/2
         # At an oblique approach the wrists converge. Prefer the longer
         # span if it can provide a wider lateral corridor for both arms.
-        if variant=='orthogonal':
+        if variant in ('orthogonal','orthogonal_extended'):
             step = 1 if angle<np.pi/2 else -1
             angle += step*np.pi/2
             k += step
@@ -53,7 +53,7 @@ def side_clamp(estimate,opened,compression=.0045,variant='direct',tangent=0.):
     # Retain opposing normals and compensate the offset at the destination.
     xy += tangent*np.array([-axis[1],axis[0]])
     z = max(.006,h-.075)+.145*planner.LIFT+.001*planner.LAND
-    half_gap = .039 if variant=='extended' else .027
+    half_gap = .039 if variant in ('extended','orthogonal_extended') else .027
     edge = width/2+half_gap+.012
     squeeze = np.zeros(STEPS) if opened else ramp('close')-ramp('release')
     reach = edge+.012-(.012+compression)*squeeze
@@ -89,17 +89,26 @@ def transfer(i,item,estimate,base,opened,shared,variant,tangent):
     return move(np.column_stack((path,rest) if not i else (rest,path)),owner,'single')
 
 
+def palm_clearance(it):
+    """Raise the planned contact height 3 mm for tall, narrow cans."""
+    w,l,h = it.size
+    if it.kind=='can' and w<.06 and h>2.3*w:
+        return replace(it,size=(w,l,h+.003))
+    return it
+
+
 def schedule(items,seed,index,base,opened=False,dispatch=True,*,observations=None,guard=False):
     if observations is None:
         estimates = [planner.observation(it,seed,index,i) for i,it in enumerate(items)]
     else:
         # Use the same external frame throughout, including routing and hover.
         items = estimates = observations
-    r = items[1]
-    # For upright produce, the selected closing axis is the fitted short
-    # axis. Check the estimated total clearance before choosing a local hand.
     if guard and (not dispatch or observations is None):
         raise ValueError('clearance guard needs measured poses and dispatch')
+    if guard:
+        items = estimates = [palm_clearance(it) for it in estimates]
+    r = items[1]
+    # Check spare jaw travel along the estimated closing axis.
     direct = r.kind in ('fruit','box','fold','can')
     spare = GAP['R']-r.size[0]
     cross_first = guard and direct and spare<.004
@@ -120,6 +129,9 @@ def schedule(items,seed,index,base,opened=False,dispatch=True,*,observations=Non
             options.append(('orthogonal',0.))
             options.extend(('extended',t) for t in (.012,-.012,.024,-.024))
         options.append(('cross',0.))
+    if guard and wide and r.kind=='fold' and spare<.003:
+        # Maintain the same opposed contacts but give the wrists more room.
+        options.append(('orthogonal_extended',0.))
     if cross_first and not wide and r.size[0]<=GAP['L']-.003:
         options.append(('cross',0.))
     if not guard or not direct or spare>=.003:

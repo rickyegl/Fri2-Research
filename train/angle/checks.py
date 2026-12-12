@@ -51,6 +51,18 @@ class Angle(unittest.TestCase):
         with self.assertRaises(ValueError):
             schedule(items,0,0,BASE,guard=True)
 
+    def test_clearance_regressions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lib = compile_trace(tmp)
+            for key in ((996000,127),(997000,119),(997000,155),(997000,207)):
+                for row in evaluate(key,lib):
+                    if row['policy']=='fitted':
+                        self.assertEqual(row['outcome'],'success')
+                        self.assertFalse(row['open_lift'])
+                        self.assertNotEqual(row['open_outcome'],'success')
+                        if key==(996000,127) and row['arm']=='R':
+                            self.assertEqual(row['strategy'],'clamp')
+
     def test_gates(self):
         base = dict(seed='1',scene='0',name='cube',mode='720p',ticks='1000',
                     lift='1',hit='0',touch='0',drop='0',outcome='success',

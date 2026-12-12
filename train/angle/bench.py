@@ -16,7 +16,7 @@ from train.v4.world import execute
 from warpbench.native import compile_trace
 from .fit import observations
 
-SEEDS = (995000,996000,997000)
+SEEDS = (995000,996000,997000,998000)
 MODES = ('1080p','720p')
 
 

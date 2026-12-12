@@ -13,7 +13,7 @@ def stats(rows):
     ok = sum(r['outcome']=='success' for r in rows)
     ticks = sum(int(r['ticks']) for r in rows[::2])
     angles = {}
-    for name in ('lemon','red_bellpepper','yellow_bellpepper','peach'):
+    for name in ('lemon','red_bellpepper','yellow_bellpepper','peach','apple'):
         err = [float(r['yaw_deg']) for r in rows if r['name']==name and r['yaw_deg']]
         if err:
             angles[name] = np.round(np.percentile(err,[50,95]),3).tolist()
@@ -76,7 +76,7 @@ def report(out,scenes):
              'Rates use simulated movement time. Camera and planning latency are excluded.','',
              '| Scenes | Depth | Before | Fitted | Before/min | Fitted/min | Open lifts before → after | Open placements before → after | New adverse events | Pass |',
              '|---|---|---:|---:|---:|---:|---:|---:|---:|---|']
-    for key,seeds in [('Replay',SEEDS[:2]),('Fresh',SEEDS[2:])]+[(str(s),[s]) for s in SEEDS]:
+    for key,seeds in [('Replay',SEEDS[:2]),('Development',SEEDS[2:3]),('Fresh',SEEDS[3:])]+[(str(s),[s]) for s in SEEDS]:
         output[key] = {}
         for mode in MODES:
             a,b = [[r for seed in seeds for r in runs[seed,mode][j]] for j in (0,1)]
@@ -87,7 +87,7 @@ def report(out,scenes):
                          f"{x['per_minute']:.3f} | {y['per_minute']:.3f} | "
                          f"{x['open_lifts']} → {y['open_lifts']} | {x['open_placed']} → {y['open_placed']} | "
                          f"{len(c['regressions'])} | {'yes' if c['passed'] else 'no'} |")
-    lines += ['','The replay pools 995000 and 996000. Fresh seed 997000 uses the same catalog with new scene draws. '
+    lines += ['','The replay pools 995000 and 996000. 997000 informed the follow-up changes. Fresh seed 998000 uses the same catalog with new scene draws. '
               'Rows by seed repeat those totals in detail. The same scenes run at both resolutions.','',
               '## Median absolute yaw error in degrees','',
               '| Scenes | Depth | Object | Before | Fitted |','|---|---|---|---:|---:|']
@@ -101,7 +101,7 @@ def report(out,scenes):
               'and at least the previous simulated rate. The run checks each individual seed and mode.','',
               '[Methods](https://github.com/rickyegl/Fri2-Research/blob/main/docs/angle.md) · '
               '[Detailed counts and changed attempts](summary.json) · '
-              '[995000](995000.csv) · [996000](996000.csv) · [997000](997000.csv)','']
+              '[995000](995000.csv) · [996000](996000.csv) · [997000](997000.csv) · [998000](998000.csv)','']
     (out/'summary.json').write_text(json.dumps(output,indent=2)+'\n')
     (out/'README.md').write_text('\n'.join(lines))
     return all(result['passed'] for g in output.values() for result in g.values())

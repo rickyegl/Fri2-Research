@@ -39,7 +39,7 @@ def residual(name,radii,points,params):
 def refine(item,xyz):
     """Robust Gauss-Newton with multiple yaw starts and a free vertical offset."""
     name = item.name
-    if name not in (*PRODUCE,'peach') or len(xyz)<60:
+    if name not in (*PRODUCE,'peach','apple') or len(xyz)<60:
         return item
     half = np.array(CATALOG[name][1:4])*.5
     scale = item.size[0]*500/half[0]
