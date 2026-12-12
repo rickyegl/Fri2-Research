@@ -16,9 +16,15 @@ colab new -s "$session" --gpu L4
 trap 'colab stop -s "$session" || echo "Check colab sessions for $session" >&2; rm -rf "$tmp"' EXIT
 colab upload -s "$session" "$tmp/code.zip" /content/warp.zip
 colab upload -s "$session" "$tmp/revision" /content/revision
-colab exec -s "$session" -f train/warp_remote.py
+status=0
+# A dropped connection must not discard completed results: download the latest archive anyway.
+colab exec -s "$session" -f train/warp_remote.py || {
+  status=$?
+  echo "Remote run failed or disconnected (status $status). Downloading the latest archive." >&2
+}
 mkdir -p artifacts
 zip="artifacts/$session.zip"
 colab download -s "$session" /content/warp-results.zip "$zip"
 echo "Downloaded $zip"
 python3 -m warpbench.verify "$zip" "$sha"
+exit "$status"
