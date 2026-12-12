@@ -1,0 +1,389 @@
+{
+  "measured": false,
+  "entry_seconds": 25,
+  "entry_end": "T",
+  "usable_jaw_mm": [
+    115,
+    80
+  ],
+  "travel": {
+    "T": {
+      "T": 0,
+      "D": 7,
+      "C": 6,
+      "W": 6,
+      "P": 5,
+      "F": 7
+    },
+    "D": {
+      "T": 7,
+      "D": 0,
+      "C": 6,
+      "W": 8,
+      "P": 5,
+      "F": 9
+    },
+    "C": {
+      "T": 6,
+      "D": 6,
+      "C": 0,
+      "W": 8,
+      "P": 7,
+      "F": 9
+    },
+    "W": {
+      "T": 6,
+      "D": 8,
+      "C": 8,
+      "W": 0,
+      "P": 7,
+      "F": 3
+    },
+    "P": {
+      "T": 5,
+      "D": 5,
+      "C": 7,
+      "W": 7,
+      "P": 0,
+      "F": 8
+    },
+    "F": {
+      "T": 7,
+      "D": 9,
+      "C": 9,
+      "W": 3,
+      "P": 8,
+      "F": 0
+    }
+  },
+  "routes": [
+    {
+      "name": "plate",
+      "start": "T",
+      "end": "D",
+      "tasks": [
+        "plate"
+      ],
+      "seconds": 28,
+      "arms": 1,
+      "validated": false,
+      "hands": "R",
+      "jaw_mm": [
+        14
+      ]
+    },
+    {
+      "name": "cup",
+      "start": "T",
+      "end": "D",
+      "tasks": [
+        "cup"
+      ],
+      "seconds": 22,
+      "arms": 1,
+      "validated": false,
+      "hands": "L",
+      "jaw_mm": [
+        79
+      ]
+    },
+    {
+      "name": "utensil",
+      "start": "T",
+      "end": "D",
+      "tasks": [
+        "utensil"
+      ],
+      "seconds": 25,
+      "arms": 1,
+      "validated": false,
+      "hands": "R",
+      "jaw_mm": [
+        12
+      ]
+    },
+    {
+      "name": "trash",
+      "start": "T",
+      "end": "W",
+      "tasks": [
+        "trash"
+      ],
+      "seconds": 21,
+      "arms": 1,
+      "validated": false,
+      "hands": "L",
+      "jaw_mm": [
+        52
+      ]
+    },
+    {
+      "name": "grocery1",
+      "start": "T",
+      "end": "C",
+      "tasks": [
+        "grocery1"
+      ],
+      "seconds": 22,
+      "arms": 1,
+      "validated": false,
+      "hands": "L",
+      "jaw_mm": [
+        64
+      ]
+    },
+    {
+      "name": "grocery2",
+      "start": "T",
+      "end": "C",
+      "tasks": [
+        "grocery2"
+      ],
+      "seconds": 22,
+      "arms": 1,
+      "validated": false,
+      "hands": "L",
+      "jaw_mm": [
+        78
+      ]
+    },
+    {
+      "name": "tablet",
+      "start": "P",
+      "end": "D",
+      "tasks": [
+        "tablet"
+      ],
+      "seconds": 26,
+      "arms": 1,
+      "validated": false,
+      "hands": "R",
+      "jaw_mm": [
+        25
+      ],
+      "requires": [
+        "push_rack"
+      ]
+    },
+    {
+      "name": "floor_trash",
+      "start": "F",
+      "end": "W",
+      "tasks": [
+        "floor_trash"
+      ],
+      "seconds": 24,
+      "arms": 1,
+      "validated": false,
+      "hands": "L",
+      "jaw_mm": [
+        47
+      ]
+    },
+    {
+      "name": "bowl",
+      "start": "P",
+      "end": "T",
+      "tasks": [
+        "bowl"
+      ],
+      "seconds": 21,
+      "arms": 1,
+      "validated": false,
+      "hands": "R",
+      "jaw_mm": [
+        16
+      ]
+    },
+    {
+      "name": "spoon",
+      "start": "P",
+      "end": "T",
+      "tasks": [
+        "spoon"
+      ],
+      "seconds": 22,
+      "arms": 1,
+      "validated": false,
+      "hands": "R",
+      "jaw_mm": [
+        12
+      ]
+    },
+    {
+      "name": "milk",
+      "start": "C",
+      "end": "T",
+      "tasks": [
+        "milk"
+      ],
+      "seconds": 25,
+      "arms": 1,
+      "validated": false,
+      "hands": "L",
+      "jaw_mm": [
+        77
+      ]
+    },
+    {
+      "name": "cereal",
+      "start": "C",
+      "end": "T",
+      "tasks": [
+        "cereal"
+      ],
+      "seconds": 24,
+      "arms": 1,
+      "validated": false,
+      "hands": "L",
+      "jaw_mm": [
+        74
+      ]
+    },
+    {
+      "name": "cup + utensil",
+      "start": "T",
+      "end": "D",
+      "tasks": [
+        "cup",
+        "utensil"
+      ],
+      "seconds": 33,
+      "arms": 2,
+      "validated": false,
+      "hands": "LR",
+      "jaw_mm": [
+        79,
+        12
+      ]
+    },
+    {
+      "name": "two groceries",
+      "start": "T",
+      "end": "C",
+      "tasks": [
+        "grocery1",
+        "grocery2"
+      ],
+      "seconds": 34,
+      "arms": 2,
+      "validated": false,
+      "hands": "LR",
+      "jaw_mm": [
+        64,
+        78
+      ]
+    },
+    {
+      "name": "bowl + spoon",
+      "start": "P",
+      "end": "T",
+      "tasks": [
+        "bowl",
+        "spoon"
+      ],
+      "seconds": 34,
+      "arms": 2,
+      "validated": false,
+      "hands": "LR",
+      "jaw_mm": [
+        16,
+        12
+      ]
+    },
+    {
+      "name": "milk + cereal",
+      "start": "C",
+      "end": "T",
+      "tasks": [
+        "milk",
+        "cereal"
+      ],
+      "seconds": 38,
+      "arms": 2,
+      "validated": false,
+      "hands": "LR",
+      "jaw_mm": [
+        77,
+        74
+      ]
+    },
+    {
+      "name": "open_door",
+      "start": "D",
+      "end": "D",
+      "tasks": [
+        "open_door"
+      ],
+      "seconds": 16,
+      "arms": 1,
+      "validated": false
+    },
+    {
+      "name": "pull_rack",
+      "start": "D",
+      "end": "D",
+      "tasks": [
+        "pull_rack"
+      ],
+      "seconds": 10,
+      "arms": 1,
+      "validated": false
+    },
+    {
+      "name": "push_rack",
+      "start": "D",
+      "end": "D",
+      "tasks": [
+        "push_rack"
+      ],
+      "seconds": 10,
+      "arms": 1,
+      "validated": false
+    },
+    {
+      "name": "close_door",
+      "start": "D",
+      "end": "D",
+      "tasks": [
+        "close_door"
+      ],
+      "seconds": 14,
+      "arms": 1,
+      "validated": false
+    },
+    {
+      "name": "open_milk",
+      "start": "T",
+      "end": "T",
+      "tasks": [
+        "open_milk"
+      ],
+      "seconds": 30,
+      "arms": 1,
+      "validated": false
+    },
+    {
+      "name": "pour_milk",
+      "start": "T",
+      "end": "T",
+      "tasks": [
+        "pour_milk"
+      ],
+      "seconds": 19,
+      "arms": 1,
+      "validated": false
+    },
+    {
+      "name": "pour_cereal",
+      "start": "T",
+      "end": "T",
+      "tasks": [
+        "pour_cereal"
+      ],
+      "seconds": 17,
+      "arms": 1,
+      "validated": false
+    }
+  ]
+}

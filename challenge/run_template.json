@@ -1,0 +1,95 @@
+{
+  "elapsed_s": 0,
+  "incident_free": false,
+  "referee_points": null,
+  "attempts": [
+    {
+      "task": "plate",
+      "ok": false,
+      "destination_verified": false
+    },
+    {
+      "task": "cup",
+      "ok": false,
+      "destination_verified": false
+    },
+    {
+      "task": "utensil",
+      "ok": false,
+      "destination_verified": false
+    },
+    {
+      "task": "trash",
+      "ok": false,
+      "destination_verified": false
+    },
+    {
+      "task": "grocery1",
+      "ok": false,
+      "destination_verified": false
+    },
+    {
+      "task": "grocery2",
+      "ok": false,
+      "destination_verified": false
+    },
+    {
+      "task": "tablet",
+      "ok": false,
+      "destination_verified": false
+    },
+    {
+      "task": "floor_trash",
+      "ok": false,
+      "destination_verified": false
+    },
+    {
+      "task": "bowl",
+      "ok": false,
+      "destination_verified": false
+    },
+    {
+      "task": "spoon",
+      "ok": false,
+      "destination_verified": false
+    },
+    {
+      "task": "milk",
+      "ok": false,
+      "destination_verified": false
+    },
+    {
+      "task": "cereal",
+      "ok": false,
+      "destination_verified": false
+    },
+    {
+      "task": "open_door",
+      "ok": false
+    },
+    {
+      "task": "pull_rack",
+      "ok": false
+    },
+    {
+      "task": "push_rack",
+      "ok": false
+    },
+    {
+      "task": "close_door",
+      "ok": false
+    },
+    {
+      "task": "open_milk",
+      "ok": false
+    },
+    {
+      "task": "pour_milk",
+      "ok": false
+    },
+    {
+      "task": "pour_cereal",
+      "ok": false
+    }
+  ]
+}
