@@ -1,0 +1,2836 @@
+{
+  "all_modes": {
+    "1080p": {
+      "center_mm": {
+        "median_abs": 1.374,
+        "p95_abs": 2.475
+      },
+      "diameter_mm": {
+        "median_abs": 0.877,
+        "p95_abs": 2.284
+      },
+      "lifted": 68,
+      "n": 256,
+      "outcomes": {
+        "collision": 30,
+        "lost_grip": 18,
+        "no_lift": 140,
+        "success": 68
+      },
+      "placed": 68,
+      "relief_mm": {
+        "median_abs": 0.345,
+        "p95_abs": 0.8
+      },
+      "rim_mm": {
+        "median_abs": 1.097,
+        "p95_abs": 2.501
+      }
+    },
+    "720p": {
+      "center_mm": {
+        "median_abs": 1.363,
+        "p95_abs": 2.561
+      },
+      "diameter_mm": {
+        "median_abs": 0.5,
+        "p95_abs": 1.986
+      },
+      "lifted": 70,
+      "n": 256,
+      "outcomes": {
+        "collision": 31,
+        "lost_grip": 13,
+        "no_lift": 142,
+        "success": 70
+      },
+      "placed": 70,
+      "relief_mm": {
+        "median_abs": 0.538,
+        "p95_abs": 1.354
+      },
+      "rim_mm": {
+        "median_abs": 1.418,
+        "p95_abs": 3.195
+      }
+    },
+    "adaptive": {
+      "center_mm": {
+        "median_abs": 1.374,
+        "p95_abs": 2.475
+      },
+      "diameter_mm": {
+        "median_abs": 0.877,
+        "p95_abs": 2.284
+      },
+      "lifted": 79,
+      "n": 256,
+      "outcomes": {
+        "collision": 19,
+        "lost_grip": 5,
+        "no_lift": 155,
+        "success": 77
+      },
+      "placed": 77,
+      "relief_mm": {
+        "median_abs": 0.345,
+        "p95_abs": 0.8
+      },
+      "rim_mm": {
+        "median_abs": 1.097,
+        "p95_abs": 2.501
+      }
+    },
+    "adaptive_open": {
+      "center_mm": {
+        "median_abs": 1.374,
+        "p95_abs": 2.475
+      },
+      "diameter_mm": {
+        "median_abs": 0.877,
+        "p95_abs": 2.284
+      },
+      "lifted": 0,
+      "n": 256,
+      "outcomes": {
+        "no_lift": 256
+      },
+      "placed": 0,
+      "relief_mm": {
+        "median_abs": 0.345,
+        "p95_abs": 0.8
+      },
+      "rim_mm": {
+        "median_abs": 1.097,
+        "p95_abs": 2.501
+      }
+    },
+    "damaged": {
+      "center_mm": {
+        "median_abs": 2.107,
+        "p95_abs": 4.005
+      },
+      "diameter_mm": {
+        "median_abs": 8.28,
+        "p95_abs": 9.902
+      },
+      "lifted": 137,
+      "n": 256,
+      "outcomes": {
+        "collision": 33,
+        "lost_grip": 63,
+        "no_lift": 25,
+        "premature_release": 1,
+        "success": 134
+      },
+      "placed": 134,
+      "relief_mm": {
+        "median_abs": 0.954,
+        "p95_abs": 3.055
+      },
+      "rim_mm": {
+        "median_abs": 1.486,
+        "p95_abs": 3.969
+      }
+    },
+    "exact": {
+      "center_mm": {
+        "median_abs": 0.0,
+        "p95_abs": 0.0
+      },
+      "diameter_mm": {
+        "median_abs": 0.0,
+        "p95_abs": 0.0
+      },
+      "lifted": 72,
+      "n": 256,
+      "outcomes": {
+        "collision": 31,
+        "lost_grip": 28,
+        "no_lift": 125,
+        "success": 72
+      },
+      "placed": 72,
+      "relief_mm": {
+        "median_abs": 0.0,
+        "p95_abs": 0.0
+      },
+      "rim_mm": {
+        "median_abs": 0.0,
+        "p95_abs": 0.0
+      }
+    },
+    "inset4": {
+      "center_mm": {
+        "median_abs": 1.374,
+        "p95_abs": 2.475
+      },
+      "diameter_mm": {
+        "median_abs": 0.877,
+        "p95_abs": 2.284
+      },
+      "lifted": 134,
+      "n": 256,
+      "outcomes": {
+        "collision": 37,
+        "lost_grip": 56,
+        "no_lift": 31,
+        "premature_release": 3,
+        "success": 129
+      },
+      "placed": 129,
+      "relief_mm": {
+        "median_abs": 0.345,
+        "p95_abs": 0.8
+      },
+      "rim_mm": {
+        "median_abs": 1.097,
+        "p95_abs": 2.501
+      }
+    },
+    "inset4_open": {
+      "center_mm": {
+        "median_abs": 1.374,
+        "p95_abs": 2.475
+      },
+      "diameter_mm": {
+        "median_abs": 0.877,
+        "p95_abs": 2.284
+      },
+      "lifted": 0,
+      "n": 256,
+      "outcomes": {
+        "collision": 9,
+        "no_lift": 247
+      },
+      "placed": 0,
+      "relief_mm": {
+        "median_abs": 0.345,
+        "p95_abs": 0.8
+      },
+      "rim_mm": {
+        "median_abs": 1.097,
+        "p95_abs": 2.501
+      }
+    },
+    "inset8": {
+      "center_mm": {
+        "median_abs": 1.374,
+        "p95_abs": 2.475
+      },
+      "diameter_mm": {
+        "median_abs": 0.877,
+        "p95_abs": 2.284
+      },
+      "lifted": 161,
+      "n": 256,
+      "outcomes": {
+        "collision": 2,
+        "lost_grip": 88,
+        "no_lift": 5,
+        "premature_release": 34,
+        "success": 127
+      },
+      "placed": 127,
+      "relief_mm": {
+        "median_abs": 0.345,
+        "p95_abs": 0.8
+      },
+      "rim_mm": {
+        "median_abs": 1.097,
+        "p95_abs": 2.501
+      }
+    },
+    "inset8_open": {
+      "center_mm": {
+        "median_abs": 1.374,
+        "p95_abs": 2.475
+      },
+      "diameter_mm": {
+        "median_abs": 0.877,
+        "p95_abs": 2.284
+      },
+      "lifted": 0,
+      "n": 256,
+      "outcomes": {
+        "collision": 7,
+        "no_lift": 249
+      },
+      "placed": 0,
+      "relief_mm": {
+        "median_abs": 0.345,
+        "p95_abs": 0.8
+      },
+      "rim_mm": {
+        "median_abs": 1.097,
+        "p95_abs": 2.501
+      }
+    },
+    "open": {
+      "center_mm": {
+        "median_abs": 1.374,
+        "p95_abs": 2.475
+      },
+      "diameter_mm": {
+        "median_abs": 0.877,
+        "p95_abs": 2.284
+      },
+      "lifted": 0,
+      "n": 256,
+      "outcomes": {
+        "collision": 7,
+        "no_lift": 249
+      },
+      "placed": 0,
+      "relief_mm": {
+        "median_abs": 0.345,
+        "p95_abs": 0.8
+      },
+      "rim_mm": {
+        "median_abs": 1.097,
+        "p95_abs": 2.501
+      }
+    }
+  },
+  "baseline_m": 0.12,
+  "camera_height_m": 0.8,
+  "cases": 32,
+  "excluding_proxy": {
+    "1080p": {
+      "center_mm": {
+        "median_abs": 1.367,
+        "p95_abs": 2.455
+      },
+      "diameter_mm": {
+        "median_abs": 0.794,
+        "p95_abs": 1.344
+      },
+      "lifted": 36,
+      "n": 224,
+      "outcomes": {
+        "collision": 30,
+        "lost_grip": 18,
+        "no_lift": 140,
+        "success": 36
+      },
+      "placed": 36,
+      "relief_mm": {
+        "median_abs": 0.309,
+        "p95_abs": 0.704
+      },
+      "rim_mm": {
+        "median_abs": 1.097,
+        "p95_abs": 2.486
+      }
+    },
+    "720p": {
+      "center_mm": {
+        "median_abs": 1.36,
+        "p95_abs": 2.554
+      },
+      "diameter_mm": {
+        "median_abs": 0.441,
+        "p95_abs": 1.341
+      },
+      "lifted": 38,
+      "n": 224,
+      "outcomes": {
+        "collision": 31,
+        "lost_grip": 13,
+        "no_lift": 142,
+        "success": 38
+      },
+      "placed": 38,
+      "relief_mm": {
+        "median_abs": 0.509,
+        "p95_abs": 1.247
+      },
+      "rim_mm": {
+        "median_abs": 1.414,
+        "p95_abs": 3.189
+      }
+    },
+    "adaptive": {
+      "center_mm": {
+        "median_abs": 1.367,
+        "p95_abs": 2.455
+      },
+      "diameter_mm": {
+        "median_abs": 0.794,
+        "p95_abs": 1.344
+      },
+      "lifted": 47,
+      "n": 224,
+      "outcomes": {
+        "collision": 19,
+        "lost_grip": 5,
+        "no_lift": 155,
+        "success": 45
+      },
+      "placed": 45,
+      "relief_mm": {
+        "median_abs": 0.309,
+        "p95_abs": 0.704
+      },
+      "rim_mm": {
+        "median_abs": 1.097,
+        "p95_abs": 2.486
+      }
+    },
+    "adaptive_open": {
+      "center_mm": {
+        "median_abs": 1.367,
+        "p95_abs": 2.455
+      },
+      "diameter_mm": {
+        "median_abs": 0.794,
+        "p95_abs": 1.344
+      },
+      "lifted": 0,
+      "n": 224,
+      "outcomes": {
+        "no_lift": 224
+      },
+      "placed": 0,
+      "relief_mm": {
+        "median_abs": 0.309,
+        "p95_abs": 0.704
+      },
+      "rim_mm": {
+        "median_abs": 1.097,
+        "p95_abs": 2.486
+      }
+    },
+    "damaged": {
+      "center_mm": {
+        "median_abs": 2.146,
+        "p95_abs": 4.059
+      },
+      "diameter_mm": {
+        "median_abs": 8.427,
+        "p95_abs": 9.965
+      },
+      "lifted": 105,
+      "n": 224,
+      "outcomes": {
+        "collision": 33,
+        "lost_grip": 63,
+        "no_lift": 25,
+        "premature_release": 1,
+        "success": 102
+      },
+      "placed": 102,
+      "relief_mm": {
+        "median_abs": 0.966,
+        "p95_abs": 3.212
+      },
+      "rim_mm": {
+        "median_abs": 1.565,
+        "p95_abs": 4.115
+      }
+    },
+    "exact": {
+      "center_mm": {
+        "median_abs": 0.0,
+        "p95_abs": 0.0
+      },
+      "diameter_mm": {
+        "median_abs": 0.0,
+        "p95_abs": 0.0
+      },
+      "lifted": 40,
+      "n": 224,
+      "outcomes": {
+        "collision": 31,
+        "lost_grip": 28,
+        "no_lift": 125,
+        "success": 40
+      },
+      "placed": 40,
+      "relief_mm": {
+        "median_abs": 0.0,
+        "p95_abs": 0.0
+      },
+      "rim_mm": {
+        "median_abs": 0.0,
+        "p95_abs": 0.0
+      }
+    },
+    "inset4": {
+      "center_mm": {
+        "median_abs": 1.367,
+        "p95_abs": 2.455
+      },
+      "diameter_mm": {
+        "median_abs": 0.794,
+        "p95_abs": 1.344
+      },
+      "lifted": 102,
+      "n": 224,
+      "outcomes": {
+        "collision": 37,
+        "lost_grip": 56,
+        "no_lift": 31,
+        "premature_release": 2,
+        "success": 98
+      },
+      "placed": 98,
+      "relief_mm": {
+        "median_abs": 0.309,
+        "p95_abs": 0.704
+      },
+      "rim_mm": {
+        "median_abs": 1.097,
+        "p95_abs": 2.486
+      }
+    },
+    "inset4_open": {
+      "center_mm": {
+        "median_abs": 1.367,
+        "p95_abs": 2.455
+      },
+      "diameter_mm": {
+        "median_abs": 0.794,
+        "p95_abs": 1.344
+      },
+      "lifted": 0,
+      "n": 224,
+      "outcomes": {
+        "collision": 7,
+        "no_lift": 217
+      },
+      "placed": 0,
+      "relief_mm": {
+        "median_abs": 0.309,
+        "p95_abs": 0.704
+      },
+      "rim_mm": {
+        "median_abs": 1.097,
+        "p95_abs": 2.486
+      }
+    },
+    "inset8": {
+      "center_mm": {
+        "median_abs": 1.367,
+        "p95_abs": 2.455
+      },
+      "diameter_mm": {
+        "median_abs": 0.794,
+        "p95_abs": 1.344
+      },
+      "lifted": 160,
+      "n": 224,
+      "outcomes": {
+        "collision": 2,
+        "lost_grip": 57,
+        "no_lift": 5,
+        "premature_release": 33,
+        "success": 127
+      },
+      "placed": 127,
+      "relief_mm": {
+        "median_abs": 0.309,
+        "p95_abs": 0.704
+      },
+      "rim_mm": {
+        "median_abs": 1.097,
+        "p95_abs": 2.486
+      }
+    },
+    "inset8_open": {
+      "center_mm": {
+        "median_abs": 1.367,
+        "p95_abs": 2.455
+      },
+      "diameter_mm": {
+        "median_abs": 0.794,
+        "p95_abs": 1.344
+      },
+      "lifted": 0,
+      "n": 224,
+      "outcomes": {
+        "collision": 6,
+        "no_lift": 218
+      },
+      "placed": 0,
+      "relief_mm": {
+        "median_abs": 0.309,
+        "p95_abs": 0.704
+      },
+      "rim_mm": {
+        "median_abs": 1.097,
+        "p95_abs": 2.486
+      }
+    },
+    "open": {
+      "center_mm": {
+        "median_abs": 1.367,
+        "p95_abs": 2.455
+      },
+      "diameter_mm": {
+        "median_abs": 0.794,
+        "p95_abs": 1.344
+      },
+      "lifted": 0,
+      "n": 224,
+      "outcomes": {
+        "collision": 6,
+        "no_lift": 218
+      },
+      "placed": 0,
+      "relief_mm": {
+        "median_abs": 0.309,
+        "p95_abs": 0.704
+      },
+      "rim_mm": {
+        "median_abs": 1.097,
+        "p95_abs": 2.486
+      }
+    }
+  },
+  "pairs": {
+    "1080p->adaptive": {
+      "gained": 9,
+      "lost": 0
+    },
+    "1080p->damaged": {
+      "gained": 66,
+      "lost": 0
+    },
+    "1080p->inset4": {
+      "gained": 62,
+      "lost": 0
+    },
+    "1080p->inset8": {
+      "gained": 115,
+      "lost": 24
+    },
+    "720p->1080p": {
+      "gained": 0,
+      "lost": 2
+    },
+    "exact->1080p": {
+      "gained": 0,
+      "lost": 4
+    }
+  },
+  "profiles": {
+    "deep_pasta": {
+      "1080p": {
+        "center_mm": {
+          "median_abs": 1.445,
+          "p95_abs": 2.419
+        },
+        "diameter_mm": {
+          "median_abs": 0.878,
+          "p95_abs": 1.336
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "collision": 6,
+          "lost_grip": 16,
+          "no_lift": 10
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.386,
+          "p95_abs": 0.486
+        },
+        "rim_mm": {
+          "median_abs": 1.051,
+          "p95_abs": 2.41
+        }
+      },
+      "720p": {
+        "center_mm": {
+          "median_abs": 1.397,
+          "p95_abs": 2.424
+        },
+        "diameter_mm": {
+          "median_abs": 0.558,
+          "p95_abs": 1.331
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "collision": 7,
+          "lost_grip": 11,
+          "no_lift": 14
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.519,
+          "p95_abs": 0.848
+        },
+        "rim_mm": {
+          "median_abs": 1.334,
+          "p95_abs": 2.951
+        }
+      },
+      "adaptive": {
+        "center_mm": {
+          "median_abs": 1.445,
+          "p95_abs": 2.419
+        },
+        "diameter_mm": {
+          "median_abs": 0.878,
+          "p95_abs": 1.336
+        },
+        "lifted": 2,
+        "n": 32,
+        "outcomes": {
+          "collision": 5,
+          "no_lift": 27
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.386,
+          "p95_abs": 0.486
+        },
+        "rim_mm": {
+          "median_abs": 1.051,
+          "p95_abs": 2.41
+        }
+      },
+      "adaptive_open": {
+        "center_mm": {
+          "median_abs": 1.445,
+          "p95_abs": 2.419
+        },
+        "diameter_mm": {
+          "median_abs": 0.878,
+          "p95_abs": 1.336
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.386,
+          "p95_abs": 0.486
+        },
+        "rim_mm": {
+          "median_abs": 1.051,
+          "p95_abs": 2.41
+        }
+      },
+      "damaged": {
+        "center_mm": {
+          "median_abs": 2.296,
+          "p95_abs": 3.711
+        },
+        "diameter_mm": {
+          "median_abs": 8.316,
+          "p95_abs": 9.687
+        },
+        "lifted": 17,
+        "n": 32,
+        "outcomes": {
+          "collision": 4,
+          "lost_grip": 1,
+          "no_lift": 10,
+          "success": 17
+        },
+        "placed": 17,
+        "relief_mm": {
+          "median_abs": 0.754,
+          "p95_abs": 0.935
+        },
+        "rim_mm": {
+          "median_abs": 1.097,
+          "p95_abs": 2.868
+        }
+      },
+      "exact": {
+        "center_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        },
+        "diameter_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "collision": 5,
+          "lost_grip": 20,
+          "no_lift": 7
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        },
+        "rim_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        }
+      },
+      "inset4": {
+        "center_mm": {
+          "median_abs": 1.445,
+          "p95_abs": 2.419
+        },
+        "diameter_mm": {
+          "median_abs": 0.878,
+          "p95_abs": 1.336
+        },
+        "lifted": 18,
+        "n": 32,
+        "outcomes": {
+          "collision": 5,
+          "lost_grip": 1,
+          "no_lift": 8,
+          "success": 18
+        },
+        "placed": 18,
+        "relief_mm": {
+          "median_abs": 0.386,
+          "p95_abs": 0.486
+        },
+        "rim_mm": {
+          "median_abs": 1.051,
+          "p95_abs": 2.41
+        }
+      },
+      "inset4_open": {
+        "center_mm": {
+          "median_abs": 1.445,
+          "p95_abs": 2.419
+        },
+        "diameter_mm": {
+          "median_abs": 0.878,
+          "p95_abs": 1.336
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.386,
+          "p95_abs": 0.486
+        },
+        "rim_mm": {
+          "median_abs": 1.051,
+          "p95_abs": 2.41
+        }
+      },
+      "inset8": {
+        "center_mm": {
+          "median_abs": 1.445,
+          "p95_abs": 2.419
+        },
+        "diameter_mm": {
+          "median_abs": 0.878,
+          "p95_abs": 1.336
+        },
+        "lifted": 29,
+        "n": 32,
+        "outcomes": {
+          "collision": 1,
+          "no_lift": 2,
+          "success": 29
+        },
+        "placed": 29,
+        "relief_mm": {
+          "median_abs": 0.386,
+          "p95_abs": 0.486
+        },
+        "rim_mm": {
+          "median_abs": 1.051,
+          "p95_abs": 2.41
+        }
+      },
+      "inset8_open": {
+        "center_mm": {
+          "median_abs": 1.445,
+          "p95_abs": 2.419
+        },
+        "diameter_mm": {
+          "median_abs": 0.878,
+          "p95_abs": 1.336
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.386,
+          "p95_abs": 0.486
+        },
+        "rim_mm": {
+          "median_abs": 1.051,
+          "p95_abs": 2.41
+        }
+      },
+      "open": {
+        "center_mm": {
+          "median_abs": 1.445,
+          "p95_abs": 2.419
+        },
+        "diameter_mm": {
+          "median_abs": 0.878,
+          "p95_abs": 1.336
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.386,
+          "p95_abs": 0.486
+        },
+        "rim_mm": {
+          "median_abs": 1.051,
+          "p95_abs": 2.41
+        }
+      }
+    },
+    "dessert": {
+      "1080p": {
+        "center_mm": {
+          "median_abs": 1.397,
+          "p95_abs": 2.426
+        },
+        "diameter_mm": {
+          "median_abs": 0.54,
+          "p95_abs": 0.89
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "collision": 10,
+          "no_lift": 22
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.161,
+          "p95_abs": 0.267
+        },
+        "rim_mm": {
+          "median_abs": 1.141,
+          "p95_abs": 2.186
+        }
+      },
+      "720p": {
+        "center_mm": {
+          "median_abs": 1.397,
+          "p95_abs": 2.386
+        },
+        "diameter_mm": {
+          "median_abs": 0.226,
+          "p95_abs": 0.852
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "collision": 10,
+          "no_lift": 22
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.287,
+          "p95_abs": 0.605
+        },
+        "rim_mm": {
+          "median_abs": 1.429,
+          "p95_abs": 2.812
+        }
+      },
+      "adaptive": {
+        "center_mm": {
+          "median_abs": 1.397,
+          "p95_abs": 2.426
+        },
+        "diameter_mm": {
+          "median_abs": 0.54,
+          "p95_abs": 0.89
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "collision": 9,
+          "no_lift": 23
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.161,
+          "p95_abs": 0.267
+        },
+        "rim_mm": {
+          "median_abs": 1.141,
+          "p95_abs": 2.186
+        }
+      },
+      "adaptive_open": {
+        "center_mm": {
+          "median_abs": 1.397,
+          "p95_abs": 2.426
+        },
+        "diameter_mm": {
+          "median_abs": 0.54,
+          "p95_abs": 0.89
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.161,
+          "p95_abs": 0.267
+        },
+        "rim_mm": {
+          "median_abs": 1.141,
+          "p95_abs": 2.186
+        }
+      },
+      "damaged": {
+        "center_mm": {
+          "median_abs": 1.877,
+          "p95_abs": 3.498
+        },
+        "diameter_mm": {
+          "median_abs": 7.997,
+          "p95_abs": 9.81
+        },
+        "lifted": 9,
+        "n": 32,
+        "outcomes": {
+          "collision": 15,
+          "lost_grip": 5,
+          "no_lift": 5,
+          "premature_release": 1,
+          "success": 6
+        },
+        "placed": 6,
+        "relief_mm": {
+          "median_abs": 0.233,
+          "p95_abs": 0.497
+        },
+        "rim_mm": {
+          "median_abs": 1.159,
+          "p95_abs": 2.424
+        }
+      },
+      "exact": {
+        "center_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        },
+        "diameter_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "collision": 10,
+          "no_lift": 22
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        },
+        "rim_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        }
+      },
+      "inset4": {
+        "center_mm": {
+          "median_abs": 1.397,
+          "p95_abs": 2.426
+        },
+        "diameter_mm": {
+          "median_abs": 0.54,
+          "p95_abs": 0.89
+        },
+        "lifted": 7,
+        "n": 32,
+        "outcomes": {
+          "collision": 18,
+          "lost_grip": 2,
+          "no_lift": 7,
+          "premature_release": 2,
+          "success": 3
+        },
+        "placed": 3,
+        "relief_mm": {
+          "median_abs": 0.161,
+          "p95_abs": 0.267
+        },
+        "rim_mm": {
+          "median_abs": 1.141,
+          "p95_abs": 2.186
+        }
+      },
+      "inset4_open": {
+        "center_mm": {
+          "median_abs": 1.397,
+          "p95_abs": 2.426
+        },
+        "diameter_mm": {
+          "median_abs": 0.54,
+          "p95_abs": 0.89
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.161,
+          "p95_abs": 0.267
+        },
+        "rim_mm": {
+          "median_abs": 1.141,
+          "p95_abs": 2.186
+        }
+      },
+      "inset8": {
+        "center_mm": {
+          "median_abs": 1.397,
+          "p95_abs": 2.426
+        },
+        "diameter_mm": {
+          "median_abs": 0.54,
+          "p95_abs": 0.89
+        },
+        "lifted": 32,
+        "n": 32,
+        "outcomes": {
+          "premature_release": 1,
+          "success": 31
+        },
+        "placed": 31,
+        "relief_mm": {
+          "median_abs": 0.161,
+          "p95_abs": 0.267
+        },
+        "rim_mm": {
+          "median_abs": 1.141,
+          "p95_abs": 2.186
+        }
+      },
+      "inset8_open": {
+        "center_mm": {
+          "median_abs": 1.397,
+          "p95_abs": 2.426
+        },
+        "diameter_mm": {
+          "median_abs": 0.54,
+          "p95_abs": 0.89
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.161,
+          "p95_abs": 0.267
+        },
+        "rim_mm": {
+          "median_abs": 1.141,
+          "p95_abs": 2.186
+        }
+      },
+      "open": {
+        "center_mm": {
+          "median_abs": 1.397,
+          "p95_abs": 2.426
+        },
+        "diameter_mm": {
+          "median_abs": 0.54,
+          "p95_abs": 0.89
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.161,
+          "p95_abs": 0.267
+        },
+        "rim_mm": {
+          "median_abs": 1.141,
+          "p95_abs": 2.186
+        }
+      }
+    },
+    "opal_glass": {
+      "1080p": {
+        "center_mm": {
+          "median_abs": 1.27,
+          "p95_abs": 2.282
+        },
+        "diameter_mm": {
+          "median_abs": 0.887,
+          "p95_abs": 1.351
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.557,
+          "p95_abs": 0.674
+        },
+        "rim_mm": {
+          "median_abs": 1.09,
+          "p95_abs": 2.617
+        }
+      },
+      "720p": {
+        "center_mm": {
+          "median_abs": 1.304,
+          "p95_abs": 2.418
+        },
+        "diameter_mm": {
+          "median_abs": 0.423,
+          "p95_abs": 1.409
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.75,
+          "p95_abs": 1.073
+        },
+        "rim_mm": {
+          "median_abs": 1.26,
+          "p95_abs": 3.333
+        }
+      },
+      "adaptive": {
+        "center_mm": {
+          "median_abs": 1.27,
+          "p95_abs": 2.282
+        },
+        "diameter_mm": {
+          "median_abs": 0.887,
+          "p95_abs": 1.351
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.557,
+          "p95_abs": 0.674
+        },
+        "rim_mm": {
+          "median_abs": 1.09,
+          "p95_abs": 2.617
+        }
+      },
+      "adaptive_open": {
+        "center_mm": {
+          "median_abs": 1.27,
+          "p95_abs": 2.282
+        },
+        "diameter_mm": {
+          "median_abs": 0.887,
+          "p95_abs": 1.351
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.557,
+          "p95_abs": 0.674
+        },
+        "rim_mm": {
+          "median_abs": 1.09,
+          "p95_abs": 2.617
+        }
+      },
+      "damaged": {
+        "center_mm": {
+          "median_abs": 2.28,
+          "p95_abs": 3.624
+        },
+        "diameter_mm": {
+          "median_abs": 8.692,
+          "p95_abs": 10.159
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "collision": 1,
+          "lost_grip": 31
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 1.812,
+          "p95_abs": 2.141
+        },
+        "rim_mm": {
+          "median_abs": 1.755,
+          "p95_abs": 4.052
+        }
+      },
+      "exact": {
+        "center_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        },
+        "diameter_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "lost_grip": 4,
+          "no_lift": 28
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        },
+        "rim_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        }
+      },
+      "inset4": {
+        "center_mm": {
+          "median_abs": 1.27,
+          "p95_abs": 2.282
+        },
+        "diameter_mm": {
+          "median_abs": 0.887,
+          "p95_abs": 1.351
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "lost_grip": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.557,
+          "p95_abs": 0.674
+        },
+        "rim_mm": {
+          "median_abs": 1.09,
+          "p95_abs": 2.617
+        }
+      },
+      "inset4_open": {
+        "center_mm": {
+          "median_abs": 1.27,
+          "p95_abs": 2.282
+        },
+        "diameter_mm": {
+          "median_abs": 0.887,
+          "p95_abs": 1.351
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.557,
+          "p95_abs": 0.674
+        },
+        "rim_mm": {
+          "median_abs": 1.09,
+          "p95_abs": 2.617
+        }
+      },
+      "inset8": {
+        "center_mm": {
+          "median_abs": 1.27,
+          "p95_abs": 2.282
+        },
+        "diameter_mm": {
+          "median_abs": 0.887,
+          "p95_abs": 1.351
+        },
+        "lifted": 6,
+        "n": 32,
+        "outcomes": {
+          "lost_grip": 26,
+          "premature_release": 6
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.557,
+          "p95_abs": 0.674
+        },
+        "rim_mm": {
+          "median_abs": 1.09,
+          "p95_abs": 2.617
+        }
+      },
+      "inset8_open": {
+        "center_mm": {
+          "median_abs": 1.27,
+          "p95_abs": 2.282
+        },
+        "diameter_mm": {
+          "median_abs": 0.887,
+          "p95_abs": 1.351
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.557,
+          "p95_abs": 0.674
+        },
+        "rim_mm": {
+          "median_abs": 1.09,
+          "p95_abs": 2.617
+        }
+      },
+      "open": {
+        "center_mm": {
+          "median_abs": 1.27,
+          "p95_abs": 2.282
+        },
+        "diameter_mm": {
+          "median_abs": 0.887,
+          "p95_abs": 1.351
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.557,
+          "p95_abs": 0.674
+        },
+        "rim_mm": {
+          "median_abs": 1.09,
+          "p95_abs": 2.617
+        }
+      }
+    },
+    "picnic": {
+      "1080p": {
+        "center_mm": {
+          "median_abs": 1.381,
+          "p95_abs": 2.519
+        },
+        "diameter_mm": {
+          "median_abs": 0.641,
+          "p95_abs": 1.119
+        },
+        "lifted": 4,
+        "n": 32,
+        "outcomes": {
+          "collision": 5,
+          "lost_grip": 2,
+          "no_lift": 21,
+          "success": 4
+        },
+        "placed": 4,
+        "relief_mm": {
+          "median_abs": 0.137,
+          "p95_abs": 0.279
+        },
+        "rim_mm": {
+          "median_abs": 1.132,
+          "p95_abs": 2.23
+        }
+      },
+      "720p": {
+        "center_mm": {
+          "median_abs": 1.335,
+          "p95_abs": 2.58
+        },
+        "diameter_mm": {
+          "median_abs": 0.379,
+          "p95_abs": 1.032
+        },
+        "lifted": 6,
+        "n": 32,
+        "outcomes": {
+          "collision": 5,
+          "lost_grip": 2,
+          "no_lift": 19,
+          "success": 6
+        },
+        "placed": 6,
+        "relief_mm": {
+          "median_abs": 0.303,
+          "p95_abs": 0.625
+        },
+        "rim_mm": {
+          "median_abs": 1.48,
+          "p95_abs": 2.775
+        }
+      },
+      "adaptive": {
+        "center_mm": {
+          "median_abs": 1.381,
+          "p95_abs": 2.519
+        },
+        "diameter_mm": {
+          "median_abs": 0.641,
+          "p95_abs": 1.119
+        },
+        "lifted": 13,
+        "n": 32,
+        "outcomes": {
+          "collision": 4,
+          "lost_grip": 4,
+          "no_lift": 11,
+          "success": 13
+        },
+        "placed": 13,
+        "relief_mm": {
+          "median_abs": 0.137,
+          "p95_abs": 0.279
+        },
+        "rim_mm": {
+          "median_abs": 1.132,
+          "p95_abs": 2.23
+        }
+      },
+      "adaptive_open": {
+        "center_mm": {
+          "median_abs": 1.381,
+          "p95_abs": 2.519
+        },
+        "diameter_mm": {
+          "median_abs": 0.641,
+          "p95_abs": 1.119
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.137,
+          "p95_abs": 0.279
+        },
+        "rim_mm": {
+          "median_abs": 1.132,
+          "p95_abs": 2.23
+        }
+      },
+      "damaged": {
+        "center_mm": {
+          "median_abs": 2.089,
+          "p95_abs": 3.554
+        },
+        "diameter_mm": {
+          "median_abs": 8.112,
+          "p95_abs": 9.371
+        },
+        "lifted": 32,
+        "n": 32,
+        "outcomes": {
+          "success": 32
+        },
+        "placed": 32,
+        "relief_mm": {
+          "median_abs": 1.798,
+          "p95_abs": 2.353
+        },
+        "rim_mm": {
+          "median_abs": 1.871,
+          "p95_abs": 4.116
+        }
+      },
+      "exact": {
+        "center_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        },
+        "diameter_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        },
+        "lifted": 8,
+        "n": 32,
+        "outcomes": {
+          "collision": 4,
+          "lost_grip": 4,
+          "no_lift": 16,
+          "success": 8
+        },
+        "placed": 8,
+        "relief_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        },
+        "rim_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        }
+      },
+      "inset4": {
+        "center_mm": {
+          "median_abs": 1.381,
+          "p95_abs": 2.519
+        },
+        "diameter_mm": {
+          "median_abs": 0.641,
+          "p95_abs": 1.119
+        },
+        "lifted": 32,
+        "n": 32,
+        "outcomes": {
+          "success": 32
+        },
+        "placed": 32,
+        "relief_mm": {
+          "median_abs": 0.137,
+          "p95_abs": 0.279
+        },
+        "rim_mm": {
+          "median_abs": 1.132,
+          "p95_abs": 2.23
+        }
+      },
+      "inset4_open": {
+        "center_mm": {
+          "median_abs": 1.381,
+          "p95_abs": 2.519
+        },
+        "diameter_mm": {
+          "median_abs": 0.641,
+          "p95_abs": 1.119
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.137,
+          "p95_abs": 0.279
+        },
+        "rim_mm": {
+          "median_abs": 1.132,
+          "p95_abs": 2.23
+        }
+      },
+      "inset8": {
+        "center_mm": {
+          "median_abs": 1.381,
+          "p95_abs": 2.519
+        },
+        "diameter_mm": {
+          "median_abs": 0.641,
+          "p95_abs": 1.119
+        },
+        "lifted": 32,
+        "n": 32,
+        "outcomes": {
+          "success": 32
+        },
+        "placed": 32,
+        "relief_mm": {
+          "median_abs": 0.137,
+          "p95_abs": 0.279
+        },
+        "rim_mm": {
+          "median_abs": 1.132,
+          "p95_abs": 2.23
+        }
+      },
+      "inset8_open": {
+        "center_mm": {
+          "median_abs": 1.381,
+          "p95_abs": 2.519
+        },
+        "diameter_mm": {
+          "median_abs": 0.641,
+          "p95_abs": 1.119
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.137,
+          "p95_abs": 0.279
+        },
+        "rim_mm": {
+          "median_abs": 1.132,
+          "p95_abs": 2.23
+        }
+      },
+      "open": {
+        "center_mm": {
+          "median_abs": 1.381,
+          "p95_abs": 2.519
+        },
+        "diameter_mm": {
+          "median_abs": 0.641,
+          "p95_abs": 1.119
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.137,
+          "p95_abs": 0.279
+        },
+        "rim_mm": {
+          "median_abs": 1.132,
+          "p95_abs": 2.23
+        }
+      }
+    },
+    "porcelain": {
+      "1080p": {
+        "center_mm": {
+          "median_abs": 1.263,
+          "p95_abs": 2.46
+        },
+        "diameter_mm": {
+          "median_abs": 0.993,
+          "p95_abs": 1.499
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "collision": 4,
+          "no_lift": 28
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.393,
+          "p95_abs": 0.463
+        },
+        "rim_mm": {
+          "median_abs": 1.068,
+          "p95_abs": 2.401
+        }
+      },
+      "720p": {
+        "center_mm": {
+          "median_abs": 1.355,
+          "p95_abs": 2.334
+        },
+        "diameter_mm": {
+          "median_abs": 0.639,
+          "p95_abs": 1.433
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "collision": 3,
+          "no_lift": 29
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.563,
+          "p95_abs": 0.834
+        },
+        "rim_mm": {
+          "median_abs": 1.409,
+          "p95_abs": 2.923
+        }
+      },
+      "adaptive": {
+        "center_mm": {
+          "median_abs": 1.263,
+          "p95_abs": 2.46
+        },
+        "diameter_mm": {
+          "median_abs": 0.993,
+          "p95_abs": 1.499
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.393,
+          "p95_abs": 0.463
+        },
+        "rim_mm": {
+          "median_abs": 1.068,
+          "p95_abs": 2.401
+        }
+      },
+      "adaptive_open": {
+        "center_mm": {
+          "median_abs": 1.263,
+          "p95_abs": 2.46
+        },
+        "diameter_mm": {
+          "median_abs": 0.993,
+          "p95_abs": 1.499
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.393,
+          "p95_abs": 0.463
+        },
+        "rim_mm": {
+          "median_abs": 1.068,
+          "p95_abs": 2.401
+        }
+      },
+      "damaged": {
+        "center_mm": {
+          "median_abs": 2.257,
+          "p95_abs": 4.554
+        },
+        "diameter_mm": {
+          "median_abs": 8.739,
+          "p95_abs": 9.934
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "collision": 7,
+          "lost_grip": 25
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.966,
+          "p95_abs": 1.188
+        },
+        "rim_mm": {
+          "median_abs": 1.143,
+          "p95_abs": 3.155
+        }
+      },
+      "exact": {
+        "center_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        },
+        "diameter_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "collision": 6,
+          "no_lift": 26
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        },
+        "rim_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        }
+      },
+      "inset4": {
+        "center_mm": {
+          "median_abs": 1.263,
+          "p95_abs": 2.46
+        },
+        "diameter_mm": {
+          "median_abs": 0.993,
+          "p95_abs": 1.499
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "collision": 9,
+          "lost_grip": 21,
+          "no_lift": 2
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.393,
+          "p95_abs": 0.463
+        },
+        "rim_mm": {
+          "median_abs": 1.068,
+          "p95_abs": 2.401
+        }
+      },
+      "inset4_open": {
+        "center_mm": {
+          "median_abs": 1.263,
+          "p95_abs": 2.46
+        },
+        "diameter_mm": {
+          "median_abs": 0.993,
+          "p95_abs": 1.499
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.393,
+          "p95_abs": 0.463
+        },
+        "rim_mm": {
+          "median_abs": 1.068,
+          "p95_abs": 2.401
+        }
+      },
+      "inset8": {
+        "center_mm": {
+          "median_abs": 1.263,
+          "p95_abs": 2.46
+        },
+        "diameter_mm": {
+          "median_abs": 0.993,
+          "p95_abs": 1.499
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "collision": 1,
+          "lost_grip": 31
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.393,
+          "p95_abs": 0.463
+        },
+        "rim_mm": {
+          "median_abs": 1.068,
+          "p95_abs": 2.401
+        }
+      },
+      "inset8_open": {
+        "center_mm": {
+          "median_abs": 1.263,
+          "p95_abs": 2.46
+        },
+        "diameter_mm": {
+          "median_abs": 0.993,
+          "p95_abs": 1.499
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.393,
+          "p95_abs": 0.463
+        },
+        "rim_mm": {
+          "median_abs": 1.068,
+          "p95_abs": 2.401
+        }
+      },
+      "open": {
+        "center_mm": {
+          "median_abs": 1.263,
+          "p95_abs": 2.46
+        },
+        "diameter_mm": {
+          "median_abs": 0.993,
+          "p95_abs": 1.499
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.393,
+          "p95_abs": 0.463
+        },
+        "rim_mm": {
+          "median_abs": 1.068,
+          "p95_abs": 2.401
+        }
+      }
+    },
+    "proxy": {
+      "1080p": {
+        "center_mm": {
+          "median_abs": 1.509,
+          "p95_abs": 2.504
+        },
+        "diameter_mm": {
+          "median_abs": 2.174,
+          "p95_abs": 2.602
+        },
+        "lifted": 32,
+        "n": 32,
+        "outcomes": {
+          "success": 32
+        },
+        "placed": 32,
+        "relief_mm": {
+          "median_abs": 0.551,
+          "p95_abs": 0.848
+        },
+        "rim_mm": {
+          "median_abs": 1.161,
+          "p95_abs": 2.556
+        }
+      },
+      "720p": {
+        "center_mm": {
+          "median_abs": 1.406,
+          "p95_abs": 2.732
+        },
+        "diameter_mm": {
+          "median_abs": 1.934,
+          "p95_abs": 2.733
+        },
+        "lifted": 32,
+        "n": 32,
+        "outcomes": {
+          "success": 32
+        },
+        "placed": 32,
+        "relief_mm": {
+          "median_abs": 0.955,
+          "p95_abs": 1.606
+        },
+        "rim_mm": {
+          "median_abs": 1.623,
+          "p95_abs": 3.198
+        }
+      },
+      "adaptive": {
+        "center_mm": {
+          "median_abs": 1.509,
+          "p95_abs": 2.504
+        },
+        "diameter_mm": {
+          "median_abs": 2.174,
+          "p95_abs": 2.602
+        },
+        "lifted": 32,
+        "n": 32,
+        "outcomes": {
+          "success": 32
+        },
+        "placed": 32,
+        "relief_mm": {
+          "median_abs": 0.551,
+          "p95_abs": 0.848
+        },
+        "rim_mm": {
+          "median_abs": 1.161,
+          "p95_abs": 2.556
+        }
+      },
+      "adaptive_open": {
+        "center_mm": {
+          "median_abs": 1.509,
+          "p95_abs": 2.504
+        },
+        "diameter_mm": {
+          "median_abs": 2.174,
+          "p95_abs": 2.602
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.551,
+          "p95_abs": 0.848
+        },
+        "rim_mm": {
+          "median_abs": 1.161,
+          "p95_abs": 2.556
+        }
+      },
+      "damaged": {
+        "center_mm": {
+          "median_abs": 1.849,
+          "p95_abs": 3.224
+        },
+        "diameter_mm": {
+          "median_abs": 4.117,
+          "p95_abs": 5.083
+        },
+        "lifted": 32,
+        "n": 32,
+        "outcomes": {
+          "success": 32
+        },
+        "placed": 32,
+        "relief_mm": {
+          "median_abs": 0.94,
+          "p95_abs": 1.428
+        },
+        "rim_mm": {
+          "median_abs": 1.008,
+          "p95_abs": 2.925
+        }
+      },
+      "exact": {
+        "center_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        },
+        "diameter_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        },
+        "lifted": 32,
+        "n": 32,
+        "outcomes": {
+          "success": 32
+        },
+        "placed": 32,
+        "relief_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        },
+        "rim_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        }
+      },
+      "inset4": {
+        "center_mm": {
+          "median_abs": 1.509,
+          "p95_abs": 2.504
+        },
+        "diameter_mm": {
+          "median_abs": 2.174,
+          "p95_abs": 2.602
+        },
+        "lifted": 32,
+        "n": 32,
+        "outcomes": {
+          "premature_release": 1,
+          "success": 31
+        },
+        "placed": 31,
+        "relief_mm": {
+          "median_abs": 0.551,
+          "p95_abs": 0.848
+        },
+        "rim_mm": {
+          "median_abs": 1.161,
+          "p95_abs": 2.556
+        }
+      },
+      "inset4_open": {
+        "center_mm": {
+          "median_abs": 1.509,
+          "p95_abs": 2.504
+        },
+        "diameter_mm": {
+          "median_abs": 2.174,
+          "p95_abs": 2.602
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "collision": 2,
+          "no_lift": 30
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.551,
+          "p95_abs": 0.848
+        },
+        "rim_mm": {
+          "median_abs": 1.161,
+          "p95_abs": 2.556
+        }
+      },
+      "inset8": {
+        "center_mm": {
+          "median_abs": 1.509,
+          "p95_abs": 2.504
+        },
+        "diameter_mm": {
+          "median_abs": 2.174,
+          "p95_abs": 2.602
+        },
+        "lifted": 1,
+        "n": 32,
+        "outcomes": {
+          "lost_grip": 31,
+          "premature_release": 1
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.551,
+          "p95_abs": 0.848
+        },
+        "rim_mm": {
+          "median_abs": 1.161,
+          "p95_abs": 2.556
+        }
+      },
+      "inset8_open": {
+        "center_mm": {
+          "median_abs": 1.509,
+          "p95_abs": 2.504
+        },
+        "diameter_mm": {
+          "median_abs": 2.174,
+          "p95_abs": 2.602
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "collision": 1,
+          "no_lift": 31
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.551,
+          "p95_abs": 0.848
+        },
+        "rim_mm": {
+          "median_abs": 1.161,
+          "p95_abs": 2.556
+        }
+      },
+      "open": {
+        "center_mm": {
+          "median_abs": 1.509,
+          "p95_abs": 2.504
+        },
+        "diameter_mm": {
+          "median_abs": 2.174,
+          "p95_abs": 2.602
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "collision": 1,
+          "no_lift": 31
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.551,
+          "p95_abs": 0.848
+        },
+        "rim_mm": {
+          "median_abs": 1.161,
+          "p95_abs": 2.556
+        }
+      }
+    },
+    "raised_side": {
+      "1080p": {
+        "center_mm": {
+          "median_abs": 1.417,
+          "p95_abs": 2.435
+        },
+        "diameter_mm": {
+          "median_abs": 0.621,
+          "p95_abs": 0.909
+        },
+        "lifted": 32,
+        "n": 32,
+        "outcomes": {
+          "success": 32
+        },
+        "placed": 32,
+        "relief_mm": {
+          "median_abs": 0.593,
+          "p95_abs": 1.005
+        },
+        "rim_mm": {
+          "median_abs": 1.131,
+          "p95_abs": 2.555
+        }
+      },
+      "720p": {
+        "center_mm": {
+          "median_abs": 1.411,
+          "p95_abs": 3.026
+        },
+        "diameter_mm": {
+          "median_abs": 0.272,
+          "p95_abs": 0.741
+        },
+        "lifted": 32,
+        "n": 32,
+        "outcomes": {
+          "success": 32
+        },
+        "placed": 32,
+        "relief_mm": {
+          "median_abs": 0.94,
+          "p95_abs": 1.694
+        },
+        "rim_mm": {
+          "median_abs": 1.469,
+          "p95_abs": 3.477
+        }
+      },
+      "adaptive": {
+        "center_mm": {
+          "median_abs": 1.417,
+          "p95_abs": 2.435
+        },
+        "diameter_mm": {
+          "median_abs": 0.621,
+          "p95_abs": 0.909
+        },
+        "lifted": 32,
+        "n": 32,
+        "outcomes": {
+          "success": 32
+        },
+        "placed": 32,
+        "relief_mm": {
+          "median_abs": 0.593,
+          "p95_abs": 1.005
+        },
+        "rim_mm": {
+          "median_abs": 1.131,
+          "p95_abs": 2.555
+        }
+      },
+      "adaptive_open": {
+        "center_mm": {
+          "median_abs": 1.417,
+          "p95_abs": 2.435
+        },
+        "diameter_mm": {
+          "median_abs": 0.621,
+          "p95_abs": 0.909
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.593,
+          "p95_abs": 1.005
+        },
+        "rim_mm": {
+          "median_abs": 1.131,
+          "p95_abs": 2.555
+        }
+      },
+      "damaged": {
+        "center_mm": {
+          "median_abs": 1.597,
+          "p95_abs": 3.131
+        },
+        "diameter_mm": {
+          "median_abs": 7.771,
+          "p95_abs": 9.727
+        },
+        "lifted": 32,
+        "n": 32,
+        "outcomes": {
+          "success": 32
+        },
+        "placed": 32,
+        "relief_mm": {
+          "median_abs": 2.848,
+          "p95_abs": 4.955
+        },
+        "rim_mm": {
+          "median_abs": 3.156,
+          "p95_abs": 6.086
+        }
+      },
+      "exact": {
+        "center_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        },
+        "diameter_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        },
+        "lifted": 32,
+        "n": 32,
+        "outcomes": {
+          "success": 32
+        },
+        "placed": 32,
+        "relief_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        },
+        "rim_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        }
+      },
+      "inset4": {
+        "center_mm": {
+          "median_abs": 1.417,
+          "p95_abs": 2.435
+        },
+        "diameter_mm": {
+          "median_abs": 0.621,
+          "p95_abs": 0.909
+        },
+        "lifted": 32,
+        "n": 32,
+        "outcomes": {
+          "success": 32
+        },
+        "placed": 32,
+        "relief_mm": {
+          "median_abs": 0.593,
+          "p95_abs": 1.005
+        },
+        "rim_mm": {
+          "median_abs": 1.131,
+          "p95_abs": 2.555
+        }
+      },
+      "inset4_open": {
+        "center_mm": {
+          "median_abs": 1.417,
+          "p95_abs": 2.435
+        },
+        "diameter_mm": {
+          "median_abs": 0.621,
+          "p95_abs": 0.909
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "collision": 7,
+          "no_lift": 25
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.593,
+          "p95_abs": 1.005
+        },
+        "rim_mm": {
+          "median_abs": 1.131,
+          "p95_abs": 2.555
+        }
+      },
+      "inset8": {
+        "center_mm": {
+          "median_abs": 1.417,
+          "p95_abs": 2.435
+        },
+        "diameter_mm": {
+          "median_abs": 0.621,
+          "p95_abs": 0.909
+        },
+        "lifted": 32,
+        "n": 32,
+        "outcomes": {
+          "premature_release": 24,
+          "success": 8
+        },
+        "placed": 8,
+        "relief_mm": {
+          "median_abs": 0.593,
+          "p95_abs": 1.005
+        },
+        "rim_mm": {
+          "median_abs": 1.131,
+          "p95_abs": 2.555
+        }
+      },
+      "inset8_open": {
+        "center_mm": {
+          "median_abs": 1.417,
+          "p95_abs": 2.435
+        },
+        "diameter_mm": {
+          "median_abs": 0.621,
+          "p95_abs": 0.909
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "collision": 6,
+          "no_lift": 26
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.593,
+          "p95_abs": 1.005
+        },
+        "rim_mm": {
+          "median_abs": 1.131,
+          "p95_abs": 2.555
+        }
+      },
+      "open": {
+        "center_mm": {
+          "median_abs": 1.417,
+          "p95_abs": 2.435
+        },
+        "diameter_mm": {
+          "median_abs": 0.621,
+          "p95_abs": 0.909
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "collision": 6,
+          "no_lift": 26
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.593,
+          "p95_abs": 1.005
+        },
+        "rim_mm": {
+          "median_abs": 1.131,
+          "p95_abs": 2.555
+        }
+      }
+    },
+    "stoneware": {
+      "1080p": {
+        "center_mm": {
+          "median_abs": 1.405,
+          "p95_abs": 2.232
+        },
+        "diameter_mm": {
+          "median_abs": 0.991,
+          "p95_abs": 1.485
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "collision": 5,
+          "no_lift": 27
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.186,
+          "p95_abs": 0.296
+        },
+        "rim_mm": {
+          "median_abs": 1.116,
+          "p95_abs": 2.246
+        }
+      },
+      "720p": {
+        "center_mm": {
+          "median_abs": 1.343,
+          "p95_abs": 2.395
+        },
+        "diameter_mm": {
+          "median_abs": 0.822,
+          "p95_abs": 1.532
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "collision": 6,
+          "no_lift": 26
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.319,
+          "p95_abs": 0.752
+        },
+        "rim_mm": {
+          "median_abs": 1.441,
+          "p95_abs": 2.792
+        }
+      },
+      "adaptive": {
+        "center_mm": {
+          "median_abs": 1.405,
+          "p95_abs": 2.232
+        },
+        "diameter_mm": {
+          "median_abs": 0.991,
+          "p95_abs": 1.485
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "collision": 1,
+          "lost_grip": 1,
+          "no_lift": 30
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.186,
+          "p95_abs": 0.296
+        },
+        "rim_mm": {
+          "median_abs": 1.116,
+          "p95_abs": 2.246
+        }
+      },
+      "adaptive_open": {
+        "center_mm": {
+          "median_abs": 1.405,
+          "p95_abs": 2.232
+        },
+        "diameter_mm": {
+          "median_abs": 0.991,
+          "p95_abs": 1.485
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.186,
+          "p95_abs": 0.296
+        },
+        "rim_mm": {
+          "median_abs": 1.116,
+          "p95_abs": 2.246
+        }
+      },
+      "damaged": {
+        "center_mm": {
+          "median_abs": 2.897,
+          "p95_abs": 4.711
+        },
+        "diameter_mm": {
+          "median_abs": 8.799,
+          "p95_abs": 10.084
+        },
+        "lifted": 15,
+        "n": 32,
+        "outcomes": {
+          "collision": 6,
+          "lost_grip": 1,
+          "no_lift": 10,
+          "success": 15
+        },
+        "placed": 15,
+        "relief_mm": {
+          "median_abs": 0.341,
+          "p95_abs": 0.538
+        },
+        "rim_mm": {
+          "median_abs": 1.156,
+          "p95_abs": 2.421
+        }
+      },
+      "exact": {
+        "center_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        },
+        "diameter_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "collision": 6,
+          "no_lift": 26
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        },
+        "rim_mm": {
+          "median_abs": 0.0,
+          "p95_abs": 0.0
+        }
+      },
+      "inset4": {
+        "center_mm": {
+          "median_abs": 1.405,
+          "p95_abs": 2.232
+        },
+        "diameter_mm": {
+          "median_abs": 0.991,
+          "p95_abs": 1.485
+        },
+        "lifted": 13,
+        "n": 32,
+        "outcomes": {
+          "collision": 5,
+          "no_lift": 14,
+          "success": 13
+        },
+        "placed": 13,
+        "relief_mm": {
+          "median_abs": 0.186,
+          "p95_abs": 0.296
+        },
+        "rim_mm": {
+          "median_abs": 1.116,
+          "p95_abs": 2.246
+        }
+      },
+      "inset4_open": {
+        "center_mm": {
+          "median_abs": 1.405,
+          "p95_abs": 2.232
+        },
+        "diameter_mm": {
+          "median_abs": 0.991,
+          "p95_abs": 1.485
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.186,
+          "p95_abs": 0.296
+        },
+        "rim_mm": {
+          "median_abs": 1.116,
+          "p95_abs": 2.246
+        }
+      },
+      "inset8": {
+        "center_mm": {
+          "median_abs": 1.405,
+          "p95_abs": 2.232
+        },
+        "diameter_mm": {
+          "median_abs": 0.991,
+          "p95_abs": 1.485
+        },
+        "lifted": 29,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 3,
+          "premature_release": 2,
+          "success": 27
+        },
+        "placed": 27,
+        "relief_mm": {
+          "median_abs": 0.186,
+          "p95_abs": 0.296
+        },
+        "rim_mm": {
+          "median_abs": 1.116,
+          "p95_abs": 2.246
+        }
+      },
+      "inset8_open": {
+        "center_mm": {
+          "median_abs": 1.405,
+          "p95_abs": 2.232
+        },
+        "diameter_mm": {
+          "median_abs": 0.991,
+          "p95_abs": 1.485
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.186,
+          "p95_abs": 0.296
+        },
+        "rim_mm": {
+          "median_abs": 1.116,
+          "p95_abs": 2.246
+        }
+      },
+      "open": {
+        "center_mm": {
+          "median_abs": 1.405,
+          "p95_abs": 2.232
+        },
+        "diameter_mm": {
+          "median_abs": 0.991,
+          "p95_abs": 1.485
+        },
+        "lifted": 0,
+        "n": 32,
+        "outcomes": {
+          "no_lift": 32
+        },
+        "placed": 0,
+        "relief_mm": {
+          "median_abs": 0.186,
+          "p95_abs": 0.296
+        },
+        "rim_mm": {
+          "median_abs": 1.116,
+          "p95_abs": 2.246
+        }
+      }
+    }
+  },
+  "seed": 981209,
+  "width_height_focal_px": {
+    "1080p": [
+      1920,
+      1080,
+      1066.0
+    ],
+    "2K": [
+      2208,
+      1242,
+      1066.0
+    ],
+    "720p": [
+      1280,
+      720,
+      528.0
+    ]
+  }
+}
