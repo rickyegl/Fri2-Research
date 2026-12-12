@@ -63,7 +63,8 @@ def contact(sample,job,grasp,now):
     fresh(sample['stamp'],now,job.max_age)
     values=[sample[k] for k in ('left_n','right_n','slip','gap')]
     require(np.isfinite(values).all() and min(values[:2])>0 and max(values[:2])<=job.pad_limit
-            and 0<=sample['slip']<=job.slip_limit and 0<sample['gap']<=grasp.opening,
+            and 0<=sample['slip']<=job.slip_limit and 0<sample['gap']<=grasp.opening
+            and abs(sample['gap']-grasp.width)<=job.tolerance,
             'unstable grasp')
 
 def transfer(job,hands,io,ranker=None,clock=monotonic):
@@ -107,7 +108,7 @@ def transfer(job,hands,io,ranker=None,clock=monotonic):
             if p.stage=='place': io.jaw(g.arm,g.opening)
         result=io.verify()
         fresh(result['stamp'],clock(),job.max_age)
-        require(result['label']==job.label and result['stable'] is True and
+        require(np.shape(result['xyz'])==(3,) and result['label']==job.label and result['stable'] is True and
                 np.linalg.norm(np.subtract(result['xyz'],job.destination))<=job.tolerance,
                 'unverified destination')
         error=None

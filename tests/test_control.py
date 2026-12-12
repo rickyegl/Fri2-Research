@@ -24,6 +24,14 @@ class Execution(unittest.TestCase):
         self.assertTrue(r['closed'])
         self.assertEqual(io.moves[-1],'probe')
         self.assertEqual(len(io.jaws),2)
+    def test_false_contact(self):
+        job,hands,data=fixture()
+        io=Replay(job,data)
+        read=io.contact
+        io.contact=lambda h:dict(read(h),gap=.001)
+        report=transfer(job,hands,io,clock=io.clock)
+        self.assertFalse(report['ok'])
+        self.assertNotIn('probe',io.moves)
     def test_wrong(self):
         r,io=self.trial('wrong')
         self.assertFalse(r['destination_verified'])

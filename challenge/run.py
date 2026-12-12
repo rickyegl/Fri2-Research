@@ -29,7 +29,15 @@ def run(data,driver,*,demo=False,limit=2,clock=time.monotonic):
         for name,move,duration in order:
             route=routes[name]
             if at!=route['start']: driver.navigate(at,route['start'],remaining())
-            evidence=driver.perform(route,remaining())
+            try:
+                evidence=driver.perform(route,remaining())
+            except Exception:
+                # Preserve any already verified item in an interrupted paired trip.
+                partial=getattr(driver,'current_result',{})
+                for task in route['tasks']:
+                    if task in partial:
+                        log['attempts'].append(dict(partial[task],task=task))
+                raise
             check(set(evidence)==set(route['tasks']),'incomplete route result')
             clean=True
             for task in route['tasks']:

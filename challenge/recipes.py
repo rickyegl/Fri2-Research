@@ -65,6 +65,7 @@ class Recipes:
     def perform(self,route,budget):
         end=self.io.clock()+budget
         evidence={}
+        self.current_result=evidence
         held={}
         def remaining():
             left=end-self.io.clock()
@@ -78,6 +79,7 @@ class Recipes:
             if op=='motion':self.io.motion(s['skill'],remaining())
             elif op=='navigate':self.io.goto(s['station'],remaining())
             elif op=='close':
+                evidence[s['task']]=dict(ok=False,attempts=1,destination_verified=False)
                 self.io.gripper(s['hand'],0.,remaining())
                 held[s['hand']]=s['expected_gap']
             elif op=='open':

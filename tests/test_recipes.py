@@ -28,6 +28,16 @@ class Recipe(unittest.TestCase):
         d.preflight([route])
         self.assertEqual(set(d.perform(route,100)),set(self.tasks))
         self.assertIn('hold R',io.ops)
+    def test_partial_result(self):
+        io=Transport()
+        def confirm(k,b):
+            if k=='utensil':raise RuntimeError('occluded')
+        io.confirm=confirm
+        d=Recipes(dict(recipes={'pair':self.steps}),io)
+        with self.assertRaises(RuntimeError):
+            d.perform(dict(name='pair'),100)
+        self.assertTrue(d.current_result['cup']['ok'])
+        self.assertFalse(d.current_result['utensil']['ok'])
     def test_invalid(self):
         for i in (0,1,4,5,6,7):
             with self.assertRaises(ValueError):validate(self.steps[:i]+self.steps[i+1:],self.arms,self.tasks)
