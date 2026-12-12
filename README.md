@@ -44,3 +44,13 @@ python3 -m challenge.metrics local/demo.json local/miss.json
 ```
 
 The synthetic timing fixture intentionally illustrates a 421-second timeout. The metric counts elapsed time for every start. Measured and synthetic runs must be analyzed separately.
+
+## Benchmark history
+
+[Latest synthetic benchmark](https://github.com/rickyegl/Fri2-Research/tree/benchmarks) · [Per-run JSON files](https://github.com/rickyegl/Fri2-Research/tree/benchmarks/history) · [Validation runs](https://github.com/rickyegl/Fri2-Research/actions/workflows/check.yml)
+
+The CPU validation workflow benchmarks every main push and runs daily at 01:37 UTC (10:37 Japan time, subject to runner delays). Successful validation publishes the report on the separate benchmarks branch. Pull requests only get a job summary. A failed run leaves the previous report intact. Each JSON filename contains the Actions run ID and attempt. Look up the tested commit in the source field.
+
+Run `python3 -m scripts.benchmark` locally to create local/benchmark/README.md and result.json. The default is 100 measured samples per operation after five warmups. The script uses the current Git HEAD as its identifier, so use a clean checkout for comparisons. Planner latency is CPU wall time. The seven-minute scenarios use invented input times and scripted outcomes. The report counts verified transfers up to a stop, including a final action that overruns the clock. Only a complete zero-miss run inside the deadline earns a nonzero clean rate.
+
+These reports exclude real sensor data, Xavier performance, Colab training metrics and physical competition scores. Keep measured runs separate and use `python3 -m challenge.metrics` with measured logs for offline evaluation.

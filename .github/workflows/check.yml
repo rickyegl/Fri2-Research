@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "37 1 * * *"
 permissions:
   contents: read
 jobs:
@@ -21,6 +23,21 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: python -m pip install "numpy>=1.22,<3"
       - run: bash scripts/check.sh
+      - name: Measure synthetic workloads
+        if: matrix.python-version == '3.12'
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          python -m scripts.benchmark --out "$RUNNER_TEMP/report"
+          cat "$RUNNER_TEMP/report/README.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: matrix.python-version == '3.12' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: synthetic-report
+          path: ${{ runner.temp }}/report/
+          if-no-files-found: error
+          retention-days: 7
   ros-humble:
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -40,3 +57,50 @@ jobs:
         run: |
           source /opt/ros/humble/setup.bash
           python3 -m scripts.ros_check
+  save-benchmark:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule')
+    needs: [test, ros-humble]
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    concurrency:
+      group: fri2-benchmark-history
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: synthetic-report
+          path: ${{ runner.temp }}/report
+      - name: Append report without changing main
+        shell: bash
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/report"
+          jq -e --arg head "$GITHUB_SHA" '.source == $head and .synthetic == true and .schema == 1' "$report/result.json"
+          if git ls-remote --exit-code --heads origin refs/heads/benchmarks; then
+            git fetch --depth=1 origin refs/heads/benchmarks
+            git switch -c benchmarks FETCH_HEAD
+          else
+            status=$?
+            test "$status" = 2
+            git switch --orphan benchmarks
+          fi
+          mkdir -p history
+          entry="history/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.json"
+          test ! -e "$entry"
+          cp "$report/result.json" "$entry"
+          git add -- "$entry"
+          # A slower, older run may finish after a newer push.
+          latest=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [[ "$latest" == "$GITHUB_SHA" || ! -e README.md ]]; then
+            cp "$report/README.md" README.md
+            git add -- README.md
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Record synthetic benchmark for ${GITHUB_SHA:0:10} (run $GITHUB_RUN_ID)"
+          git push origin HEAD:refs/heads/benchmarks
