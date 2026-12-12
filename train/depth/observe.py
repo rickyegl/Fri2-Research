@@ -79,7 +79,7 @@ def estimate(name,goal,xyz):
                 float(yaw),(0.,0.),0.)
 
 
-def observe(m,items,seed,i,mode):
+def clouds(m,seed,i,mode):
     original = m.geom_group.copy()
     result = []
     try:
@@ -87,8 +87,12 @@ def observe(m,items,seed,i,mode):
             m.geom_group[:] = (m.geom_bodyid==m.body(s+'item').id)*5
             points = scan(m,j,mode,half_zone=.405)
             xyz = cloud(points,mode,seed,i,stream=j)
-            item = items[j]
-            result.append(estimate(item.name,item.goal,xyz))
+            result.append(xyz)
     finally:
         m.geom_group[:] = original
     return result
+
+
+def observe(m,items,seed,i,mode):
+    return [estimate(it.name,it.goal,xyz)
+            for it,xyz in zip(items,clouds(m,seed,i,mode))]

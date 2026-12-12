@@ -89,17 +89,27 @@ def transfer(i,item,estimate,base,opened,shared,variant,tangent):
     return move(np.column_stack((path,rest) if not i else (rest,path)),owner,'single')
 
 
-def schedule(items,seed,index,base,opened=False,dispatch=True,*,observations=None):
+def schedule(items,seed,index,base,opened=False,dispatch=True,*,observations=None,guard=False):
     if observations is None:
         estimates = [planner.observation(it,seed,index,i) for i,it in enumerate(items)]
     else:
         # Use the same external frame throughout, including routing and hover.
         items = estimates = observations
     r = items[1]
+    # For upright produce, the selected closing axis is the fitted short
+    # axis. Check the estimated total clearance before choosing a local hand.
+    if guard and (not dispatch or observations is None):
+        raise ValueError('clearance guard needs measured poses and dispatch')
+    direct = r.kind in ('fruit','box','fold','can')
+    spare = GAP['R']-r.size[0]
+    cross_first = guard and direct and spare<.004
     wide = r.kind in ('fold','can') and r.size[0] > GAP['R']-.009
-    if not dispatch or (not wide and all(it.name!='plate' for it in items)):
+    can_parallel = not wide and all(it.name!='plate' for it in items)
+    def parallel():
         paths = [local_path(s,it,estimates[i],base,opened,dispatch) for i,(s,it) in enumerate(zip(SIDES,items))]
         return [Move(np.column_stack(paths),('L','R'),'parallel')]
+    if not dispatch or (can_parallel and not cross_first):
+        return parallel()
     # Take the less stable object first. In a tie clear the simple transfer first.
     order = sorted(range(2),key=lambda i:(items[i].kind!='fruit',items[i].size[2]>.145,
                                          items[i].name=='plate',i))
@@ -110,10 +120,15 @@ def schedule(items,seed,index,base,opened=False,dispatch=True,*,observations=Non
             options.append(('orthogonal',0.))
             options.extend(('extended',t) for t in (.012,-.012,.024,-.024))
         options.append(('cross',0.))
-    options.append(('single',0.))
+    if cross_first and not wide and r.size[0]<=GAP['L']-.003:
+        options.append(('cross',0.))
+    if not guard or not direct or spare>=.003:
+        options.append(('single',0.))
     for variant,tangent in options:
+        if variant=='single' and can_parallel:
+            return parallel()
         try:
-            pair = [[transfer(i,items[i],estimates[i],base,control,wide and i==1,variant,tangent)
+            pair = [[transfer(i,items[i],estimates[i],base,control,(wide or cross_first) and i==1,variant,tangent)
                      for i in order] for control in (False,True)]
         except ValueError as e:
             if str(e) not in ('outside vertical workspace','joint range'):
