@@ -1,0 +1,1377 @@
+{
+  "reference_sps": 41005.244447573124,
+  "candidate_sps": 5193.647960901331,
+  "speedup": 0.12665813924220404,
+  "engine": "MuJoCo Warp",
+  "device": "cpu",
+  "seed": 617034,
+  "reference": {
+    "attempts": 1000,
+    "successes": 678,
+    "success_fraction": 0.678,
+    "sustained_lifts": 912,
+    "collisions": 49,
+    "early_touches": 113,
+    "outcomes": {
+      "collision": 49,
+      "lost_grip": 2,
+      "no_lift": 84,
+      "outside_target": 93,
+      "success": 678,
+      "unstable_placement": 94
+    }
+  },
+  "baseline": {
+    "attempts": 1000,
+    "successes": 758,
+    "success_fraction": 0.758,
+    "sustained_lifts": 903,
+    "collisions": 3,
+    "early_touches": 114,
+    "outcomes": {
+      "collision": 3,
+      "lost_grip": 9,
+      "no_lift": 86,
+      "outside_target": 94,
+      "success": 758,
+      "unstable_placement": 50
+    }
+  },
+  "open_control": {
+    "attempts": 1000,
+    "successes": 0,
+    "success_fraction": 0.0,
+    "sustained_lifts": 1,
+    "collisions": 32,
+    "early_touches": 114,
+    "outcomes": {
+      "collision": 32,
+      "lost_grip": 1,
+      "no_lift": 966,
+      "unstable_placement": 1
+    }
+  },
+  "both_success": 291,
+  "reference_both_success": 228,
+  "changed_counts": {
+    "baseline_success_added": 105,
+    "baseline_success_lost": 25,
+    "baseline_sustained_lift_added": 1,
+    "baseline_sustained_lift_lost": 10,
+    "baseline_collision_added": 0,
+    "baseline_collision_lost": 46,
+    "baseline_premature_release_added": 2,
+    "baseline_premature_release_lost": 2,
+    "baseline_early_touch_added": 1,
+    "baseline_early_touch_lost": 0,
+    "open_control_success_added": 0,
+    "open_control_success_lost": 0,
+    "open_control_sustained_lift_added": 0,
+    "open_control_sustained_lift_lost": 0,
+    "open_control_collision_added": 20,
+    "open_control_collision_lost": 6,
+    "open_control_premature_release_added": 0,
+    "open_control_premature_release_lost": 1,
+    "open_control_early_touch_added": 1,
+    "open_control_early_touch_lost": 0
+  },
+  "changes": {
+    "baseline_success_added": [
+      [
+        3,
+        "R",
+        "red_bull"
+      ],
+      [
+        4,
+        "L",
+        "cup"
+      ],
+      [
+        4,
+        "R",
+        "pringles"
+      ],
+      [
+        15,
+        "R",
+        "soju"
+      ],
+      [
+        18,
+        "L",
+        "red_bull"
+      ],
+      [
+        21,
+        "R",
+        "bowl"
+      ],
+      [
+        29,
+        "L",
+        "bowl"
+      ],
+      [
+        31,
+        "R",
+        "red_bull"
+      ],
+      [
+        36,
+        "L",
+        "instant_noodles"
+      ],
+      [
+        36,
+        "R",
+        "bowl"
+      ],
+      [
+        46,
+        "L",
+        "bowl"
+      ],
+      [
+        63,
+        "L",
+        "bowl"
+      ],
+      [
+        64,
+        "R",
+        "bowl"
+      ],
+      [
+        65,
+        "L",
+        "red_bull"
+      ],
+      [
+        67,
+        "L",
+        "pringles"
+      ],
+      [
+        69,
+        "L",
+        "cup"
+      ],
+      [
+        72,
+        "R",
+        "red_bull"
+      ],
+      [
+        76,
+        "R",
+        "pringles"
+      ],
+      [
+        83,
+        "L",
+        "instant_noodles"
+      ],
+      [
+        93,
+        "L",
+        "pringles"
+      ],
+      [
+        100,
+        "L",
+        "bowl"
+      ],
+      [
+        108,
+        "L",
+        "instant_noodles"
+      ],
+      [
+        108,
+        "R",
+        "bowl"
+      ],
+      [
+        111,
+        "R",
+        "red_bull"
+      ],
+      [
+        116,
+        "R",
+        "pringles"
+      ],
+      [
+        121,
+        "R",
+        "red_bull"
+      ],
+      [
+        123,
+        "L",
+        "cup"
+      ],
+      [
+        134,
+        "R",
+        "bowl"
+      ],
+      [
+        136,
+        "L",
+        "bowl"
+      ],
+      [
+        142,
+        "L",
+        "pringles"
+      ],
+      [
+        144,
+        "L",
+        "red_bull"
+      ],
+      [
+        150,
+        "L",
+        "red_bull"
+      ],
+      [
+        151,
+        "L",
+        "instant_noodles"
+      ],
+      [
+        173,
+        "R",
+        "red_bull"
+      ],
+      [
+        174,
+        "L",
+        "cup"
+      ],
+      [
+        175,
+        "R",
+        "bowl"
+      ],
+      [
+        179,
+        "L",
+        "bowl"
+      ],
+      [
+        181,
+        "R",
+        "red_bull"
+      ],
+      [
+        183,
+        "L",
+        "bowl"
+      ],
+      [
+        185,
+        "L",
+        "cup"
+      ],
+      [
+        188,
+        "L",
+        "instant_noodles"
+      ],
+      [
+        198,
+        "L",
+        "pringles"
+      ],
+      [
+        198,
+        "R",
+        "bowl"
+      ],
+      [
+        209,
+        "L",
+        "red_bull"
+      ],
+      [
+        214,
+        "R",
+        "soju"
+      ],
+      [
+        224,
+        "R",
+        "red_bull"
+      ],
+      [
+        225,
+        "R",
+        "pringles"
+      ],
+      [
+        232,
+        "R",
+        "bowl"
+      ],
+      [
+        233,
+        "L",
+        "red_bull"
+      ],
+      [
+        238,
+        "L",
+        "bowl"
+      ],
+      [
+        239,
+        "L",
+        "pringles"
+      ],
+      [
+        241,
+        "R",
+        "pringles"
+      ],
+      [
+        243,
+        "R",
+        "red_bull"
+      ],
+      [
+        245,
+        "L",
+        "pringles"
+      ],
+      [
+        245,
+        "R",
+        "bowl"
+      ],
+      [
+        256,
+        "L",
+        "red_bull"
+      ],
+      [
+        266,
+        "L",
+        "bowl"
+      ],
+      [
+        270,
+        "R",
+        "red_bull"
+      ],
+      [
+        277,
+        "L",
+        "red_bull"
+      ],
+      [
+        277,
+        "R",
+        "bowl"
+      ],
+      [
+        281,
+        "L",
+        "pringles"
+      ],
+      [
+        286,
+        "L",
+        "pepsi"
+      ],
+      [
+        289,
+        "L",
+        "bowl"
+      ],
+      [
+        300,
+        "R",
+        "bowl"
+      ],
+      [
+        303,
+        "R",
+        "red_bull"
+      ],
+      [
+        312,
+        "L",
+        "bowl"
+      ],
+      [
+        326,
+        "L",
+        "red_bull"
+      ],
+      [
+        326,
+        "R",
+        "pringles"
+      ],
+      [
+        333,
+        "R",
+        "bowl"
+      ],
+      [
+        336,
+        "R",
+        "soju"
+      ],
+      [
+        342,
+        "L",
+        "cup"
+      ],
+      [
+        343,
+        "L",
+        "red_bull"
+      ],
+      [
+        345,
+        "L",
+        "bowl"
+      ],
+      [
+        349,
+        "L",
+        "pringles"
+      ],
+      [
+        349,
+        "R",
+        "pringles"
+      ],
+      [
+        350,
+        "R",
+        "red_bull"
+      ],
+      [
+        366,
+        "R",
+        "cup"
+      ],
+      [
+        371,
+        "L",
+        "cup"
+      ],
+      [
+        375,
+        "L",
+        "pringles"
+      ],
+      [
+        376,
+        "L",
+        "coke"
+      ],
+      [
+        378,
+        "L",
+        "bowl"
+      ],
+      [
+        380,
+        "R",
+        "bowl"
+      ],
+      [
+        403,
+        "R",
+        "bowl"
+      ],
+      [
+        407,
+        "L",
+        "red_bull"
+      ],
+      [
+        410,
+        "R",
+        "red_bull"
+      ],
+      [
+        414,
+        "L",
+        "pringles"
+      ],
+      [
+        415,
+        "L",
+        "bowl"
+      ],
+      [
+        416,
+        "R",
+        "pringles"
+      ],
+      [
+        422,
+        "R",
+        "pringles"
+      ],
+      [
+        427,
+        "L",
+        "pringles"
+      ],
+      [
+        429,
+        "L",
+        "red_bull"
+      ],
+      [
+        430,
+        "L",
+        "instant_noodles"
+      ],
+      [
+        431,
+        "R",
+        "bowl"
+      ],
+      [
+        444,
+        "L",
+        "bowl"
+      ],
+      [
+        447,
+        "R",
+        "red_bull"
+      ],
+      [
+        451,
+        "R",
+        "red_bull"
+      ],
+      [
+        453,
+        "L",
+        "red_bull"
+      ],
+      [
+        456,
+        "L",
+        "pringles"
+      ],
+      [
+        463,
+        "R",
+        "bowl"
+      ],
+      [
+        466,
+        "L",
+        "bowl"
+      ],
+      [
+        468,
+        "L",
+        "cup"
+      ],
+      [
+        482,
+        "R",
+        "red_bull"
+      ],
+      [
+        484,
+        "R",
+        "soju"
+      ],
+      [
+        488,
+        "R",
+        "pringles"
+      ],
+      [
+        491,
+        "R",
+        "cup"
+      ]
+    ],
+    "baseline_success_lost": [
+      [
+        0,
+        "L",
+        "mangostane"
+      ],
+      [
+        28,
+        "L",
+        "apple"
+      ],
+      [
+        44,
+        "R",
+        "apple"
+      ],
+      [
+        52,
+        "R",
+        "pringles"
+      ],
+      [
+        92,
+        "L",
+        "peach"
+      ],
+      [
+        96,
+        "R",
+        "apple"
+      ],
+      [
+        105,
+        "R",
+        "peach"
+      ],
+      [
+        115,
+        "R",
+        "mangostane"
+      ],
+      [
+        133,
+        "L",
+        "peach"
+      ],
+      [
+        184,
+        "R",
+        "grey_shirt"
+      ],
+      [
+        199,
+        "R",
+        "sponge"
+      ],
+      [
+        205,
+        "L",
+        "peach"
+      ],
+      [
+        267,
+        "L",
+        "apple"
+      ],
+      [
+        301,
+        "R",
+        "mangostane"
+      ],
+      [
+        338,
+        "R",
+        "white_shirt"
+      ],
+      [
+        357,
+        "L",
+        "peach"
+      ],
+      [
+        377,
+        "L",
+        "peach"
+      ],
+      [
+        389,
+        "L",
+        "mangostane"
+      ],
+      [
+        396,
+        "R",
+        "apple"
+      ],
+      [
+        404,
+        "R",
+        "peach"
+      ],
+      [
+        413,
+        "L",
+        "mangostane"
+      ],
+      [
+        428,
+        "R",
+        "peach"
+      ],
+      [
+        432,
+        "R",
+        "apple"
+      ],
+      [
+        437,
+        "R",
+        "coke"
+      ],
+      [
+        474,
+        "R",
+        "grey_shirt"
+      ]
+    ],
+    "baseline_sustained_lift_added": [
+      [
+        116,
+        "R",
+        "pringles"
+      ]
+    ],
+    "baseline_sustained_lift_lost": [
+      [
+        50,
+        "R",
+        "plate"
+      ],
+      [
+        52,
+        "R",
+        "pringles"
+      ],
+      [
+        184,
+        "R",
+        "grey_shirt"
+      ],
+      [
+        199,
+        "R",
+        "sponge"
+      ],
+      [
+        211,
+        "R",
+        "plate"
+      ],
+      [
+        248,
+        "L",
+        "plate"
+      ],
+      [
+        338,
+        "R",
+        "white_shirt"
+      ],
+      [
+        368,
+        "L",
+        "plate"
+      ],
+      [
+        433,
+        "R",
+        "plate"
+      ],
+      [
+        474,
+        "R",
+        "grey_shirt"
+      ]
+    ],
+    "baseline_collision_added": [],
+    "baseline_collision_lost": [
+      [
+        3,
+        "R",
+        "red_bull"
+      ],
+      [
+        4,
+        "R",
+        "pringles"
+      ],
+      [
+        18,
+        "L",
+        "red_bull"
+      ],
+      [
+        31,
+        "R",
+        "red_bull"
+      ],
+      [
+        36,
+        "L",
+        "instant_noodles"
+      ],
+      [
+        65,
+        "L",
+        "red_bull"
+      ],
+      [
+        67,
+        "L",
+        "pringles"
+      ],
+      [
+        72,
+        "R",
+        "red_bull"
+      ],
+      [
+        83,
+        "L",
+        "instant_noodles"
+      ],
+      [
+        93,
+        "L",
+        "pringles"
+      ],
+      [
+        111,
+        "R",
+        "red_bull"
+      ],
+      [
+        121,
+        "R",
+        "red_bull"
+      ],
+      [
+        144,
+        "L",
+        "red_bull"
+      ],
+      [
+        150,
+        "L",
+        "red_bull"
+      ],
+      [
+        173,
+        "R",
+        "red_bull"
+      ],
+      [
+        181,
+        "R",
+        "red_bull"
+      ],
+      [
+        198,
+        "L",
+        "pringles"
+      ],
+      [
+        209,
+        "L",
+        "red_bull"
+      ],
+      [
+        224,
+        "R",
+        "red_bull"
+      ],
+      [
+        233,
+        "L",
+        "red_bull"
+      ],
+      [
+        239,
+        "L",
+        "pringles"
+      ],
+      [
+        241,
+        "R",
+        "pringles"
+      ],
+      [
+        243,
+        "R",
+        "red_bull"
+      ],
+      [
+        245,
+        "L",
+        "pringles"
+      ],
+      [
+        256,
+        "L",
+        "red_bull"
+      ],
+      [
+        270,
+        "R",
+        "red_bull"
+      ],
+      [
+        277,
+        "L",
+        "red_bull"
+      ],
+      [
+        281,
+        "L",
+        "pringles"
+      ],
+      [
+        303,
+        "R",
+        "red_bull"
+      ],
+      [
+        326,
+        "L",
+        "red_bull"
+      ],
+      [
+        326,
+        "R",
+        "pringles"
+      ],
+      [
+        343,
+        "L",
+        "red_bull"
+      ],
+      [
+        350,
+        "R",
+        "red_bull"
+      ],
+      [
+        375,
+        "L",
+        "pringles"
+      ],
+      [
+        407,
+        "L",
+        "red_bull"
+      ],
+      [
+        410,
+        "R",
+        "red_bull"
+      ],
+      [
+        414,
+        "L",
+        "pringles"
+      ],
+      [
+        416,
+        "R",
+        "pringles"
+      ],
+      [
+        422,
+        "R",
+        "pringles"
+      ],
+      [
+        427,
+        "L",
+        "pringles"
+      ],
+      [
+        429,
+        "L",
+        "red_bull"
+      ],
+      [
+        447,
+        "R",
+        "red_bull"
+      ],
+      [
+        451,
+        "R",
+        "red_bull"
+      ],
+      [
+        453,
+        "L",
+        "red_bull"
+      ],
+      [
+        482,
+        "R",
+        "red_bull"
+      ],
+      [
+        488,
+        "R",
+        "pringles"
+      ]
+    ],
+    "baseline_premature_release_added": [
+      [
+        162,
+        "L",
+        "plate"
+      ],
+      [
+        266,
+        "R",
+        "plate"
+      ]
+    ],
+    "baseline_premature_release_lost": [
+      [
+        304,
+        "L",
+        "plate"
+      ],
+      [
+        354,
+        "R",
+        "plate"
+      ]
+    ],
+    "baseline_early_touch_added": [
+      [
+        474,
+        "L",
+        "lemon"
+      ]
+    ],
+    "baseline_early_touch_lost": [],
+    "open_control_success_added": [],
+    "open_control_success_lost": [],
+    "open_control_sustained_lift_added": [],
+    "open_control_sustained_lift_lost": [],
+    "open_control_collision_added": [
+      [
+        11,
+        "L",
+        "red_bellpepper"
+      ],
+      [
+        19,
+        "L",
+        "yellow_bellpepper"
+      ],
+      [
+        40,
+        "L",
+        "yellow_bellpepper"
+      ],
+      [
+        82,
+        "L",
+        "red_bellpepper"
+      ],
+      [
+        91,
+        "L",
+        "red_bellpepper"
+      ],
+      [
+        122,
+        "R",
+        "red_bellpepper"
+      ],
+      [
+        131,
+        "L",
+        "yellow_bellpepper"
+      ],
+      [
+        149,
+        "L",
+        "red_bellpepper"
+      ],
+      [
+        161,
+        "R",
+        "yellow_bellpepper"
+      ],
+      [
+        222,
+        "L",
+        "red_bellpepper"
+      ],
+      [
+        261,
+        "L",
+        "yellow_bellpepper"
+      ],
+      [
+        268,
+        "L",
+        "lemon"
+      ],
+      [
+        288,
+        "L",
+        "mangostane"
+      ],
+      [
+        302,
+        "R",
+        "yellow_bellpepper"
+      ],
+      [
+        303,
+        "L",
+        "lemon"
+      ],
+      [
+        324,
+        "L",
+        "red_bellpepper"
+      ],
+      [
+        360,
+        "L",
+        "red_bellpepper"
+      ],
+      [
+        401,
+        "L",
+        "yellow_bellpepper"
+      ],
+      [
+        482,
+        "L",
+        "yellow_bellpepper"
+      ],
+      [
+        489,
+        "L",
+        "red_bellpepper"
+      ]
+    ],
+    "open_control_collision_lost": [
+      [
+        137,
+        "R",
+        "yellow_bellpepper"
+      ],
+      [
+        167,
+        "L",
+        "red_bellpepper"
+      ],
+      [
+        207,
+        "L",
+        "red_bellpepper"
+      ],
+      [
+        272,
+        "L",
+        "yellow_bellpepper"
+      ],
+      [
+        305,
+        "R",
+        "red_bellpepper"
+      ],
+      [
+        369,
+        "R",
+        "red_bellpepper"
+      ]
+    ],
+    "open_control_premature_release_added": [],
+    "open_control_premature_release_lost": [
+      [
+        126,
+        "R",
+        "blue_shirt"
+      ]
+    ],
+    "open_control_early_touch_added": [
+      [
+        474,
+        "L",
+        "lemon"
+      ]
+    ],
+    "open_control_early_touch_lost": []
+  },
+  "blockers": [
+    "baseline_success_lost",
+    "baseline_sustained_lift_lost",
+    "baseline_premature_release_added",
+    "baseline_early_touch_added",
+    "open_control_collision_added",
+    "open_control_early_touch_added",
+    "new_success_needs_review"
+  ],
+  "contact_parity_pass": false,
+  "speed_pass": false,
+  "no_regression": false,
+  "tenfold": false,
+  "object_changes": {
+    "apple": {
+      "successes": -6,
+      "sustained_lifts": 0,
+      "collisions": 0
+    },
+    "black_shirt": {
+      "successes": 0,
+      "sustained_lifts": 0,
+      "collisions": 0
+    },
+    "blue_shirt": {
+      "successes": 0,
+      "sustained_lifts": 0,
+      "collisions": 0
+    },
+    "bowl": {
+      "successes": 32,
+      "sustained_lifts": 0,
+      "collisions": 0
+    },
+    "coke": {
+      "successes": 0,
+      "sustained_lifts": 0,
+      "collisions": 0
+    },
+    "cornflakes": {
+      "successes": 0,
+      "sustained_lifts": 0,
+      "collisions": 0
+    },
+    "cup": {
+      "successes": 10,
+      "sustained_lifts": 0,
+      "collisions": 0
+    },
+    "dishwasher_tab": {
+      "successes": 0,
+      "sustained_lifts": 0,
+      "collisions": 0
+    },
+    "fork": {
+      "successes": 0,
+      "sustained_lifts": 0,
+      "collisions": 0
+    },
+    "grey_shirt": {
+      "successes": -2,
+      "sustained_lifts": -2,
+      "collisions": 0
+    },
+    "hand_towel": {
+      "successes": 0,
+      "sustained_lifts": 0,
+      "collisions": 0
+    },
+    "instant_noodles": {
+      "successes": 6,
+      "sustained_lifts": 0,
+      "collisions": -2
+    },
+    "knife": {
+      "successes": 0,
+      "sustained_lifts": 0,
+      "collisions": 0
+    },
+    "lemon": {
+      "successes": 0,
+      "sustained_lifts": 0,
+      "collisions": 0
+    },
+    "mangostane": {
+      "successes": -5,
+      "sustained_lifts": 0,
+      "collisions": 0
+    },
+    "milk": {
+      "successes": 0,
+      "sustained_lifts": 0,
+      "collisions": 0
+    },
+    "peach": {
+      "successes": -8,
+      "sustained_lifts": 0,
+      "collisions": 0
+    },
+    "pepsi": {
+      "successes": 1,
+      "sustained_lifts": 0,
+      "collisions": 0
+    },
+    "plate": {
+      "successes": 0,
+      "sustained_lifts": -5,
+      "collisions": 0
+    },
+    "pringles": {
+      "successes": 21,
+      "sustained_lifts": 0,
+      "collisions": -15
+    },
+    "red_bellpepper": {
+      "successes": 0,
+      "sustained_lifts": 0,
+      "collisions": 0
+    },
+    "red_bull": {
+      "successes": 29,
+      "sustained_lifts": 0,
+      "collisions": -29
+    },
+    "rubiks_cube": {
+      "successes": 0,
+      "sustained_lifts": 0,
+      "collisions": 0
+    },
+    "seaweed": {
+      "successes": 0,
+      "sustained_lifts": 0,
+      "collisions": 0
+    },
+    "soju": {
+      "successes": 4,
+      "sustained_lifts": 0,
+      "collisions": 0
+    },
+    "sponge": {
+      "successes": -1,
+      "sustained_lifts": -1,
+      "collisions": 0
+    },
+    "spoon": {
+      "successes": 0,
+      "sustained_lifts": 0,
+      "collisions": 0
+    },
+    "toothpaste": {
+      "successes": 0,
+      "sustained_lifts": 0,
+      "collisions": 0
+    },
+    "white_shirt": {
+      "successes": -1,
+      "sustained_lifts": -1,
+      "collisions": 0
+    },
+    "yellow_bellpepper": {
+      "successes": 0,
+      "sustained_lifts": 0,
+      "collisions": 0
+    }
+  }
+}

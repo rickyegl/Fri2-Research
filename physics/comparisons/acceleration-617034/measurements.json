@@ -1,0 +1,510 @@
+{
+  "source": "pre-commit workspace, tests repeated after packaging",
+  "published_code": "c8b316477a37f02a8044036254e3d0f84bcfb133",
+  "warp_effective_tolerance": 1e-06,
+  "reference_tolerance": 1e-09,
+  "runs": {
+    "reference": {
+      "schema": 1,
+      "engine": "MuJoCo",
+      "mujoco": "3.3.7",
+      "numpy": "2.3.5",
+      "sim_sha256": "ce58cd4d497a1ae492b3336998527dd82c48c3c3a0e4fb1498980aad7533918d",
+      "seed": 617034,
+      "mode": "baseline",
+      "seconds_per_world": 4.66,
+      "dt": 0.002,
+      "thresholds": {
+        "lift_m": 0.09,
+        "target_m": 0.035,
+        "min_bilateral": 0.9,
+        "max_tilt_deg": 15.0,
+        "rest_s": 0.25,
+        "max_speed_m_s": 0.03,
+        "max_spin_rad_s": 0.4,
+        "max_release_height_m": 0.02,
+        "max_unsupported_s": 0.02
+      },
+      "worlds": 500,
+      "overall": {
+        "attempts": 1000,
+        "successes": 678,
+        "success_fraction": 0.678,
+        "sustained_lifts": 912,
+        "collisions": 49,
+        "early_touches": 113,
+        "outcomes": {
+          "collision": 49,
+          "lost_grip": 2,
+          "no_lift": 84,
+          "outside_target": 93,
+          "success": 678,
+          "unstable_placement": 94
+        }
+      },
+      "approximate_paired_95_interval": [
+        0.6492566067327982,
+        0.7067433932672019
+      ],
+      "both_success": 228,
+      "neither_success": 50,
+      "placements_per_sim_minute": 17.459227467811157,
+      "clean_pair_placements_per_sim_minute": 11.742489270386265,
+      "by_arm": {
+        "L": {
+          "attempts": 500,
+          "successes": 368,
+          "success_fraction": 0.736,
+          "sustained_lifts": 485,
+          "collisions": 24,
+          "early_touches": 4,
+          "outcomes": {
+            "collision": 24,
+            "lost_grip": 1,
+            "no_lift": 14,
+            "outside_target": 47,
+            "success": 368,
+            "unstable_placement": 46
+          }
+        },
+        "R": {
+          "attempts": 500,
+          "successes": 310,
+          "success_fraction": 0.62,
+          "sustained_lifts": 427,
+          "collisions": 25,
+          "early_touches": 109,
+          "outcomes": {
+            "collision": 25,
+            "lost_grip": 1,
+            "no_lift": 70,
+            "outside_target": 46,
+            "success": 310,
+            "unstable_placement": 48
+          }
+        }
+      },
+      "wall_seconds": 22.988,
+      "workers": 7,
+      "cpu_arch": "x86_64",
+      "python": "3.12.16",
+      "trials_sha256": "5b0e1fe95c6e9f600af005273928c0d8e94d883c00bc1fb3ff26a82484a8193f",
+      "end_to_end_sps": 50678.61492952845
+    },
+    "reference_open": {
+      "schema": 1,
+      "engine": "MuJoCo",
+      "mujoco": "3.3.7",
+      "numpy": "2.3.5",
+      "sim_sha256": "ce58cd4d497a1ae492b3336998527dd82c48c3c3a0e4fb1498980aad7533918d",
+      "seed": 617034,
+      "mode": "open_control",
+      "seconds_per_world": 4.66,
+      "dt": 0.002,
+      "thresholds": {
+        "lift_m": 0.09,
+        "target_m": 0.035,
+        "min_bilateral": 0.9,
+        "max_tilt_deg": 15.0,
+        "rest_s": 0.25,
+        "max_speed_m_s": 0.03,
+        "max_spin_rad_s": 0.4,
+        "max_release_height_m": 0.02,
+        "max_unsupported_s": 0.02
+      },
+      "worlds": 500,
+      "overall": {
+        "attempts": 1000,
+        "successes": 0,
+        "success_fraction": 0.0,
+        "sustained_lifts": 1,
+        "collisions": 18,
+        "early_touches": 113,
+        "outcomes": {
+          "collision": 18,
+          "lost_grip": 1,
+          "no_lift": 980,
+          "unstable_placement": 1
+        }
+      },
+      "approximate_paired_95_interval": null,
+      "both_success": 0,
+      "neither_success": 500,
+      "placements_per_sim_minute": 0.0,
+      "clean_pair_placements_per_sim_minute": 0.0,
+      "by_arm": {
+        "L": {
+          "attempts": 500,
+          "successes": 0,
+          "success_fraction": 0.0,
+          "sustained_lifts": 0,
+          "collisions": 5,
+          "early_touches": 4,
+          "outcomes": {
+            "collision": 5,
+            "no_lift": 495
+          }
+        },
+        "R": {
+          "attempts": 500,
+          "successes": 0,
+          "success_fraction": 0.0,
+          "sustained_lifts": 1,
+          "collisions": 13,
+          "early_touches": 109,
+          "outcomes": {
+            "collision": 13,
+            "lost_grip": 1,
+            "no_lift": 485,
+            "unstable_placement": 1
+          }
+        }
+      },
+      "wall_seconds": 18.268,
+      "workers": 7,
+      "cpu_arch": "x86_64",
+      "python": "3.12.16",
+      "trials_sha256": "5ff1f2d0023d32b3ad395c7603f108c0c7a1257b3c244e247dcb391d0813addc",
+      "end_to_end_sps": 63772.717319903655
+    },
+    "trace": {
+      "schema": 1,
+      "engine": "MuJoCo",
+      "mujoco": "3.3.7",
+      "numpy": "2.3.5",
+      "sim_sha256": "ce58cd4d497a1ae492b3336998527dd82c48c3c3a0e4fb1498980aad7533918d",
+      "seed": 617034,
+      "mode": "baseline",
+      "seconds_per_world": 4.66,
+      "dt": 0.002,
+      "thresholds": {
+        "lift_m": 0.09,
+        "target_m": 0.035,
+        "min_bilateral": 0.9,
+        "max_tilt_deg": 15.0,
+        "rest_s": 0.25,
+        "max_speed_m_s": 0.03,
+        "max_spin_rad_s": 0.4,
+        "max_release_height_m": 0.02,
+        "max_unsupported_s": 0.02
+      },
+      "worlds": 500,
+      "overall": {
+        "attempts": 1000,
+        "successes": 678,
+        "success_fraction": 0.678,
+        "sustained_lifts": 912,
+        "collisions": 49,
+        "early_touches": 113,
+        "outcomes": {
+          "collision": 49,
+          "lost_grip": 2,
+          "no_lift": 84,
+          "outside_target": 93,
+          "success": 678,
+          "unstable_placement": 94
+        }
+      },
+      "approximate_paired_95_interval": [
+        0.6492566067327982,
+        0.7067433932672019
+      ],
+      "both_success": 228,
+      "neither_success": 50,
+      "placements_per_sim_minute": 17.459227467811157,
+      "clean_pair_placements_per_sim_minute": 11.742489270386265,
+      "by_arm": {
+        "L": {
+          "attempts": 500,
+          "successes": 368,
+          "success_fraction": 0.736,
+          "sustained_lifts": 485,
+          "collisions": 24,
+          "early_touches": 4,
+          "outcomes": {
+            "collision": 24,
+            "lost_grip": 1,
+            "no_lift": 14,
+            "outside_target": 47,
+            "success": 368,
+            "unstable_placement": 46
+          }
+        },
+        "R": {
+          "attempts": 500,
+          "successes": 310,
+          "success_fraction": 0.62,
+          "sustained_lifts": 427,
+          "collisions": 25,
+          "early_touches": 109,
+          "outcomes": {
+            "collision": 25,
+            "lost_grip": 1,
+            "no_lift": 70,
+            "outside_target": 46,
+            "success": 310,
+            "unstable_placement": 48
+          }
+        }
+      },
+      "device": "cpu",
+      "workers": 7,
+      "wall_seconds": 12.93735770100011,
+      "end_to_end_sps": 90049.29962707461,
+      "runner": "native-trace",
+      "trials_sha256": "5b0e1fe95c6e9f600af005273928c0d8e94d883c00bc1fb3ff26a82484a8193f"
+    },
+    "trace_open": {
+      "schema": 1,
+      "engine": "MuJoCo",
+      "mujoco": "3.3.7",
+      "numpy": "2.3.5",
+      "sim_sha256": "ce58cd4d497a1ae492b3336998527dd82c48c3c3a0e4fb1498980aad7533918d",
+      "seed": 617034,
+      "mode": "open_control",
+      "seconds_per_world": 4.66,
+      "dt": 0.002,
+      "thresholds": {
+        "lift_m": 0.09,
+        "target_m": 0.035,
+        "min_bilateral": 0.9,
+        "max_tilt_deg": 15.0,
+        "rest_s": 0.25,
+        "max_speed_m_s": 0.03,
+        "max_spin_rad_s": 0.4,
+        "max_release_height_m": 0.02,
+        "max_unsupported_s": 0.02
+      },
+      "worlds": 500,
+      "overall": {
+        "attempts": 1000,
+        "successes": 0,
+        "success_fraction": 0.0,
+        "sustained_lifts": 1,
+        "collisions": 18,
+        "early_touches": 113,
+        "outcomes": {
+          "collision": 18,
+          "lost_grip": 1,
+          "no_lift": 980,
+          "unstable_placement": 1
+        }
+      },
+      "approximate_paired_95_interval": null,
+      "both_success": 0,
+      "neither_success": 500,
+      "placements_per_sim_minute": 0.0,
+      "clean_pair_placements_per_sim_minute": 0.0,
+      "by_arm": {
+        "L": {
+          "attempts": 500,
+          "successes": 0,
+          "success_fraction": 0.0,
+          "sustained_lifts": 0,
+          "collisions": 5,
+          "early_touches": 4,
+          "outcomes": {
+            "collision": 5,
+            "no_lift": 495
+          }
+        },
+        "R": {
+          "attempts": 500,
+          "successes": 0,
+          "success_fraction": 0.0,
+          "sustained_lifts": 1,
+          "collisions": 13,
+          "early_touches": 109,
+          "outcomes": {
+            "collision": 13,
+            "lost_grip": 1,
+            "no_lift": 485,
+            "unstable_placement": 1
+          }
+        }
+      },
+      "device": "cpu",
+      "workers": 7,
+      "wall_seconds": 8.507497738999973,
+      "end_to_end_sps": 136938.03227938814,
+      "runner": "native-trace",
+      "trials_sha256": "5ff1f2d0023d32b3ad395c7603f108c0c7a1257b3c244e247dcb391d0813addc"
+    },
+    "warp": {
+      "schema": 1,
+      "engine": "MuJoCo Warp",
+      "mujoco": "3.13.0",
+      "numpy": "2.3.5",
+      "sim_sha256": "ce58cd4d497a1ae492b3336998527dd82c48c3c3a0e4fb1498980aad7533918d",
+      "seed": 617034,
+      "mode": "baseline",
+      "seconds_per_world": 4.66,
+      "dt": 0.002,
+      "thresholds": {
+        "lift_m": 0.09,
+        "target_m": 0.035,
+        "min_bilateral": 0.9,
+        "max_tilt_deg": 15.0,
+        "rest_s": 0.25,
+        "max_speed_m_s": 0.03,
+        "max_spin_rad_s": 0.4,
+        "max_release_height_m": 0.02,
+        "max_unsupported_s": 0.02
+      },
+      "worlds": 500,
+      "overall": {
+        "attempts": 1000,
+        "successes": 758,
+        "success_fraction": 0.758,
+        "sustained_lifts": 903,
+        "collisions": 3,
+        "early_touches": 114,
+        "outcomes": {
+          "collision": 3,
+          "lost_grip": 9,
+          "no_lift": 86,
+          "outside_target": 94,
+          "success": 758,
+          "unstable_placement": 50
+        }
+      },
+      "approximate_paired_95_interval": [
+        0.7308942197706156,
+        0.7851057802293844
+      ],
+      "both_success": 291,
+      "neither_success": 33,
+      "placements_per_sim_minute": 19.51931330472103,
+      "clean_pair_placements_per_sim_minute": 14.98712446351931,
+      "by_arm": {
+        "L": {
+          "attempts": 500,
+          "successes": 415,
+          "success_fraction": 0.83,
+          "sustained_lifts": 483,
+          "collisions": 0,
+          "early_touches": 5,
+          "outcomes": {
+            "lost_grip": 4,
+            "no_lift": 13,
+            "outside_target": 47,
+            "success": 415,
+            "unstable_placement": 21
+          }
+        },
+        "R": {
+          "attempts": 500,
+          "successes": 343,
+          "success_fraction": 0.686,
+          "sustained_lifts": 420,
+          "collisions": 3,
+          "early_touches": 109,
+          "outcomes": {
+            "collision": 3,
+            "lost_grip": 5,
+            "no_lift": 73,
+            "outside_target": 47,
+            "success": 343,
+            "unstable_placement": 29
+          }
+        }
+      },
+      "workers": 7,
+      "device": "cpu",
+      "device_name": "CPU",
+      "batches": 52,
+      "versions": {
+        "mujoco-warp": "3.13.0",
+        "warp-lang": "1.20.1"
+      },
+      "trials_sha256": "28e9fbb4e6f8d34a0fbd9176df037a5102f488153353870183c4693103b535c3",
+      "wall_seconds": 224.31246953399977,
+      "world_steps": 1165000,
+      "end_to_end_sps": 5193.647960901331,
+      "replay_sps": null
+    },
+    "warp_open": {
+      "schema": 1,
+      "engine": "MuJoCo Warp",
+      "mujoco": "3.13.0",
+      "numpy": "2.3.5",
+      "sim_sha256": "ce58cd4d497a1ae492b3336998527dd82c48c3c3a0e4fb1498980aad7533918d",
+      "seed": 617034,
+      "mode": "open_control",
+      "seconds_per_world": 4.66,
+      "dt": 0.002,
+      "thresholds": {
+        "lift_m": 0.09,
+        "target_m": 0.035,
+        "min_bilateral": 0.9,
+        "max_tilt_deg": 15.0,
+        "rest_s": 0.25,
+        "max_speed_m_s": 0.03,
+        "max_spin_rad_s": 0.4,
+        "max_release_height_m": 0.02,
+        "max_unsupported_s": 0.02
+      },
+      "worlds": 500,
+      "overall": {
+        "attempts": 1000,
+        "successes": 0,
+        "success_fraction": 0.0,
+        "sustained_lifts": 1,
+        "collisions": 32,
+        "early_touches": 114,
+        "outcomes": {
+          "collision": 32,
+          "lost_grip": 1,
+          "no_lift": 966,
+          "unstable_placement": 1
+        }
+      },
+      "approximate_paired_95_interval": null,
+      "both_success": 0,
+      "neither_success": 500,
+      "placements_per_sim_minute": 0.0,
+      "clean_pair_placements_per_sim_minute": 0.0,
+      "by_arm": {
+        "L": {
+          "attempts": 500,
+          "successes": 0,
+          "success_fraction": 0.0,
+          "sustained_lifts": 0,
+          "collisions": 19,
+          "early_touches": 5,
+          "outcomes": {
+            "collision": 19,
+            "no_lift": 481
+          }
+        },
+        "R": {
+          "attempts": 500,
+          "successes": 0,
+          "success_fraction": 0.0,
+          "sustained_lifts": 1,
+          "collisions": 13,
+          "early_touches": 109,
+          "outcomes": {
+            "collision": 13,
+            "lost_grip": 1,
+            "no_lift": 485,
+            "unstable_placement": 1
+          }
+        }
+      },
+      "workers": 7,
+      "device": "cpu",
+      "device_name": "CPU",
+      "batches": 52,
+      "versions": {
+        "mujoco-warp": "3.13.0",
+        "warp-lang": "1.20.1"
+      },
+      "trials_sha256": "b7b97adc6fe185bb59762521264992746a8462febb48a6983a3945c12ec0ace1",
+      "wall_seconds": 154.59817624800007,
+      "world_steps": 1165000,
+      "end_to_end_sps": 7535.664574277737,
+      "replay_sps": null
+    }
+  }
+}
