@@ -22,7 +22,7 @@ class Fit:
     sectors: int
 
 
-def scan(m, j, mode, height=HEIGHT):
+def scan(m, j, mode, height=HEIGHT, *, half_zone=.255):
     """Ray-cast both cameras on matching rows of a fixed left/right work zone."""
     w,h,f = MODES[mode]
     d = mj.MjData(m)
@@ -34,7 +34,7 @@ def scan(m, j, mode, height=HEIGHT):
     eyes = []
     for y in (-BASE/2, BASE/2):
         cols = np.arange(-w//2,w//2)+.5
-        cols = cols[abs(y+cols*height/f-(1-2*j)*.35)<.255]
+        cols = cols[abs(y+cols*height/f-(1-2*j)*.35)<half_zone]
         u,v = np.meshgrid(cols,rows)
         rays = np.stack((v/f,u/f,-np.ones_like(u)),axis=-1)
         dist = np.empty(u.size)
@@ -52,7 +52,7 @@ def scan(m, j, mode, height=HEIGHT):
     return np.column_stack((u[rr,cc],v[rr,cc],Z))[visible]
 
 
-def cloud(points, mode, seed, i, stress=False, height=HEIGHT):
+def cloud(points, mode, seed, i, stress=False, height=HEIGHT, *, stream=0):
     """Sample disparity, edge loss and camera registration uncertainty."""
     f = MODES[mode][2]
     rng = np.random.default_rng([seed,i,688])
@@ -60,6 +60,8 @@ def cloud(points, mode, seed, i, stress=False, height=HEIGHT):
     # Paired calibration draw across modes. Sector dropout emulates lost edges.
     offset = rng.normal(0,.001,3)
     bias = rng.normal(0,.10)
+    if stream:
+        rng = np.random.default_rng([seed,i,688,stream])
     noise = rng.normal(0,.25,len(z))
     keep = rng.random(len(z))>.10
     if stress:

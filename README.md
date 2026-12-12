@@ -4,6 +4,8 @@ RoboCup@Home manipulation research for up to two UFACTORY xArm 6 arms and a Jets
 
 ## Coordinate both arms in one persistent scene
 
+[Single-frame stereo on earlier benchmarks](docs/mixed-depth.md) · [Paired results](https://github.com/rickyegl/Fri2-Research/tree/benchmarks/training/mixed-depth)
+
 [Run the native V4 benchmark](docs/v4.md) · [Colab agent instructions](docs/v4.md#colab-agent) · [Paired reports](https://github.com/rickyegl/Fri2-Research/tree/benchmarks/training/whole-scene-v4)
 
 V4 assigns both requests to parallel or sequential grasps and counts the transition time. Six matched runs isolate the effects of motion, produce geometry and disabling the grip.

@@ -89,8 +89,12 @@ def transfer(i,item,estimate,base,opened,shared,variant,tangent):
     return move(np.column_stack((path,rest) if not i else (rest,path)),owner,'single')
 
 
-def schedule(items,seed,index,base,opened=False,dispatch=True):
-    estimates = [planner.observation(it,seed,index,i) for i,it in enumerate(items)]
+def schedule(items,seed,index,base,opened=False,dispatch=True,*,observations=None):
+    if observations is None:
+        estimates = [planner.observation(it,seed,index,i) for i,it in enumerate(items)]
+    else:
+        # Use the same external frame throughout, including routing and hover.
+        items = estimates = observations
     r = items[1]
     wide = r.kind in ('fold','can') and r.size[0] > GAP['R']-.009
     if not dispatch or (not wide and all(it.name!='plate' for it in items)):
