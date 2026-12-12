@@ -2,6 +2,12 @@
 
 RoboCup@Home manipulation research for up to two UFACTORY xArm 6 arms and a Jetson AGX Xavier. The objective is verified, first-attempt placements per minute over complete tasks. The system counts misses and unfinished work.
 
+## Coordinate both arms in one persistent scene
+
+[Run the native V4 benchmark](docs/v4.md) · [Colab agent instructions](docs/v4.md#colab-agent) · [Paired reports](https://github.com/rickyegl/Fri2-Research/tree/benchmarks/training/whole-scene-v4)
+
+V4 assigns both requests to parallel or sequential grasps and counts the transition time. Six matched runs isolate the effects of motion, produce geometry and disabling the grip.
+
 ## Test coordinated plate grasps and placement
 
 [Two-arm plate grasp, contact controls and mixed-object evaluation](docs/v3.md) · [V3 benchmarks](https://github.com/rickyegl/Fri2-Research/tree/benchmarks/training/manipulation-v3)
