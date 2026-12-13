@@ -48,8 +48,12 @@ def mapping(m,move):
     return lookup
 
 
-def step(lib,m,d,ctrl,move,body):
-    lookup = np.ascontiguousarray(mapping(m,move),dtype=np.uint8)
+def step(lib,m,d,ctrl,move,body,*,lookup=None):
+    if lookup is None:
+        lookup = np.ascontiguousarray(mapping(m,move),dtype=np.uint8)
+    elif (lookup.shape != (m.ngeom,m.ngeom,2) or lookup.dtype != np.uint8
+          or not lookup.flags.c_contiguous):
+        raise ValueError('invalid contact lookup')
     path = np.ascontiguousarray(ctrl,dtype=np.float64)
     if path.shape!=(len(path),16) or not np.isfinite(path).all() or not len(path):
         raise ValueError('invalid path')

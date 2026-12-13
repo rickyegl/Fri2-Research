@@ -157,14 +157,16 @@ def plan(obs,j,opened,baseline=False):
     return Move(path,(who,'') if not j else ('',who),style)
 
 
-def execute(lib,m,j,item,move,feedback=False,*,clock=PHASE,monitor_tilt=False):
+def execute(lib,m,j,item,move,feedback=False,*,clock=PHASE,monitor_tilt=False,grip_mode=None):
     bodies = np.array([m.body(s+'item').id for s in SIDES],np.int32)
     d = mj.MjData(m)
     d.qpos[:16] = d.ctrl[:] = move.path[0]
     mj.mj_forward(m,d)
     info = {}
+    if grip_mode is not None and not feedback:
+        raise ValueError('force regulation requires pickup feedback')
     if feedback:
-        trace,hits,info = effort.run(lib,m,d,move,bodies,clock=clock)
+        trace,hits,info = effort.run(lib,m,d,move,bodies,clock=clock,grip_mode=grip_mode)
     else:
         trace,hits = step(lib,m,d,move.path,move,bodies)
     mj.mj_forward(m,d)

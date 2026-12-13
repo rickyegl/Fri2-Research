@@ -16,7 +16,7 @@ V4 assigns both requests to parallel or sequential grasps and counts the transit
 
 [Run first-attempt transfers on 79 pinned YCB models](docs/gazebo.md) with simulated stereo, hollow collision geometry and matched no-squeeze controls.
 
-[Compare GraspGen-X and analytical grasps with MuJoCo forecasts](docs/selector.md) · [Paired selector results](sim/results/selector/README.md)
+[Compare GraspGen-X and analytical grasps with MuJoCo forecasts](docs/selector.md) · [Paired selector results](sim/results/selector/README.md) · [Grip feedback results](sim/results/grip-feedback/README.md)
 
 ## Test coordinated plate grasps and placement
 

@@ -1,0 +1,82 @@
+{
+  "seed": 984211,
+  "cases_per_tool": 16,
+  "mixed": false,
+  "engine": "3.3.7",
+  "target_n": 30.0,
+  "results": {
+    "pickup": {
+      "placed": 26,
+      "lifts": 31,
+      "outcomes": {
+        "success": 26,
+        "premature_release": 5,
+        "lost_grip": 1
+      },
+      "gained": 0,
+      "lost": 0,
+      "by_tool": {
+        "ycb_037_scissors": 12,
+        "ycb_042_adjustable_wrench": 14
+      },
+      "motion_s": 117.52,
+      "per_sim_min": 13.2743
+    },
+    "fixed": {
+      "placed": 28,
+      "lifts": 31,
+      "outcomes": {
+        "success": 28,
+        "lost_grip": 1,
+        "premature_release": 3
+      },
+      "gained": 2,
+      "lost": 0,
+      "by_tool": {
+        "ycb_037_scissors": 13,
+        "ycb_042_adjustable_wrench": 15
+      },
+      "motion_s": 117.52,
+      "per_sim_min": 14.2954
+    },
+    "lower": {
+      "placed": 28,
+      "lifts": 31,
+      "outcomes": {
+        "success": 28,
+        "lost_grip": 1,
+        "premature_release": 3
+      },
+      "gained": 2,
+      "lost": 0,
+      "by_tool": {
+        "ycb_037_scissors": 13,
+        "ycb_042_adjustable_wrench": 15
+      },
+      "motion_s": 117.52,
+      "per_sim_min": 14.2954
+    },
+    "lift": {
+      "placed": 28,
+      "lifts": 31,
+      "outcomes": {
+        "success": 28,
+        "lost_grip": 1,
+        "premature_release": 3
+      },
+      "gained": 2,
+      "lost": 0,
+      "by_tool": {
+        "ycb_037_scissors": 13,
+        "ycb_042_adjustable_wrench": 15
+      },
+      "motion_s": 117.52,
+      "per_sim_min": 14.2954
+    },
+    "open": {
+      "executed": 32,
+      "lifts": 0,
+      "placed": 0
+    }
+  }
+}

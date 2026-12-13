@@ -57,3 +57,31 @@ For live simulation, construct `train.gazebo.selection.Selector(lib, executor)` 
 ## L4 follow-up
 
 From a clean checkout with a signed-in Colab CLI, `bash train/selector.sh` requests an L4 and downloads a results ZIP. The job uses CUDA for neural inference. Candidate simulations stay on parallel native CPU MuJoCo because the prior Warp comparison failed contact parity. The launcher records progress every ten seconds and checks completion, revision and request count. The L4 job has not been run here.
+
+## Grip feedback experiment
+
+[Paired results and failures](../sim/results/grip-feedback/README.md)
+
+For a simulated tool grasp, pass `feedback=True, grip_mode='lift'` to `bench.execute` with the clock returned by the selector. Omitting `grip_mode` preserves the published pickup check. The experiment freezes selection and changes execution only. Each scored variant receives a fresh MuJoCo data instance. The shared no-squeeze trajectory runs with feedback off.
+
+After pickup confirmation, `lift` samples both simulated slide actuator forces every 10 ms through lift, hold, carry and lowering. The `lower` variant starts at lowering. Both use the weaker opposing load to adjust the common finger command toward 30 N per slide. A reading below 1 N freezes the correction for that sample. The change is limited to 0.5 mm per finger per sample, 6 mm total inward adjustment including pickup, and a minimum commanded half-gap of 1.5 mm. The controller unwinds the correction smoothly during release. The `fixed` comparison ramps in an extra 2.25 mm per finger from lift under the same travel limits.
+
+The 30 N target is specific to the simulated 32 N actuators. Real gripper current needs separate calibration and cannot directly measure each contact. The controller has no access to object tilt, pose, contact flags, friction or score. The ledger records samples below 1 N as `low_samples` and peak additional correction in millimetres as `peak_mm`.
+
+Run the fresh analytical comparison after preparing the pinned Gazebo assets and installing Pillow. To repeat the four older comparisons, first generate the proposal caches in the reproduction section above.
+
+```bash
+python -m unittest train.gazebo.grip_checks
+python -m train.gazebo.grip_bench --seed 985073 --cases 64 --out local/feedback/geonew
+for split in dev test; do
+  seed=984211
+  cases=16
+  if [[ "$split" == test ]]; then seed=984957; cases=32; fi
+  for mode in geo sel; do
+    args=()
+    if [[ "$mode" == sel ]]; then args+=(--cache "local/selector-$split"); fi
+    python -m train.gazebo.grip_bench --seed "$seed" --cases "$cases" \
+      --reference "sim/results/selector/$mode$split" --out "local/feedback/$mode$split" "${args[@]}"
+  done
+done
+```

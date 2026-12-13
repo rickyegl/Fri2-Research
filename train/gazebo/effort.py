@@ -1,9 +1,9 @@
-"""Simulation-only pre-lift check using one motor-effort proxy per gripper."""
+"""Simulation-only pre-lift check and optional two-finger force regulation."""
 import numpy as np
 
 from sim.scene import DT, GAP, SIDES
 from train.grip.env import smooth
-from train.v4.world import step
+from train.v4.world import mapping, step
 from warpbench.native import PHASE
 
 LIFT = int(np.flatnonzero(PHASE=='lift')[0])
@@ -50,7 +50,57 @@ def adjustment(samples,remaining):
     return 'checking',delta
 
 
-def run(lib,m,d,move,bodies,*,clock=PHASE):
+# MuJoCo slide force target, below the simulated 32 N actuator limit.
+TARGET_N = 30.
+RATE = .0005  # maximum command change per finger per 10 ms
+GAIN = .00018  # metres per newton per sample
+
+
+def correction(load,offset,limit):
+    """Common inward adjustment, bounded relative to the confirmed pickup."""
+    if not np.isfinite(load):
+        raise ValueError('nonfinite simulated finger load')
+    if load < MIN_LOAD/2:
+        # Never chase a lost object by continuing to close on empty space.
+        return offset
+    delta = min(RATE,max(-RATE,(TARGET_N-load)*GAIN))
+    return min(limit,max(0.,offset+delta))
+
+
+def regulate(advance,d,carry,phases,arm,travel,start):
+    """Read only the active slide actuators. Keep wrist motion and clock fixed."""
+    ix = slice(8*arm+6,8*arm+8)
+    fixed = start == 'fixed'
+    begin = int(np.flatnonzero(phases==('lift' if fixed else start))[0])
+    release = int(np.flatnonzero(phases=='release')[0])
+    if begin:
+        advance(carry[:begin])
+    limit = max(0.,min(MAX_TRAVEL-travel,float(carry[begin:release,ix].min())-.0015))
+    offset = peak = 0.
+    low = samples = 0
+    fraction = np.arange(1,SAMPLE+1)[:,None]/SAMPLE
+    for i in range(begin,release,SAMPLE):
+        block = carry[i:min(i+SAMPLE,release)]
+        if fixed:
+            # Comparison only. Roughly 5 N extra at the nominal 2200 N/m stiffness.
+            updated = min(limit,.00225,offset+RATE)
+        else:
+            load = -float(d.actuator_force[ix].max())
+            low += int(load < MIN_LOAD/2)
+            updated = correction(load,offset,limit)
+        block[:,ix] -= offset+(updated-offset)*fraction[:len(block)]
+        offset = min(limit,offset+(updated-offset)*len(block)/SAMPLE)
+        peak = max(peak,offset)
+        samples += int(not fixed)
+        advance(block)
+    # Smoothly unwind the final correction during commanded release.
+    carry[release:,ix] -= offset*remaining_closure(phases,release)[:,None]
+    advance(carry[release:])
+    return dict(regulation_samples=samples,low_samples=low,
+                peak_correction_mm=round(peak*1000,4))
+
+
+def run(lib,m,d,move,bodies,*,clock=PHASE,grip_mode=None):
     """Pause at pickup, then carry only after every assigned hand is loaded."""
     path = move.path
     lift = int(np.flatnonzero(clock=="lift")[0])
@@ -64,11 +114,17 @@ def run(lib,m,d,move,bodies,*,clock=PHASE):
     limit = np.array([GAP[SIDES[i]]/2 for i in arms]) if direction>0 else (.0015 if bilateral else .00025)
     remaining = np.clip(direction*(limit-nominal[:,0]),0.,MAX_TRAVEL)
     travel = np.zeros(len(arms))
+    if grip_mode is not None and (not bilateral or len(arms)!=1 or
+                                      grip_mode not in ('lift','lower','fixed')):
+        raise ValueError('expected a selector grasp and lift, lower or fixed mode')
+    if grip_mode and np.allclose(nominal,path[0,indices]):
+        raise ValueError('cannot regulate a no-squeeze trajectory')
+    lookup = mapping(m,move)
     hits = ['','']
     chunks = []
 
     def advance(ctrl):
-        trace,contact = step(lib,m,d,ctrl,move,bodies)
+        trace,contact = step(lib,m,d,ctrl,move,bodies,lookup=lookup)
         chunks.append(trace)
         for j in range(2):
             hits[j] = hits[j] or contact[j]
@@ -95,11 +151,15 @@ def run(lib,m,d,move,bodies,*,clock=PHASE):
     if state=='checking':
         state = 'unconfirmed'
     extra = attempt*4*SAMPLE
+    diagnostics = {}
     if state=='ready':
         carry = path[lift:].copy()
         if travel.any():
             carry[:,indices] += direction*(remaining_closure(clock,lift)[:,None]*travel)[:,:,None]
-        advance(carry)
-    info = dict(effort_state=state,extra_steps=extra,
+        if grip_mode is None:
+            advance(carry)
+        else:
+            diagnostics = regulate(advance,d,carry,clock[lift:],arms[0],travel[0],grip_mode)
+    info = dict(effort_state=state,extra_steps=extra,**diagnostics,
                 max_adjustment_mm=round(float(travel.max()*1000),3))
     return np.concatenate(chunks),hits,info
