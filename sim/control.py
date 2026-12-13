@@ -28,7 +28,7 @@ def ik(s,xyz,yaw):
 PHASES=[('settle',.18),('descend',.6),('close',.32),('lift',.62),('hold',.18),
         ('carry',.8),('lower',.62),('release',.28),('retreat',.56),('rest',.5)]
 
-def targets(s,item,disable=False):
+def targets(s,item,disable=False,*,tip_height=None):
     width,_,h=item.size
     yaw=item.yaw+item.yaw_error
     offset=0.
@@ -42,6 +42,8 @@ def targets(s,item,disable=False):
     if item.kind=='bottle':
         width*=.48
         bottom=h*.716
+    if tip_height is not None:
+        bottom=tip_height
     # For open vessels, grasp one wall. The wall is located along the estimated local x-axis.
     dx=np.array([np.cos(yaw),np.sin(yaw)])*offset
     start=np.asarray(item.xy)+item.error+dx

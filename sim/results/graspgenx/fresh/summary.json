@@ -1,0 +1,121 @@
+{
+  "seed": 984923,
+  "cases": 32,
+  "source": "777adea0028bb302f058f72911313ff61a1c2395",
+  "engine": "3.3.7",
+  "use_for": null,
+  "reference": {
+    "requests": 64,
+    "successes": 0,
+    "misses": 64,
+    "outcomes": {
+      "no_lift": 62,
+      "collision": 2
+    },
+    "lifts": 0,
+    "simulated_cycle_seconds": 298.24,
+    "correct_per_sim_min": 0.0,
+    "executed_controls": 64,
+    "open_lifts": 0,
+    "open_successes": 0
+  },
+  "candidate": {
+    "requests": 64,
+    "successes": 17,
+    "misses": 47,
+    "outcomes": {
+      "collision": 18,
+      "no_lift": 14,
+      "success": 17,
+      "premature_release": 2,
+      "lost_grip": 12,
+      "outside_target": 1
+    },
+    "lifts": 30,
+    "simulated_cycle_seconds": 298.24,
+    "correct_per_sim_min": 3.420064377682403,
+    "executed_controls": 64,
+    "open_lifts": 0,
+    "open_successes": 0
+  },
+  "paired": {
+    "requests": 64,
+    "reference": 0,
+    "candidate": 17,
+    "gained": 17,
+    "lost": 0
+  },
+  "routes": {
+    "coordinated": {
+      "requests": 15,
+      "reference": 0,
+      "candidate": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "graspgenx": {
+      "requests": 49,
+      "reference": 0,
+      "candidate": 17,
+      "gained": 17,
+      "lost": 0
+    }
+  },
+  "strategies": {
+    "clamp": {
+      "requests": 15,
+      "reference": 0,
+      "candidate": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "single": {
+      "requests": 49,
+      "reference": 0,
+      "candidate": 17,
+      "gained": 17,
+      "lost": 0
+    }
+  },
+  "arms": {
+    "L": {
+      "requests": 32,
+      "reference": 0,
+      "candidate": 11,
+      "gained": 11,
+      "lost": 0
+    },
+    "LR": {
+      "requests": 15,
+      "reference": 0,
+      "candidate": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "R": {
+      "requests": 17,
+      "reference": 0,
+      "candidate": 6,
+      "gained": 6,
+      "lost": 0
+    }
+  },
+  "model_calls": 49,
+  "median_seconds": 5.4979107190000605,
+  "assets": {
+    "ycb_037_scissors": {
+      "requests": 32,
+      "reference": 0,
+      "candidate": 8,
+      "gained": 8,
+      "lost": 0
+    },
+    "ycb_042_adjustable_wrench": {
+      "requests": 32,
+      "reference": 0,
+      "candidate": 9,
+      "gained": 9,
+      "lost": 0
+    }
+  }
+}

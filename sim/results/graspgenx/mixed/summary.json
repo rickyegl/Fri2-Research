@@ -1,0 +1,303 @@
+{
+  "seed": 617034,
+  "scenes": 30,
+  "engine": "3.3.7",
+  "reference": {
+    "requests": 60,
+    "successes": 42,
+    "misses": 18,
+    "outcomes": {
+      "success": 42,
+      "no_lift": 5,
+      "collision": 3,
+      "unstable_placement": 4,
+      "outside_target": 6
+    },
+    "lifts": 55,
+    "simulated_cycle_seconds": 139.8,
+    "correct_per_sim_min": 18.025751072961373,
+    "executed_controls": 60,
+    "open_lifts": 0,
+    "open_successes": 0
+  },
+  "candidate": {
+    "requests": 60,
+    "successes": 38,
+    "misses": 22,
+    "outcomes": {
+      "unstable_placement": 7,
+      "no_lift": 7,
+      "success": 38,
+      "outside_target": 7,
+      "premature_release": 1
+    },
+    "lifts": 53,
+    "simulated_cycle_seconds": 139.8,
+    "correct_per_sim_min": 16.309012875536478,
+    "executed_controls": 60,
+    "open_lifts": 0,
+    "open_successes": 0
+  },
+  "paired": {
+    "requests": 60,
+    "reference": 42,
+    "candidate": 38,
+    "gained": 3,
+    "lost": 7
+  },
+  "routes": {
+    "graspgenx": {
+      "requests": 55,
+      "reference": 42,
+      "candidate": 38,
+      "gained": 3,
+      "lost": 7
+    },
+    "no_vertical_fit": {
+      "requests": 5,
+      "reference": 0,
+      "candidate": 0,
+      "gained": 0,
+      "lost": 0
+    }
+  },
+  "strategies": {
+    "parallel": {
+      "requests": 60,
+      "reference": 42,
+      "candidate": 38,
+      "gained": 3,
+      "lost": 7
+    }
+  },
+  "arms": {
+    "L": {
+      "requests": 30,
+      "reference": 23,
+      "candidate": 18,
+      "gained": 1,
+      "lost": 6
+    },
+    "R": {
+      "requests": 30,
+      "reference": 19,
+      "candidate": 20,
+      "gained": 2,
+      "lost": 1
+    }
+  },
+  "model_calls": 60,
+  "median_seconds": 3.741145249999988,
+  "assets": {
+    "apple": {
+      "requests": 2,
+      "reference": 1,
+      "candidate": 2,
+      "gained": 1,
+      "lost": 0
+    },
+    "black_shirt": {
+      "requests": 2,
+      "reference": 2,
+      "candidate": 2,
+      "gained": 0,
+      "lost": 0
+    },
+    "blue_shirt": {
+      "requests": 2,
+      "reference": 1,
+      "candidate": 1,
+      "gained": 0,
+      "lost": 0
+    },
+    "bowl": {
+      "requests": 2,
+      "reference": 0,
+      "candidate": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "coke": {
+      "requests": 2,
+      "reference": 2,
+      "candidate": 1,
+      "gained": 0,
+      "lost": 1
+    },
+    "cornflakes": {
+      "requests": 2,
+      "reference": 2,
+      "candidate": 2,
+      "gained": 0,
+      "lost": 0
+    },
+    "cup": {
+      "requests": 2,
+      "reference": 2,
+      "candidate": 1,
+      "gained": 0,
+      "lost": 1
+    },
+    "dishwasher_tab": {
+      "requests": 2,
+      "reference": 2,
+      "candidate": 2,
+      "gained": 0,
+      "lost": 0
+    },
+    "fork": {
+      "requests": 2,
+      "reference": 2,
+      "candidate": 2,
+      "gained": 0,
+      "lost": 0
+    },
+    "grey_shirt": {
+      "requests": 2,
+      "reference": 2,
+      "candidate": 2,
+      "gained": 0,
+      "lost": 0
+    },
+    "hand_towel": {
+      "requests": 2,
+      "reference": 2,
+      "candidate": 2,
+      "gained": 0,
+      "lost": 0
+    },
+    "instant_noodles": {
+      "requests": 2,
+      "reference": 0,
+      "candidate": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "knife": {
+      "requests": 2,
+      "reference": 2,
+      "candidate": 2,
+      "gained": 0,
+      "lost": 0
+    },
+    "lemon": {
+      "requests": 2,
+      "reference": 0,
+      "candidate": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "mangostane": {
+      "requests": 2,
+      "reference": 2,
+      "candidate": 0,
+      "gained": 0,
+      "lost": 2
+    },
+    "milk": {
+      "requests": 2,
+      "reference": 2,
+      "candidate": 2,
+      "gained": 0,
+      "lost": 0
+    },
+    "peach": {
+      "requests": 2,
+      "reference": 2,
+      "candidate": 1,
+      "gained": 0,
+      "lost": 1
+    },
+    "pepsi": {
+      "requests": 2,
+      "reference": 2,
+      "candidate": 1,
+      "gained": 0,
+      "lost": 1
+    },
+    "plate": {
+      "requests": 2,
+      "reference": 0,
+      "candidate": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "pringles": {
+      "requests": 2,
+      "reference": 1,
+      "candidate": 1,
+      "gained": 0,
+      "lost": 0
+    },
+    "red_bellpepper": {
+      "requests": 2,
+      "reference": 0,
+      "candidate": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "red_bull": {
+      "requests": 2,
+      "reference": 0,
+      "candidate": 2,
+      "gained": 2,
+      "lost": 0
+    },
+    "rubiks_cube": {
+      "requests": 2,
+      "reference": 2,
+      "candidate": 2,
+      "gained": 0,
+      "lost": 0
+    },
+    "seaweed": {
+      "requests": 2,
+      "reference": 2,
+      "candidate": 2,
+      "gained": 0,
+      "lost": 0
+    },
+    "soju": {
+      "requests": 2,
+      "reference": 2,
+      "candidate": 1,
+      "gained": 0,
+      "lost": 1
+    },
+    "sponge": {
+      "requests": 2,
+      "reference": 2,
+      "candidate": 2,
+      "gained": 0,
+      "lost": 0
+    },
+    "spoon": {
+      "requests": 2,
+      "reference": 2,
+      "candidate": 2,
+      "gained": 0,
+      "lost": 0
+    },
+    "toothpaste": {
+      "requests": 2,
+      "reference": 2,
+      "candidate": 2,
+      "gained": 0,
+      "lost": 0
+    },
+    "white_shirt": {
+      "requests": 2,
+      "reference": 1,
+      "candidate": 1,
+      "gained": 0,
+      "lost": 0
+    },
+    "yellow_bellpepper": {
+      "requests": 2,
+      "reference": 0,
+      "candidate": 0,
+      "gained": 0,
+      "lost": 0
+    }
+  }
+}
