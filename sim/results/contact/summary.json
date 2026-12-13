@@ -1,0 +1,360 @@
+{
+  "bottle": [
+    {
+      "depth_mm": 1,
+      "margin_mm": -38.3691,
+      "vertices": 3
+    },
+    {
+      "depth_mm": 2,
+      "margin_mm": -38.3691,
+      "vertices": 6
+    },
+    {
+      "depth_mm": 3,
+      "margin_mm": -3.3119,
+      "vertices": 10
+    },
+    {
+      "depth_mm": 4,
+      "margin_mm": 8.1491,
+      "vertices": 14
+    },
+    {
+      "depth_mm": 5,
+      "margin_mm": 9.7964,
+      "vertices": 16
+    }
+  ],
+  "engine": "3.3.7",
+  "groups": {
+    "984211-ycb_009_gelatin_box": {
+      "legacy": {
+        "collisions": 0,
+        "outcomes": {
+          "success": 16
+        },
+        "placed": 16,
+        "requests": 16,
+        "stable": 16
+      },
+      "native": {
+        "collisions": 0,
+        "outcomes": {
+          "unstable_placement": 16
+        },
+        "placed": 0,
+        "requests": 16,
+        "stable": 0
+      }
+    },
+    "984211-ycb_012_strawberry": {
+      "legacy": {
+        "collisions": 0,
+        "outcomes": {
+          "success": 9,
+          "unstable_placement": 7
+        },
+        "placed": 9,
+        "requests": 16,
+        "stable": 16
+      },
+      "native": {
+        "collisions": 0,
+        "outcomes": {
+          "success": 9,
+          "unstable_placement": 7
+        },
+        "placed": 9,
+        "requests": 16,
+        "stable": 16
+      }
+    },
+    "984211-ycb_022_windex_bottle": {
+      "legacy": {
+        "collisions": 0,
+        "outcomes": {
+          "no_lift": 16
+        },
+        "placed": 0,
+        "requests": 16,
+        "stable": 0
+      },
+      "legacy_flat": {
+        "collisions": 0,
+        "outcomes": {
+          "outside_target": 4,
+          "success": 7,
+          "unstable_placement": 5
+        },
+        "placed": 7,
+        "requests": 16,
+        "stable": 16
+      },
+      "native": {
+        "collisions": 0,
+        "outcomes": {
+          "no_lift": 16
+        },
+        "placed": 0,
+        "requests": 16,
+        "stable": 0
+      },
+      "native_flat": {
+        "collisions": 0,
+        "outcomes": {
+          "outside_target": 5,
+          "success": 7,
+          "unstable_placement": 4
+        },
+        "placed": 7,
+        "requests": 16,
+        "stable": 16
+      }
+    },
+    "984211-ycb_026_sponge": {
+      "legacy": {
+        "collisions": 1,
+        "outcomes": {
+          "collision": 1,
+          "lost_grip": 4,
+          "no_lift": 11
+        },
+        "placed": 0,
+        "requests": 16,
+        "stable": 16
+      },
+      "native": {
+        "collisions": 0,
+        "outcomes": {
+          "lost_grip": 16
+        },
+        "placed": 0,
+        "requests": 16,
+        "stable": 0
+      }
+    },
+    "984211-ycb_027_skillet": {
+      "legacy": {
+        "collisions": 8,
+        "outcomes": {
+          "collision": 8,
+          "no_lift": 8
+        },
+        "placed": 0,
+        "requests": 16,
+        "stable": 16
+      },
+      "native": {
+        "collisions": 8,
+        "outcomes": {
+          "collision": 8,
+          "no_lift": 8
+        },
+        "placed": 0,
+        "requests": 16,
+        "stable": 16
+      }
+    },
+    "984211-ycb_055_baseball": {
+      "legacy": {
+        "collisions": 0,
+        "outcomes": {
+          "success": 12,
+          "unstable_placement": 4
+        },
+        "placed": 12,
+        "requests": 16,
+        "stable": 16
+      },
+      "native": {
+        "collisions": 0,
+        "outcomes": {
+          "outside_target": 1,
+          "success": 9,
+          "unstable_placement": 6
+        },
+        "placed": 9,
+        "requests": 16,
+        "stable": 16
+      }
+    },
+    "984211-ycb_062_dice": {
+      "legacy": {
+        "collisions": 1,
+        "outcomes": {
+          "collision": 1,
+          "no_lift": 15
+        },
+        "placed": 0,
+        "requests": 16,
+        "stable": 16
+      },
+      "native": {
+        "collisions": 0,
+        "outcomes": {
+          "unstable_placement": 16
+        },
+        "placed": 0,
+        "requests": 16,
+        "stable": 1
+      }
+    },
+    "984211-ycb_070-a_colored_wood_blocks": {
+      "legacy": {
+        "collisions": 6,
+        "outcomes": {
+          "collision": 6,
+          "no_lift": 8,
+          "rejected": 2
+        },
+        "placed": 0,
+        "requests": 16,
+        "stable": 16
+      },
+      "native": {
+        "collisions": 7,
+        "outcomes": {
+          "collision": 7,
+          "no_lift": 7,
+          "rejected": 2
+        },
+        "placed": 0,
+        "requests": 16,
+        "stable": 16
+      }
+    },
+    "984211-ycb_070-b_colored_wood_blocks": {
+      "legacy": {
+        "collisions": 0,
+        "outcomes": {
+          "no_lift": 3,
+          "success": 13
+        },
+        "placed": 13,
+        "requests": 16,
+        "stable": 16
+      },
+      "native": {
+        "collisions": 0,
+        "outcomes": {
+          "success": 8,
+          "unstable_placement": 8
+        },
+        "placed": 8,
+        "requests": 16,
+        "stable": 4
+      }
+    },
+    "984211-ycb_071_nine_hole_peg_test": {
+      "legacy": {
+        "collisions": 8,
+        "outcomes": {
+          "collision": 8,
+          "lost_grip": 1,
+          "no_lift": 7
+        },
+        "placed": 0,
+        "requests": 16,
+        "stable": 16
+      },
+      "native": {
+        "collisions": 8,
+        "outcomes": {
+          "collision": 8,
+          "no_lift": 7,
+          "premature_release": 1
+        },
+        "placed": 0,
+        "requests": 16,
+        "stable": 16
+      }
+    },
+    "985421-ycb_009_gelatin_box": {
+      "legacy": {
+        "collisions": 0,
+        "outcomes": {
+          "success": 16
+        },
+        "placed": 16,
+        "requests": 16,
+        "stable": 16
+      },
+      "native": {
+        "collisions": 0,
+        "outcomes": {
+          "unstable_placement": 16
+        },
+        "placed": 0,
+        "requests": 16,
+        "stable": 0
+      }
+    },
+    "985421-ycb_022_windex_bottle": {
+      "legacy": {
+        "collisions": 5,
+        "outcomes": {
+          "collision": 5,
+          "no_lift": 11
+        },
+        "placed": 0,
+        "requests": 16,
+        "stable": 0
+      },
+      "legacy_flat": {
+        "collisions": 0,
+        "outcomes": {
+          "outside_target": 8,
+          "success": 5,
+          "unstable_placement": 3
+        },
+        "placed": 5,
+        "requests": 16,
+        "stable": 16
+      },
+      "native": {
+        "collisions": 3,
+        "outcomes": {
+          "collision": 3,
+          "no_lift": 13
+        },
+        "placed": 0,
+        "requests": 16,
+        "stable": 0
+      },
+      "native_flat": {
+        "collisions": 0,
+        "outcomes": {
+          "outside_target": 10,
+          "success": 5,
+          "unstable_placement": 1
+        },
+        "placed": 5,
+        "requests": 16,
+        "stable": 16
+      }
+    },
+    "985421-ycb_026_sponge": {
+      "legacy": {
+        "collisions": 0,
+        "outcomes": {
+          "lost_grip": 8,
+          "no_lift": 7,
+          "unstable_simulation": 1
+        },
+        "placed": 0,
+        "requests": 16,
+        "stable": 16
+      },
+      "native": {
+        "collisions": 0,
+        "outcomes": {
+          "lost_grip": 16
+        },
+        "placed": 0,
+        "requests": 16,
+        "stable": 0
+      }
+    }
+  }
+}

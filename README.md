@@ -22,6 +22,8 @@ V4 assigns both requests to parallel or sequential grasps and counts the transit
 
 [Side approaches, two-arm clamps and wider tool selection](sim/results/lateral/README.md)
 
+[Contact stability audit](sim/results/contact/README.md) · [Two-arm approaches for rounded objects](sim/results/round/README.md)
+
 ## Test coordinated plate grasps and placement
 
 [Plate profiles and simulated ZED 2 depth](docs/plates.md) · [Paired placement report](https://github.com/rickyegl/Fri2-Research/tree/benchmarks/training/plates-zed2)

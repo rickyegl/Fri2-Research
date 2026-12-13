@@ -25,6 +25,12 @@ def passive(job,lib):
     asset,m = suite_model(name,i%2)
     items,j = scenario(asset[0],SUITE,i)
     reset(m,items,j)
+    return rest(lib,m,items,j,i)
+
+
+def rest(lib,m,items,j,i):
+    """Score a reset scene at the source with both arms parked."""
+    name = items[j].name
     path = np.tile(np.r_[parked('L'),parked('R')],(len(PHASE),1))
     d = mj.MjData(m)
     d.qpos[:16] = d.ctrl[:] = path[0]

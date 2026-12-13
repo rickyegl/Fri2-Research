@@ -1,0 +1,256 @@
+{
+  "984211": {
+    "all_four_suite": {
+      "before": 1000,
+      "before_collisions": 49,
+      "collisions": 41,
+      "gained": 18,
+      "lost": 4,
+      "outcomes": {
+        "collision": 41,
+        "invalid_control": 1,
+        "lost_grip": 18,
+        "no_lift": 55,
+        "outside_target": 17,
+        "premature_release": 3,
+        "rejected": 30,
+        "success": 1014,
+        "unreachable": 4,
+        "unstable_placement": 81
+      },
+      "placed": 1014,
+      "requests": 1264
+    },
+    "before": 24,
+    "before_collisions": 12,
+    "collisions": 4,
+    "combined_coverage": 1152,
+    "extra_coverage_all_four": [
+      [
+        "ycb_019_pitcher_base",
+        0
+      ],
+      [
+        "ycb_019_pitcher_base",
+        2
+      ],
+      [
+        "ycb_019_pitcher_base",
+        6
+      ],
+      [
+        "ycb_019_pitcher_base",
+        7
+      ],
+      [
+        "ycb_019_pitcher_base",
+        10
+      ],
+      [
+        "ycb_019_pitcher_base",
+        12
+      ],
+      [
+        "ycb_025_mug",
+        11
+      ],
+      [
+        "ycb_053_mini_soccer_ball",
+        0
+      ],
+      [
+        "ycb_053_mini_soccer_ball",
+        8
+      ]
+    ],
+    "gained": 18,
+    "lost": 4,
+    "models": {
+      "ycb_019_pitcher_base": {
+        "before": 7,
+        "before_collisions": 2,
+        "collisions": 0,
+        "gained": 8,
+        "lost": 2,
+        "outcomes": {
+          "invalid_control": 1,
+          "success": 13,
+          "unstable_placement": 2
+        },
+        "placed": 13,
+        "requests": 16
+      },
+      "ycb_025_mug": {
+        "before": 10,
+        "before_collisions": 0,
+        "collisions": 0,
+        "gained": 6,
+        "lost": 0,
+        "outcomes": {
+          "success": 16
+        },
+        "placed": 16,
+        "requests": 16
+      },
+      "ycb_028_skillet_lid": {
+        "before": 5,
+        "before_collisions": 8,
+        "collisions": 4,
+        "gained": 0,
+        "lost": 1,
+        "outcomes": {
+          "collision": 4,
+          "rejected": 8,
+          "success": 4
+        },
+        "placed": 4,
+        "requests": 16
+      },
+      "ycb_053_mini_soccer_ball": {
+        "before": 2,
+        "before_collisions": 2,
+        "collisions": 0,
+        "gained": 4,
+        "lost": 1,
+        "outcomes": {
+          "outside_target": 2,
+          "rejected": 2,
+          "success": 5,
+          "unstable_placement": 7
+        },
+        "placed": 5,
+        "requests": 16
+      }
+    },
+    "outcomes": {
+      "collision": 4,
+      "invalid_control": 1,
+      "outside_target": 2,
+      "rejected": 10,
+      "success": 38,
+      "unstable_placement": 9
+    },
+    "placed": 38,
+    "requests": 64,
+    "vessel_suite": {
+      "before": 1000,
+      "before_collisions": 49,
+      "collisions": 47,
+      "gained": 14,
+      "lost": 2,
+      "outcomes": {
+        "collision": 47,
+        "invalid_control": 1,
+        "lost_grip": 18,
+        "no_lift": 58,
+        "outside_target": 24,
+        "premature_release": 3,
+        "rejected": 20,
+        "success": 1012,
+        "unreachable": 6,
+        "unstable_placement": 75
+      },
+      "placed": 1012,
+      "requests": 1264
+    },
+    "vessels": {
+      "before": 17,
+      "before_collisions": 2,
+      "collisions": 0,
+      "gained": 14,
+      "lost": 2,
+      "outcomes": {
+        "invalid_control": 1,
+        "success": 29,
+        "unstable_placement": 2
+      },
+      "placed": 29,
+      "requests": 32
+    }
+  },
+  "985449": {
+    "before": 20,
+    "before_collisions": 16,
+    "collisions": 5,
+    "gained": 20,
+    "lost": 2,
+    "models": {
+      "ycb_019_pitcher_base": {
+        "before": 6,
+        "before_collisions": 2,
+        "collisions": 0,
+        "gained": 8,
+        "lost": 0,
+        "outcomes": {
+          "success": 14,
+          "unstable_placement": 2
+        },
+        "placed": 14,
+        "requests": 16
+      },
+      "ycb_025_mug": {
+        "before": 11,
+        "before_collisions": 1,
+        "collisions": 0,
+        "gained": 5,
+        "lost": 0,
+        "outcomes": {
+          "success": 16
+        },
+        "placed": 16,
+        "requests": 16
+      },
+      "ycb_028_skillet_lid": {
+        "before": 0,
+        "before_collisions": 12,
+        "collisions": 5,
+        "gained": 6,
+        "lost": 0,
+        "outcomes": {
+          "collision": 5,
+          "rejected": 5,
+          "success": 6
+        },
+        "placed": 6,
+        "requests": 16
+      },
+      "ycb_053_mini_soccer_ball": {
+        "before": 3,
+        "before_collisions": 1,
+        "collisions": 0,
+        "gained": 1,
+        "lost": 2,
+        "outcomes": {
+          "outside_target": 6,
+          "rejected": 5,
+          "success": 2,
+          "unstable_placement": 3
+        },
+        "placed": 2,
+        "requests": 16
+      }
+    },
+    "outcomes": {
+      "collision": 5,
+      "outside_target": 6,
+      "rejected": 10,
+      "success": 38,
+      "unstable_placement": 5
+    },
+    "placed": 38,
+    "requests": 64,
+    "vessels": {
+      "before": 17,
+      "before_collisions": 3,
+      "collisions": 0,
+      "gained": 13,
+      "lost": 0,
+      "outcomes": {
+        "success": 30,
+        "unstable_placement": 2
+      },
+      "placed": 30,
+      "requests": 32
+    }
+  }
+}

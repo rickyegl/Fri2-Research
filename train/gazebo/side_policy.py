@@ -10,8 +10,8 @@ import numpy as np
 from .bench import execute
 from .ggx_proposals import nominal,observe
 from .oracle import run_jobs
-from .selection import register, refine, forecast_scene, SIDE_MODELS
-from .side_bench import options
+from .selection import register, refine, forecast_scene, SIDE_MODELS, ROUND_MODELS
+from .side_bench import options, round_options
 from .world import load,model,scenario
 
 FRESH = 985369
@@ -32,11 +32,12 @@ def transfer(lib,m,j,item,moves):
     return dict(result,control=op['outcome'])
 
 
-def choose_transfer(lib,obj,xyz,j,reference):
+def choose_transfer(lib,obj,xyz,j,reference,*,include_round=False):
     """Use the same three forecast perturbations for all candidate families."""
     if obj is None:
         return None,'rejected',0
-    if obj.name not in SIDE_MODELS:
+    rounded = include_round and obj.name in ROUND_MODELS
+    if not rounded and obj.name not in SIDE_MODELS:
         return reference,'reference',0
     fit = register(obj.name,xyz)
     if fit is None:
@@ -46,7 +47,8 @@ def choose_transfer(lib,obj,xyz,j,reference):
     scenes = [forecast_scene(obj,j,fit,delta,mu) for delta,mu in
               [(np.zeros(2),.72),(shift,.45),(-shift,1.05)]]
     paths = [('reference',reference)] if reference else []
-    for family,k,build in options(obj,xyz,j):
+    generate = round_options if rounded else options
+    for family,k,build in generate(obj,xyz,j):
         try:
             moves = build()
         except ValueError as e:
@@ -72,13 +74,14 @@ def choose_transfer(lib,obj,xyz,j,reference):
     return chosen,label,len(paths)
 
 
-def trial(job,*,lib):
+def trial(job,*,lib,include_round=False):
     seed,name,i = job
     asset = load(name)
     m = model(asset,*scenario(asset[0],seed,i%2))
     item,j,xyz,obs,_ = observe(m,asset[0],seed,i)
     ref = nominal(obs,xyz,j)
-    selected,policy,count = choose_transfer(lib,obs[0] if obs else None,xyz,j,ref)
+    selected,policy,count = choose_transfer(lib,obs[0] if obs else None,xyz,j,ref,
+                                          include_round=include_round)
     previous = transfer(lib,m,j,item,ref)
     scored = previous if selected is ref else transfer(lib,m,j,item,selected)
     row = dict(name=name,scene=i,before=previous['outcome'],before_collision=previous['collision'],

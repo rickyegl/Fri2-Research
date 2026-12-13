@@ -63,6 +63,41 @@ def paired_clamp(obj,j,compression):
     return [Move(side_clamp(obj,k,compression=compression),owners,'clamp') for k in (False,True)]
 
 
+def round_options(obj,xyz,j):
+    """Use a measured center and two opposing exterior pads on rounded bodies."""
+    code = int(obj.name[4:7])
+    xy = xyz[:,:2]
+    if code==53:
+        # Sphere center from the visible cap, with the known radius above the table.
+        center = np.mean(xy,axis=0)
+        q = xy-center
+        z = xyz[:,2]-.063
+        offset = np.linalg.lstsq(np.column_stack((2*q,np.ones(len(q)))),
+                                 (q*q).sum(1)+z*z,rcond=None)[0][:2]
+        center += offset
+        span,height,gap,depths = .127,.037,.034,(.006,.014)
+    else:
+        if code==28:
+            span,height,gap,depths = .267,.004,.030,(.012,.024)
+        elif code==19:
+            span,height,gap,depths = .133,.157,.034,(.012,.025)
+        elif code==25:
+            span,height,gap,depths = .089,.009,.039,(.008,.017)
+            rim = xyz[xyz[:,2]>.070,:2]
+            if len(rim)>=12:
+                xy = rim
+        else:
+            raise ValueError('unknown round model')
+        if np.linalg.matrix_rank(xy-xy.mean(0))<2:
+            return
+        center = circle(xy[ConvexHull(xy).vertices])
+    aligned = replace(obj,xy=center)
+    for k,turn in enumerate((0.,-.38,.38)):
+        for idx,depth in enumerate(depths):
+            yield 'round',2*k+idx,partial(opposed,aligned,j,np.pi/2+turn,span,height,
+                                         depth,lift=.153,gap=gap)
+
+
 def options(obj,xyz,j):
     """Order is fixed by label and observation before any trial runs."""
     if obj.name not in HARD[3:]:

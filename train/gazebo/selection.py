@@ -29,9 +29,13 @@ SIDE_MODELS = frozenset({'ycb_004_sugar_box','ycb_005_tomato_soup_can',
                          'ycb_070-a_colored_wood_blocks','ycb_071_nine_hole_peg_test'})
 
 
-@lru_cache(maxsize=8)
+ROUND_MODELS = frozenset({'ycb_019_pitcher_base','ycb_025_mug','ycb_028_skillet_lid',
+                          'ycb_053_mini_soccer_ball'})
+
+
+@lru_cache(maxsize=12)
 def template(name):
-    if name not in TOOLS | SIDE_MODELS:
+    if name not in TOOLS | SIDE_MODELS | ROUND_MODELS:
         raise ValueError('unknown tool')
     asset = load(name)
     meta, vertices, triangles, _ = asset
