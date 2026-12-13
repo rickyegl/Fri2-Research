@@ -24,19 +24,25 @@ def rot(a):
     return np.array([[c, -s], [s, c]])
 
 
-@lru_cache(maxsize=2)
+SIDE_MODELS = frozenset({'ycb_004_sugar_box','ycb_005_tomato_soup_can',
+                         'ycb_006_mustard_bottle','ycb_027_skillet',
+                         'ycb_070-a_colored_wood_blocks','ycb_071_nine_hole_peg_test'})
+
+
+@lru_cache(maxsize=8)
 def template(name):
-    if name not in TOOLS:
+    if name not in TOOLS | SIDE_MODELS:
         raise ValueError('unknown tool')
     asset = load(name)
     meta, vertices, triangles, _ = asset
     # Rasterize the object silhouette at 0.5 mm and subsample at 2 mm.
-    im = Image.new('1', (640,640))
+    half = max(320,4*int(np.ceil(np.max(abs(vertices[:,:2]))*500))+4)
+    im = Image.new('1',(2*half,2*half))
     draw = ImageDraw.Draw(im)
-    uv = np.rint(vertices[:,:2]*2000+320).astype(int)
+    uv = np.rint(vertices[:,:2]*2000+half).astype(int)
     for tri in triangles:
         draw.polygon(uv[tri].ravel().tolist(), fill=1)
-    pts = (np.argwhere(np.asarray(im)[::4,::4])[:,::-1]-80)*.002
+    pts = (np.argwhere(np.asarray(im)[::4,::4])[:,::-1]-half//4)*.002
     return asset, pts, cKDTree(pts)
 
 
@@ -190,9 +196,9 @@ def refine(obj, j, xyz, fit):
 
 
 def simulate(job):
-    lib, scene, j, move, clock = job
+    lib, scene, j, move, clock, grip_mode = job
     m,item = scene
-    return execute(lib,m,j,item,move,True,clock=clock,monitor_tilt=True)
+    return execute(lib,m,j,item,move,True,clock=clock,monitor_tilt=True,grip_mode=grip_mode)
 
 
 def candidate_pool(obj,xyz,j,fit,poses,scores,limit=4):
@@ -207,7 +213,7 @@ def candidate_pool(obj,xyz,j,fit,poses,scores,limit=4):
 
 
 def select(lib, executor, obj, xyz, j, poses=None, scores=None, limit=4, *,
-           prefer_level=False, forecast_log=None):
+           prefer_level=False, forecast_log=None, grip_mode=None):
     """Predict on separate estimated scenes, then commit to at most one attempt."""
     fit = register(obj.name,xyz)
     stats = dict(generated=0 if poses is None else len(poses), feasible=0,
@@ -234,7 +240,7 @@ def select(lib, executor, obj, xyz, j, poses=None, scores=None, limit=4, *,
                     raise
                 continue
             paths.append((p,moves))
-        jobs = [(lib,scene,j,moves[0],clock) for p,moves in paths for scene in scenes]
+        jobs = [(lib,scene,j,moves[0],clock,grip_mode) for p,moves in paths for scene in scenes]
         outcomes = list(executor.map(simulate,jobs))
         stats['evaluated'] += len(paths)
         stats['forecasts'] += len(jobs)

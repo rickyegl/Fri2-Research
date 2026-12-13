@@ -1,0 +1,226 @@
+{
+  "985073": {
+    "before": 114,
+    "before_collisions": 0,
+    "collisions": 0,
+    "gained": 9,
+    "lost": 2,
+    "mean_planning_s": 7.246,
+    "outcomes": {
+      "lost_grip": 1,
+      "no_lift": 1,
+      "premature_release": 3,
+      "rejected": 1,
+      "success": 121,
+      "unconfirmed": 1
+    },
+    "placed": 121,
+    "requests": 128
+  },
+  "985311": {
+    "before": 53,
+    "before_collisions": 0,
+    "collisions": 0,
+    "gained": 9,
+    "lost": 0,
+    "mean_planning_s": 9.355,
+    "outcomes": {
+      "premature_release": 1,
+      "rejected": 1,
+      "success": 62
+    },
+    "placed": 62,
+    "requests": 64
+  },
+  "changed": {
+    "before": 59,
+    "before_collisions": 23,
+    "collisions": 5,
+    "gained": 37,
+    "lost": 0,
+    "outcomes": {
+      "collision": 5,
+      "lost_grip": 1,
+      "no_lift": 2,
+      "outside_target": 4,
+      "rejected": 20,
+      "success": 96
+    },
+    "placed": 96,
+    "requests": 128
+  },
+  "changed_by_model": {
+    "ycb_004_sugar_box": {
+      "before": 0,
+      "before_collisions": 0,
+      "collisions": 0,
+      "gained": 8,
+      "lost": 0,
+      "outcomes": {
+        "outside_target": 3,
+        "rejected": 5,
+        "success": 8
+      },
+      "placed": 8,
+      "requests": 16
+    },
+    "ycb_005_tomato_soup_can": {
+      "before": 16,
+      "before_collisions": 0,
+      "collisions": 0,
+      "gained": 0,
+      "lost": 0,
+      "outcomes": {
+        "success": 16
+      },
+      "placed": 16,
+      "requests": 16
+    },
+    "ycb_006_mustard_bottle": {
+      "before": 16,
+      "before_collisions": 0,
+      "collisions": 0,
+      "gained": 0,
+      "lost": 0,
+      "outcomes": {
+        "success": 16
+      },
+      "placed": 16,
+      "requests": 16
+    },
+    "ycb_027_skillet": {
+      "before": 0,
+      "before_collisions": 8,
+      "collisions": 2,
+      "gained": 10,
+      "lost": 0,
+      "outcomes": {
+        "collision": 2,
+        "no_lift": 1,
+        "rejected": 3,
+        "success": 10
+      },
+      "placed": 10,
+      "requests": 16
+    },
+    "ycb_037_scissors": {
+      "before": 13,
+      "before_collisions": 0,
+      "collisions": 0,
+      "gained": 2,
+      "lost": 0,
+      "outcomes": {
+        "lost_grip": 1,
+        "success": 15
+      },
+      "placed": 15,
+      "requests": 16
+    },
+    "ycb_042_adjustable_wrench": {
+      "before": 14,
+      "before_collisions": 0,
+      "collisions": 0,
+      "gained": 2,
+      "lost": 0,
+      "outcomes": {
+        "success": 16
+      },
+      "placed": 16,
+      "requests": 16
+    },
+    "ycb_070-a_colored_wood_blocks": {
+      "before": 0,
+      "before_collisions": 7,
+      "collisions": 3,
+      "gained": 6,
+      "lost": 0,
+      "outcomes": {
+        "collision": 3,
+        "no_lift": 1,
+        "outside_target": 1,
+        "rejected": 5,
+        "success": 6
+      },
+      "placed": 6,
+      "requests": 16
+    },
+    "ycb_071_nine_hole_peg_test": {
+      "before": 0,
+      "before_collisions": 8,
+      "collisions": 0,
+      "gained": 9,
+      "lost": 0,
+      "outcomes": {
+        "rejected": 7,
+        "success": 9
+      },
+      "placed": 9,
+      "requests": 16
+    }
+  },
+  "coverage": {
+    "after": 1143,
+    "before": 1106,
+    "gained": {
+      "ycb_004_sugar_box": 2,
+      "ycb_027_skillet": 13,
+      "ycb_070-a_colored_wood_blocks": 12,
+      "ycb_071_nine_hole_peg_test": 10
+    },
+    "missing": 121
+  },
+  "diagnostic": {
+    "collision": 304,
+    "infeasible": 107,
+    "invalid_control": 3,
+    "lost_grip": 5,
+    "no_lift": 101,
+    "outside_target": 47,
+    "premature_release": 19,
+    "success": 252,
+    "unstable_placement": 117,
+    "unstable_simulation": 5
+  },
+  "fresh": {
+    "before": 16,
+    "before_collisions": 13,
+    "collisions": 1,
+    "gained": 19,
+    "lost": 0,
+    "outcomes": {
+      "collision": 1,
+      "rejected": 12,
+      "success": 35
+    },
+    "placed": 35,
+    "requests": 48
+  },
+  "passive_stable": {
+    "ycb_009_gelatin_box": 0,
+    "ycb_022_windex_bottle": 0,
+    "ycb_026_sponge": 0,
+    "ycb_027_skillet": 16,
+    "ycb_070-a_colored_wood_blocks": 16,
+    "ycb_071_nine_hole_peg_test": 16
+  },
+  "suite": {
+    "before": 963,
+    "before_collisions": 67,
+    "collisions": 49,
+    "gained": 37,
+    "lost": 0,
+    "outcomes": {
+      "collision": 49,
+      "lost_grip": 18,
+      "no_lift": 66,
+      "outside_target": 25,
+      "premature_release": 3,
+      "rejected": 20,
+      "success": 1000,
+      "unreachable": 9,
+      "unstable_placement": 74
+    },
+    "placed": 1000,
+    "requests": 1264
+  }
+}

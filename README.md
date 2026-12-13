@@ -20,6 +20,8 @@ V4 assigns both requests to parallel or sequential grasps and counts the transit
 
 [Can better grasp ranking reach 95%?](docs/oracle.md) · [Oracle results](sim/results/oracle/README.md)
 
+[Side approaches, two-arm clamps and wider tool selection](sim/results/lateral/README.md)
+
 ## Test coordinated plate grasps and placement
 
 [Plate profiles and simulated ZED 2 depth](docs/plates.md) · [Paired placement report](https://github.com/rickyegl/Fri2-Research/tree/benchmarks/training/plates-zed2)
