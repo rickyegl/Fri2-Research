@@ -44,3 +44,17 @@ moves = schedule(requests, 0, 0, BASE, observations=fitted, guard=True)
 Seeds 995000 and 996000 were used in development. Seed 997000 exposed an apple estimation error and a can collision in the first implementation. It became a development seed. Seed 998000 exposed early contact on a large apple and informed the larger clearance margin. Seed 999000 uses the same catalog with fresh draws and was reserved for the final comparison. Every physical scene repeats at both resolutions. Each simulated world is counted once when computing movement time, including serial bridges. Sensor capture, registration, fitting, motion planning, navigation and physical reset are excluded. This is not an end-to-end Jetson rate.
 
 The comparison checks every matched attempt for a new collision flag, early pad contact, premature release, lost lift or lost placement. Each seed and resolution must have all placements, no new adverse events, zero sustained lifts and placements in the fitted open controls, and a simulated placement rate at least as high as its paired reference. Existing early contacts are reported in the summary even if unchanged. This is simulation validation only.
+
+## Optional final rest for rolling fruit
+
+[Follow-up trial ledgers](https://github.com/rickyegl/Fri2-Research/tree/benchmarks/training/stereo-settle)
+
+On seed 999000, scene 330, the first object met the stability requirement immediately after release but rocked again during the second transfer. The follow-up keeps both arrival checks and all 500 Hz contact scoring. If the first transfer in a fast serial scene is a fruit, the controller holds the final command after the **second** retreat for the original standard 0.50 s instead of the fast 0.32 s. This adds 90 actual ticks to the scored world, including in the open control. Timing is chosen from the observed category and planned order before execution. Parallel and standard-duration scenes are unaffected.
+
+Run the following command with the dependencies above.
+
+```bash
+python -m train.angle.bench --settle --workers 7 --out local/settle
+```
+
+The earlier 999000 result remains a development case for this comparison. Seed 1000000 is the fresh evaluation. The previous column uses the pre-fitting depth controller. Compare the earlier and follow-up ledgers on the same IDs to isolate the cost and any outcome changes from the added time. A missed placement fails the strict check even when the reference also misses.

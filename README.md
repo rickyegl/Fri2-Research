@@ -4,7 +4,7 @@ RoboCup@Home manipulation research for up to two UFACTORY xArm 6 arms and a Jets
 
 ## Coordinate both arms in one persistent scene
 
-[Fit produce shape and check jaw clearance](docs/angle.md) · [Stereo angle results](https://github.com/rickyegl/Fri2-Research/tree/benchmarks/training/stereo-angle)
+[Fit produce shape and check jaw clearance](docs/angle.md) · [Stereo angle results](https://github.com/rickyegl/Fri2-Research/tree/benchmarks/training/stereo-angle) · [Final rest experiment](https://github.com/rickyegl/Fri2-Research/tree/benchmarks/training/stereo-settle)
 
 [Single-frame stereo on earlier benchmarks](docs/mixed-depth.md) · [Paired results](https://github.com/rickyegl/Fri2-Research/tree/benchmarks/training/mixed-depth)
 

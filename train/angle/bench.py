@@ -17,17 +17,21 @@ from warpbench.native import compile_trace
 from .fit import observations
 
 SEEDS = (995000,996000,997000,998000,999000)
+SETTLE_SEEDS = (*SEEDS,1000000)
 MODES = ('1080p','720p')
 
 
-def run(lib,m,items,obs,seed,i,guard,opened):
+def run(lib,m,items,obs,seed,i,guard,opened,*,settle=False):
     if any(it is None for it in obs):
         return None
     moves = schedule(items,seed,i,BASE,opened,observations=obs,guard=guard)
-    return execute(lib,m,items,moves,seed,i,items[1].kind!='fruit',overlap=guard)
+    rolling = (settle and guard and len(moves)>1 and
+               any(who and it.kind=='fruit' for who,it in zip(moves[0].owners,obs)))
+    return execute(lib,m,items,moves,seed,i,items[1].kind!='fruit',
+                   overlap=guard,full_final_rest=rolling)
 
 
-def evaluate(key,lib,reader=clouds):
+def evaluate(key,lib,reader=clouds,settle=False):
     seed,i = key
     items = [sample(seed,i,s) for s in SIDES]
     m = model(items,True)
@@ -35,7 +39,7 @@ def evaluate(key,lib,reader=clouds):
     for mode in MODES:
         old,new = observations(items,reader(m,seed,i,mode))
         for policy,obs in (('previous',old),('fitted',new)):
-            normal,control = [run(lib,m,items,obs,seed,i,policy=='fitted',opened)
+            normal,control = [run(lib,m,items,obs,seed,i,policy=='fitted',opened,settle=settle)
                               for opened in (False,True)]
             for j,item in enumerate(items):
                 values = compress(normal,j)
@@ -58,11 +62,11 @@ def evaluate(key,lib,reader=clouds):
     return data
 
 
-def benchmark(folder,workers,scenes,reader=clouds):
+def benchmark(folder,workers,scenes,reader=clouds,*,settle=False):
     folder.mkdir(parents=True,exist_ok=True)
     with TemporaryDirectory() as tmp,ProcessPoolExecutor(workers) as pool:
-        job = partial(evaluate,lib=compile_trace(tmp),reader=reader)
-        for seed in SEEDS:
+        job = partial(evaluate,lib=compile_trace(tmp),reader=reader,settle=settle)
+        for seed in (SETTLE_SEEDS if settle else SEEDS):
             keys = [(seed,i) for i in range(scenes)]
             with (folder/f'{seed}.csv').open('w') as f:
                 for n,rows in enumerate(pool.map(job,keys),1):
@@ -74,7 +78,7 @@ def benchmark(folder,workers,scenes,reader=clouds):
                         f.flush()
                         print(seed,n,flush=True)
     from .report import report
-    return report(folder,scenes)
+    return report(folder,scenes,settle=settle)
 
 
 def main():
@@ -82,10 +86,12 @@ def main():
     p.add_argument('--workers',type=int,default=7)
     p.add_argument('--scenes',type=int,default=500)
     p.add_argument('--out',type=Path,default=Path('local/angle'))
+    p.add_argument('--settle',action='store_true',
+                   help='restore the standard final rest after a serial fruit transfer')
     args = p.parse_args()
     if min(args.workers,args.scenes)<1:
         p.error('expected positive counts')
-    if not benchmark(args.out,args.workers,args.scenes):
+    if not benchmark(args.out,args.workers,args.scenes,settle=args.settle):
         raise SystemExit('validation failed, see report')
 
 

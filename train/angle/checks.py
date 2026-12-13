@@ -83,6 +83,23 @@ class Angle(unittest.TestCase):
                     self.assertEqual(b['success'],not opened)
                     self.assertEqual(b['sustained_lift'],not opened)
 
+    def test_terminal_rest_and_controls(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lib = compile_trace(tmp)
+            old = evaluate((999000,330),lib)
+            new = evaluate((999000,330),lib,settle=True)
+        for a,b in zip(old,new):
+            if b['policy']=='previous':
+                self.assertEqual(a,b)
+            else:
+                self.assertEqual(b['ticks']-a['ticks'],90)
+                self.assertEqual(a['strategy'],b['strategy'])
+                self.assertEqual(b['outcome'],'success')
+                self.assertFalse(b['open_lift'])
+                self.assertNotEqual(b['open_outcome'],'success')
+                if b['mode']=='1080p' and b['arm']=='L':
+                    self.assertEqual(a['outcome'],'unstable_placement')
+
     def test_gates(self):
         base = dict(seed='1',scene='0',name='cube',mode='720p',ticks='1000',
                     lift='1',hit='0',touch='0',drop='0',outcome='success',

@@ -81,7 +81,7 @@ def approach(m,path,clock,move,items):
     return out
 
 
-def execute(lib,m,items,moves,seed,index,fast=False,compensate=True,*,overlap=False):
+def execute(lib,m,items,moves,seed,index,fast=False,compensate=True,*,overlap=False,full_final_rest=False):
     clock = CLOCK if fast else PHASE
     if any(sum(bool(move.owners[j]) for move in moves)!=1 for j in range(2)):
         raise ValueError('expected one assignment per item')
@@ -110,6 +110,13 @@ def execute(lib,m,items,moves,seed,index,fast=False,compensate=True,*,overlap=Fa
         path = retime(move.path) if fast else move.path
         if compensate:
             path = approach(m,path,clock,move,items)
+        if full_final_rest and fast and k and k==len(moves)-1:
+            # Only extend the final observation, after the second retreat.
+            # Keep all previous motions and both stability checks unchanged.
+            extra = int((PHASE=='rest').sum()-(clock=='rest').sum())
+            if extra>0:
+                path = np.concatenate((path,np.repeat(path[-1:],extra,axis=0)))
+                clock = np.concatenate((clock,np.repeat('rest',extra)))
         if k+1<len(moves):
             transition = bridge(move.path[-1],moves[k+1].path[0])
             # After retreat, observe the object during the first 200 ms of

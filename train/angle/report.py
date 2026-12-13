@@ -4,7 +4,7 @@ import csv
 import json
 import numpy as np
 from sim.scene import DT
-from .bench import SEEDS, MODES
+from .bench import SEEDS, SETTLE_SEEDS, MODES
 
 
 def stats(rows):
@@ -53,9 +53,10 @@ def compare(old,new):
     return dict(previous=ref,fitted=fit,gains=gains,regressions=events,passed=cleared)
 
 
-def report(out,scenes):
+def report(out,scenes,*,settle=False):
+    seeds_used = SETTLE_SEEDS if settle else SEEDS
     runs = {}
-    for seed in SEEDS:
+    for seed in seeds_used:
         with (out/f'{seed}.csv').open() as stream:
             data = list(csv.DictReader(stream))
         if len(data)!=8*scenes:
@@ -76,7 +77,10 @@ def report(out,scenes):
              'Rates use simulated movement time. Camera and planning latency are excluded.','',
              '| Scenes | Depth | Before | Fitted | Before/min | Fitted/min | Open lifts before → after | Open placements before → after | New adverse events | Pass |',
              '|---|---|---:|---:|---:|---:|---:|---:|---:|---|']
-    for key,seeds in [('Replay',SEEDS[:2]),('Development',SEEDS[2:4]),('Fresh',SEEDS[4:])]+[(str(s),[s]) for s in SEEDS]:
+    if settle:
+        lines[0] = '# Stereo fitting with standard final rest after serial fruit transfers'
+    cohorts = [('Replay',seeds_used[:2]),('Development',seeds_used[2:-1]),('Fresh',seeds_used[-1:])]
+    for key,seeds in cohorts+[(str(s),[s]) for s in seeds_used]:
         output[key] = {}
         for mode in MODES:
             a,b = [[r for seed in seeds for r in runs[seed,mode][j]] for j in (0,1)]
@@ -87,7 +91,9 @@ def report(out,scenes):
                          f"{x['per_minute']:.3f} | {y['per_minute']:.3f} | "
                          f"{x['open_lifts']} → {y['open_lifts']} | {x['open_placed']} → {y['open_placed']} | "
                          f"{len(c['regressions'])} | {'yes' if c['passed'] else 'no'} |")
-    lines += ['','The replay pools 995000 and 996000. 997000 and 998000 informed the follow-up changes. Fresh seed 999000 uses the same catalog with new scene draws. '
+    note = ('Seed 999000 informed the final rest change. ' if settle else '')
+    lines += ['','The replay pools 995000 and 996000. 997000 and 998000 informed the follow-up changes. '
+              +note+f'Fresh seed {seeds_used[-1]} uses the same catalog with new scene draws. '
               'Rows by seed repeat those totals in detail. The same scenes run at both resolutions.','',
               '## Median absolute yaw error in degrees','',
               '| Scenes | Depth | Object | Before | Fitted |','|---|---|---|---:|---:|']
@@ -101,7 +107,7 @@ def report(out,scenes):
               'and at least the previous simulated rate. The run checks each individual seed and mode.','',
               '[Methods](https://github.com/rickyegl/Fri2-Research/blob/main/docs/angle.md) · '
               '[Detailed counts and changed attempts](summary.json) · '
-              '[995000](995000.csv) · [996000](996000.csv) · [997000](997000.csv) · [998000](998000.csv) · [999000](999000.csv)','']
+              ' · '.join(f'[{s}]({s}.csv)' for s in seeds_used),'']
     (out/'summary.json').write_text(json.dumps(output,indent=2)+'\n')
     (out/'README.md').write_text('\n'.join(lines))
     return all(result['passed'] for g in output.values() for result in g.values())
