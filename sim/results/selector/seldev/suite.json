@@ -1,0 +1,33 @@
+{
+  "requests": 1264,
+  "reference": {
+    "success": 943,
+    "outside_target": 36,
+    "unstable_placement": 75,
+    "no_lift": 92,
+    "collision": 74,
+    "unreachable": 12,
+    "lost_grip": 28,
+    "premature_release": 4
+  },
+  "candidate": {
+    "success": 963,
+    "outside_target": 36,
+    "unstable_placement": 75,
+    "no_lift": 86,
+    "collision": 67,
+    "unreachable": 11,
+    "lost_grip": 18,
+    "premature_release": 8
+  },
+  "gained": 21,
+  "lost": 1,
+  "sustained_lifts": 1094,
+  "open_lifts": 0,
+  "open_placements": 0,
+  "simulated_seconds": 5858.6,
+  "planning_seconds": 22.597363894999035,
+  "model_seconds": 362.0747728020001,
+  "per_sim_min": 9.8624244700099,
+  "estimated_serial_per_min": 9.254762364174066
+}

@@ -157,18 +157,19 @@ def plan(obs,j,opened,baseline=False):
     return Move(path,(who,'') if not j else ('',who),style)
 
 
-def execute(lib,m,j,item,move,feedback=False):
+def execute(lib,m,j,item,move,feedback=False,*,clock=PHASE,monitor_tilt=False):
     bodies = np.array([m.body(s+'item').id for s in SIDES],np.int32)
     d = mj.MjData(m)
     d.qpos[:16] = d.ctrl[:] = move.path[0]
     mj.mj_forward(m,d)
     info = {}
     if feedback:
-        trace,hits,info = effort.run(lib,m,d,move,bodies)
+        trace,hits,info = effort.run(lib,m,d,move,bodies,clock=clock)
     else:
         trace,hits = step(lib,m,d,move.path,move,bodies)
     mj.mj_forward(m,d)
-    expected = effort.LIFT if feedback and info['effort_state']!='ready' else len(PHASE)
+    lift = int(np.flatnonzero(clock=='lift')[0])
+    expected = lift if feedback and info['effort_state']!='ready' else len(clock)
     expected += info.get('extra_steps',0)
     if len(trace)!=expected or abs(d.time-expected*DT)>1e-6:
         raise RuntimeError('unexpected cycle length')
@@ -182,9 +183,12 @@ def execute(lib,m,j,item,move,feedback=False):
         return dict(outcome='collision' if hits[j] else 'unconfirmed',lift=0,contact='',
                     rise=round(float(t[:,2].max()-item.size[2]/2),6),
                     error='',collision=hits[j],**info)
-    clock = PHASE
     if info.get('extra_steps'):
-        clock = np.insert(PHASE,effort.LIFT,['close']*info['extra_steps'])
+        clock = np.insert(clock,lift,['close']*info['extra_steps'])
+    if monitor_tilt:
+        # Only used by the forecast model, never to pick from scored rollouts.
+        carry = (clock=='carry') | (clock=='hold')
+        info['tilt'] = float(np.arccos(np.clip(t[carry,3].min(),-1.,1.)))
     measured = score(t,item,hits[j],clock)
     lo,hi = np.array(LIMITS).T
     q = trace[:,:,11:17]

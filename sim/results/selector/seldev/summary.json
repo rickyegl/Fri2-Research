@@ -1,0 +1,120 @@
+{
+  "seed": 984211,
+  "cases": 16,
+  "engine": "3.3.7",
+  "workers": 6,
+  "analytical": false,
+  "overall": {
+    "requests": 32,
+    "reference": 7,
+    "placed": 27,
+    "gained": 21,
+    "lost": 1,
+    "outcomes": {
+      "success": 27,
+      "premature_release": 4,
+      "lost_grip": 1
+    },
+    "ref_outcomes": {
+      "success": 7,
+      "no_lift": 6,
+      "collision": 7,
+      "unreachable": 1,
+      "lost_grip": 11
+    },
+    "sources": {
+      "analytical": 29,
+      "ggx": 3
+    },
+    "hands": {
+      "L": 23,
+      "R": 9
+    },
+    "fast": 32,
+    "forecasts": 492,
+    "controlled": 32,
+    "open_lifts": 0,
+    "open_placements": 0,
+    "reference_open_lifts": 0,
+    "reference_open_placements": 0,
+    "motion_s": 117.48,
+    "planning_s": 22.597363894999035,
+    "inference_s": 362.0747728020001,
+    "reference_inference_s": 333.4313405170001
+  },
+  "assets": {
+    "ycb_037_scissors": {
+      "requests": 16,
+      "reference": 6,
+      "placed": 13,
+      "gained": 8,
+      "lost": 1,
+      "outcomes": {
+        "success": 13,
+        "premature_release": 2,
+        "lost_grip": 1
+      },
+      "ref_outcomes": {
+        "success": 6,
+        "no_lift": 6,
+        "collision": 2,
+        "unreachable": 1,
+        "lost_grip": 1
+      },
+      "sources": {
+        "analytical": 14,
+        "ggx": 2
+      },
+      "hands": {
+        "L": 15,
+        "R": 1
+      },
+      "fast": 16,
+      "forecasts": 300,
+      "controlled": 16,
+      "open_lifts": 0,
+      "open_placements": 0,
+      "reference_open_lifts": 0,
+      "reference_open_placements": 0,
+      "motion_s": 58.72,
+      "planning_s": 15.02748297900007,
+      "inference_s": 144.41097457199987,
+      "reference_inference_s": 115.76754228699986
+    },
+    "ycb_042_adjustable_wrench": {
+      "requests": 16,
+      "reference": 1,
+      "placed": 14,
+      "gained": 13,
+      "lost": 0,
+      "outcomes": {
+        "success": 14,
+        "premature_release": 2
+      },
+      "ref_outcomes": {
+        "lost_grip": 10,
+        "success": 1,
+        "collision": 5
+      },
+      "sources": {
+        "analytical": 15,
+        "ggx": 1
+      },
+      "hands": {
+        "L": 8,
+        "R": 8
+      },
+      "fast": 16,
+      "forecasts": 192,
+      "controlled": 16,
+      "open_lifts": 0,
+      "open_placements": 0,
+      "reference_open_lifts": 0,
+      "reference_open_placements": 0,
+      "motion_s": 58.76,
+      "planning_s": 7.569880915998965,
+      "inference_s": 217.66379823000022,
+      "reference_inference_s": 217.66379823000022
+    }
+  }
+}

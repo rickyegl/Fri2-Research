@@ -103,7 +103,7 @@ def infer(xyz, arm, seed, name, i, device, *, models=None):
 
 def generate(job):
     from graspgenx._constants import MIN_OBJECT_POINT_COUNT
-    meta, seed, start, stop, out, device = job
+    meta, seed, start, stop, out, device, source_hand = job
     name = meta['name']
     asset = load(name)
     if asset[0] != meta:
@@ -112,6 +112,8 @@ def generate(job):
         path = out/f'{name}-{i}.npz'
         world = model(asset, *scenario(meta, seed, i))
         _, _, xyz, _, arm = observe(world, meta, seed, i)
+        if source_hand:
+            arm = SIDES[i % 2]
         if arm not in SIDES or len(xyz) < MIN_OBJECT_POINT_COUNT:
             continue
         key = fingerprint(xyz, arm)
@@ -138,6 +140,7 @@ def assets():
 def main():
     global _samplers
     p = argparse.ArgumentParser()
+    p.add_argument('--source-hand', action='store_true', help='propose single-hand grasps even if the original route was blocked or coordinated')
     p.add_argument('--only', nargs='+', help='limit to named assets')
     p.add_argument('--weights', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
@@ -155,7 +158,7 @@ def main():
         if len(models) != len(set(a.only)):
             p.error('unknown model name')
     _samplers = samplers(a.weights, a.device)
-    jobs = [(meta, a.seed, i, min(i+2, a.cases), a.out, a.device)
+    jobs = [(meta, a.seed, i, min(i+2, a.cases), a.out, a.device, a.source_hand)
             for i in range(0, a.cases, 2) for meta in models]
     if a.workers == 1:
         for job in jobs:

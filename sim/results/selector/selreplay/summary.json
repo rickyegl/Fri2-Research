@@ -1,0 +1,133 @@
+{
+  "seed": 984923,
+  "cases": 32,
+  "engine": "3.3.7",
+  "workers": 4,
+  "analytical": false,
+  "prefer_level": false,
+  "overall": {
+    "requests": 64,
+    "reference": 17,
+    "placed": 55,
+    "gained": 44,
+    "lost": 6,
+    "outcomes": {
+      "success": 55,
+      "premature_release": 6,
+      "rejected": 1,
+      "lost_grip": 1,
+      "no_lift": 1
+    },
+    "ref_outcomes": {
+      "collision": 18,
+      "no_lift": 14,
+      "success": 17,
+      "premature_release": 2,
+      "lost_grip": 12,
+      "outside_target": 1
+    },
+    "sources": {
+      "ggx": 5,
+      "analytical": 58,
+      "rejected": 1
+    },
+    "hands": {
+      "L": 44,
+      "R": 19,
+      "": 1
+    },
+    "fast": 61,
+    "forecasts": 1062,
+    "controlled": 63,
+    "open_lifts": 0,
+    "open_placements": 0,
+    "reference_open_lifts": 0,
+    "reference_open_placements": 0,
+    "motion_s": 237.89,
+    "planning_s": 58.05426463099957,
+    "inference_s": 492.84352215299987,
+    "reference_inference_s": 427.8955841730003
+  },
+  "assets": {
+    "ycb_037_scissors": {
+      "requests": 32,
+      "reference": 8,
+      "placed": 28,
+      "gained": 23,
+      "lost": 3,
+      "outcomes": {
+        "success": 28,
+        "premature_release": 2,
+        "rejected": 1,
+        "lost_grip": 1
+      },
+      "ref_outcomes": {
+        "collision": 8,
+        "no_lift": 13,
+        "success": 8,
+        "premature_release": 1,
+        "lost_grip": 1,
+        "outside_target": 1
+      },
+      "sources": {
+        "ggx": 3,
+        "analytical": 28,
+        "rejected": 1
+      },
+      "hands": {
+        "L": 28,
+        "R": 3,
+        "": 1
+      },
+      "fast": 31,
+      "forecasts": 606,
+      "controlled": 31,
+      "open_lifts": 0,
+      "open_placements": 0,
+      "reference_open_lifts": 0,
+      "reference_open_placements": 0,
+      "motion_s": 118.43,
+      "planning_s": 34.17147452399968,
+      "inference_s": 236.84090774499998,
+      "reference_inference_s": 171.89296976500043
+    },
+    "ycb_042_adjustable_wrench": {
+      "requests": 32,
+      "reference": 9,
+      "placed": 27,
+      "gained": 21,
+      "lost": 3,
+      "outcomes": {
+        "success": 27,
+        "no_lift": 1,
+        "premature_release": 4
+      },
+      "ref_outcomes": {
+        "success": 9,
+        "premature_release": 1,
+        "lost_grip": 11,
+        "collision": 10,
+        "no_lift": 1
+      },
+      "sources": {
+        "analytical": 30,
+        "ggx": 2
+      },
+      "hands": {
+        "L": 16,
+        "R": 16
+      },
+      "fast": 30,
+      "forecasts": 456,
+      "controlled": 32,
+      "open_lifts": 0,
+      "open_placements": 0,
+      "reference_open_lifts": 0,
+      "reference_open_placements": 0,
+      "motion_s": 119.46,
+      "planning_s": 23.88279010699989,
+      "inference_s": 256.0026144079999,
+      "reference_inference_s": 256.0026144079999
+    }
+  }
+}

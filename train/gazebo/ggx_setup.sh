@@ -8,7 +8,7 @@ if [[ ! -d "$root/GraspGenX" ]]; then
 fi
 git -C "$root/GraspGenX" checkout --detach 16349a5c5d5cea1da6c3b0541d60c8312f0b0db6
 python -m pip install -r train/gazebo/requirements.txt trimesh==4.5.3 omegaconf==2.4.0 \
-    diffusers==0.43.0 addict==2.4.0 tqdm==4.70.1 PyYAML==6.0.3
+    diffusers==0.43.0 addict==2.4.0 tqdm==4.70.1 PyYAML==6.0.3 Pillow==13.0.0
 model=https://huggingface.co/adithyamurali/GraspGenXModel/resolve/7c834043c11a11417e31d6d5ea9355801e40a2c1
 for path in gen/config.yaml gen/epoch_736.pth dis/config.yaml dis/epoch_1056.pth; do
   dest="$root/weights/release/$path"

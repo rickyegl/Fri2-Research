@@ -1,0 +1,12 @@
+name,scene,phase,rise_mm,unsupported_ms,ms_from_release_command,tilt_deg
+ycb_037_scissors,2,lower,59.63,64,-234,38.49
+ycb_037_scissors,5,lower,133.06,140,-484,10.52
+ycb_037_scissors,10,lower,60.82,60,-246,41.1
+ycb_037_scissors,15,lower,60.8,64,-242,38.9
+ycb_037_scissors,21,lower,60.85,72,-236,39.7
+ycb_037_scissors,31,lower,126.48,122,-500,15.32
+ycb_042_adjustable_wrench,1,lower,64.75,84,-264,43.36
+ycb_042_adjustable_wrench,2,lower,71.45,130,-294,53.74
+ycb_042_adjustable_wrench,10,lower,74.21,134,-298,52.48
+ycb_042_adjustable_wrench,23,lower,94.48,216,-528,61.96
+ycb_042_adjustable_wrench,30,lower,73.56,122,-306,55.97
