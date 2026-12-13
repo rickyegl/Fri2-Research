@@ -68,6 +68,57 @@ def perceive(name,goal,xyz,baseline=False):
     return Item(name,kind,(w,length,h),0.,0.,tuple(xy),goal,yaw,(0.,0.),0.),inset
 
 
+# These rigid models have a graspable cross section near the middle of their
+# long axis. Round vessels and other objects keep their existing strategies.
+SECTION_MODELS = frozenset({11, 31, 33, 50, 51})
+
+
+def cross_section(obj,xyz,side):
+    """Fit the opposing sides of the object over the width of the pads."""
+    if int(obj.name[4:7]) not in SECTION_MODELS:
+        return None
+    center = np.asarray(obj.xy)
+    c,s = np.cos(obj.yaw),np.sin(obj.yaw)
+    axes = np.array([[c,-s],[s,c]])
+    across,along = ((xyz[:,:2]-center)@axes).T
+    lo,hi = np.quantile(along,[.02,.98])
+    middle = (lo+hi)/2
+    # Simulated pads are 28 mm wide along the object.
+    band = abs(along-middle)<.015
+    if band.sum()<16:
+        return None
+    left,right = np.quantile(across[band],[.01,.99])
+    width = right-left
+    if not .006<width<GAP[side]-.003:
+        return None
+    # A strongly narrowed banana section can pinch the raised curve and
+    # rotate the fruit during lift. Keep the whole-outline approach there.
+    if obj.name=='ycb_011_banana' and width<.5*obj.size[0]:
+        return None
+    offset = axes@[(left+right)/2,middle]
+    height = float(np.quantile(xyz[band,2],.95))
+    if height<=0:
+        return None
+    return replace(obj,xy=tuple(center+offset),goal=tuple(np.asarray(obj.goal)+offset),
+                   size=(width,.030,height),kind='utensil' if height<.025 else 'box')
+
+
+def plan_pair(obs,xyz,j,baseline=False,previous=False):
+    if not baseline and not previous and obs[0].kind!='dish':
+        local = cross_section(obs[0],xyz,SIDES[j])
+        if local is not None:
+            try:
+                moves = [plan((local,0.),j,opened) for opened in (False,True)]
+            except ValueError as error:
+                if str(error) not in ('outside vertical workspace','joint range'):
+                    raise
+            else:
+                for move in moves:
+                    move.strategy = 'cross_section'
+                return moves
+    return [plan(obs,j,opened,baseline) for opened in (False,True)]
+
+
 def plan(obs,j,opened,baseline=False):
     obj,inset = obs
     # An overhead view misses the equator. A sphere's measured height
@@ -114,7 +165,7 @@ def execute(lib,m,j,item,move):
                 error=result['final_error_m'],collision=result['collision'])
 
 
-def trials(meta,lib,seed,cases,cache,baseline=False):
+def trials(meta,lib,seed,cases,cache,baseline=False,previous=False):
     asset = load(meta['name'],cache)
     if asset[0]!=meta:
         raise ValueError('stale cache for '+meta['name'])
@@ -137,7 +188,7 @@ def trials(meta,lib,seed,cases,cache,baseline=False):
             reason = 'no_fit'
             if obs is not None:
                 try:
-                    moves = [plan(obs,j,opened,baseline) for opened in (False,True)]
+                    moves = plan_pair(obs,xyz,j,baseline,previous)
                 except ValueError as e:
                     if str(e) not in ('outside vertical workspace','joint range'):
                         raise
@@ -172,7 +223,9 @@ def main():
     p.add_argument('--cases',type=int,default=16,help='requests per model')
     p.add_argument('--cache',type=Path,default=CACHE)
     p.add_argument('--out',type=Path,default=Path('local/gazebo-test'))
-    p.add_argument('--baseline',action='store_true',help='fixed tip depth and width-only clearance')
+    variant = p.add_mutually_exclusive_group()
+    variant.add_argument('--previous',action='store_true',help='use the rim improvements without cross-section grasps')
+    variant.add_argument('--baseline',action='store_true',help='fixed tip depth and width-only clearance')
     p.add_argument('--only',nargs='+',help='exact model folder names')
     a = p.parse_args()
     if min(a.workers,a.cases)<1 or a.seed<0:
@@ -188,7 +241,7 @@ def main():
     a.out.mkdir(parents=True,exist_ok=True)
     rows = []
     with TemporaryDirectory() as tmp, ProcessPoolExecutor(a.workers) as pool:
-        job = partial(trials,lib=compile_trace(tmp),seed=a.seed,cases=a.cases,cache=a.cache,baseline=a.baseline)
+        job = partial(trials,lib=compile_trace(tmp),seed=a.seed,cases=a.cases,cache=a.cache,baseline=a.baseline,previous=a.previous)
         for n,future in enumerate(as_completed([pool.submit(job,m) for m in models.values()]),1):
             batch = future.result()
             rows.extend(batch)
@@ -198,7 +251,7 @@ def main():
         writer = csv.DictWriter(stream,fieldnames=list(rows[0]),lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
-    report = dict(source=PIN,seed=a.seed,baseline=a.baseline,cases=a.cases,engine=mj.__version__,overall=summarize(rows),
+    report = dict(source=PIN,seed=a.seed,baseline=a.baseline,previous=a.previous,cases=a.cases,engine=mj.__version__,overall=summarize(rows),
                   assets={k:summarize([r for r in rows if r['name']==k]) for k in models})
     (a.out/'summary.json').write_text(json.dumps(report,indent=2)+'\n')
     print(report['overall'])

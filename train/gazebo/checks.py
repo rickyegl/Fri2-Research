@@ -1,4 +1,5 @@
 """Offline unit tests plus opt-in integration checks when the pinned cache exists."""
+from dataclasses import replace
 import json
 import struct
 from tempfile import TemporaryDirectory
@@ -11,7 +12,7 @@ from sim.scene import Item, SIDES
 from sim.trial import CYCLE
 from warpbench.native import compile_trace
 from .assets import CACHE, PIN, load_stl
-from .bench import perceive, plan, summarize, trials
+from .bench import cross_section, perceive, plan, plan_pair, summarize, trials
 from .world import cavity, load, model, reset, scenario
 
 
@@ -57,6 +58,29 @@ class Checks(unittest.TestCase):
         self.assertEqual(plan(obs,0,False).strategy,'clamp')
         # Preserve already feasible two-hand approaches on the narrow hand.
         np.testing.assert_equal(plan(obs,1,False).path,plan(obs,1,False,True).path)
+
+    def test_cross_section_preserves_object_translation(self):
+        # A narrow, laterally offset handle joins the broad head.
+        handle_x,handle_y = np.meshgrid(np.linspace(.410,.430,20),np.linspace(.19,.33,64))
+        head_x,head_y = np.meshgrid(np.linspace(.375,.445,64),np.linspace(.30,.35,24))
+        xyz = np.concatenate([
+            np.column_stack((handle_x.ravel(),handle_y.ravel(),np.full(handle_x.size,.016))),
+            np.column_stack((head_x.ravel(),head_y.ravel(),np.full(head_x.size,.018))),
+        ])
+        obj = Item('ycb_033_spatula','utensil',(.070,.16,.018),0.,0.,(.410,.270),(.44,.05),0.,(0.,0.),0.)
+        local = cross_section(obj,xyz,'L')
+        self.assertAlmostEqual(local.size[0],.020,delta=.001)
+        self.assertAlmostEqual(local.xy[0],.420,delta=.001)
+        np.testing.assert_allclose(np.subtract(local.goal,local.xy),np.subtract(obj.goal,obj.xy))
+        grip,control = plan_pair((obj,0.),xyz,0)
+        self.assertEqual(grip.strategy,'cross_section')
+        self.assertEqual(grip.owners,control.owners)
+        np.testing.assert_allclose(grip.path[:,:6],control.path[:,:6])
+        self.assertGreater(np.max(control.path[:,6:8]-grip.path[:,6:8]),.005)
+        banana = replace(obj,name='ycb_011_banana')
+        self.assertIsNone(cross_section(banana,xyz,'L'))
+        prior,_ = plan_pair((obj,0.),xyz,0,previous=True)
+        self.assertEqual(prior.strategy,'single')
 
     def test_blocked_requests_still_cost_time(self):
         rows = [dict(mode=m,strategy=k,outcome=o,lift=int(o=='success'))
