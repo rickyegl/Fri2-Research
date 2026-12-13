@@ -12,6 +12,10 @@ RoboCup@Home manipulation research for up to two UFACTORY xArm 6 arms and a Jets
 
 V4 assigns both requests to parallel or sequential grasps and counts the transition time. Six matched runs isolate the effects of motion, produce geometry and disabling the grip.
 
+## Test the virtual league’s Gazebo objects
+
+[Run first-attempt transfers on 79 pinned YCB models](docs/gazebo.md) with simulated stereo, hollow collision geometry and matched no-squeeze controls.
+
 ## Test coordinated plate grasps and placement
 
 [Plate profiles and simulated ZED 2 depth](docs/plates.md) · [Paired placement report](https://github.com/rickyegl/Fri2-Research/tree/benchmarks/training/plates-zed2)

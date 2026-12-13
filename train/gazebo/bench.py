@@ -1,0 +1,210 @@
+"""Paired first-attempt transfers and no-squeeze controls on cached YCB meshes."""
+import argparse
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor, as_completed
+import csv
+from dataclasses import replace
+from functools import partial
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import mujoco as mj
+import numpy as np
+from scipy.spatial import ConvexHull
+
+from sim.control import targets
+from sim.scene import GAP, Item, LIMITS, SIDES
+from sim.trial import CYCLE
+from train.depth.observe import circle, rectangle
+from train.plates.depth import scan, cloud, fit
+from train.v3.plate import commands
+from train.v4.plan import Move, parked, side_clamp
+from train.v4.world import step
+from warpbench.native import compile_trace, PHASE, reduce_trace
+from .assets import CACHE, PIN, PARENT
+from .world import cavity, load, model, reset, scenario
+
+
+def perceive(name,goal,xyz,baseline=False):
+    """Fit a grasp from segmented stereo points. No simulator pose or extents."""
+    if len(xyz)<24 or not np.isfinite(xyz).all():
+        return None
+    code = int(name[4:7])
+    inset = 0.
+    if code in (24,29):
+        lip = fit(xyz)
+        if lip is None:
+            return None
+        w = length = lip.diameter
+        xy,h,yaw = lip.xy,lip.height,0.
+        inside = w/2-np.linalg.norm(xyz[:,:2]-xy,axis=1)
+        band = xyz[(inside>.010)&(inside<.014),2]
+        inset = .011 if len(band)>=10 and h-np.median(band)<.010 else .003
+        if not baseline and inset>.005:
+            # When a sector is missing, its innermost visible points bias
+            # the radial fit. Use the outer silhouette for the lateral clamp.
+            edge = xyz[ConvexHull(xyz[:,:2]).vertices,:2]
+            if len(edge)<12:
+                return None
+            xy = circle(edge)
+            w = length = 2*float(np.median(np.linalg.norm(edge-xy,axis=1)))
+        name,kind = 'plate','dish'
+    else:
+        kind = 'box'
+        if code in (25,65):
+            kind = 'cup'
+        elif 12<=code<=18 or 53<=code<=58:
+            kind = 'fruit'
+        elif 30<=code<=33:
+            kind = 'utensil'
+        h = float(np.quantile(xyz[:,2],.98))
+        band = xyz[xyz[:,2]>h-.065] if h>.18 else xyz
+        if len(band)<24:
+            return None
+        xy,yaw,(w,length) = rectangle(band[:,:2],False)
+    if min(w,length,h)<=0:
+        return None
+    return Item(name,kind,(w,length,h),0.,0.,tuple(xy),goal,yaw,(0.,0.),0.),inset
+
+
+def plan(obs,j,opened,baseline=False):
+    obj,inset = obs
+    # An overhead view misses the equator. A sphere's measured height
+    # gives a lower bound on clearance when the jaws cannot span it.
+    if (not baseline and obj.kind=='fruit' and obj.size[2]>GAP['L']
+            and obj.size[0]<=GAP[SIDES[j]]-.003):
+        diameter = max(obj.size)
+        obj = replace(obj,size=(diameter,)*3,yaw=0.)
+    if obj.kind=='dish' and not baseline and inset>.005:
+        # Shallow slopes eject a vertical rim pinch. Use the outside pads.
+        path,who,style = side_clamp(obj,opened),'LR','clamp'
+    elif obj.kind=='dish':
+        tip = .008 if baseline else max(.008,obj.size[2]-.012)
+        path,who,style = commands(obj,opened,inset=inset,tip_height=tip),'LR','rim'
+    elif obj.kind!='cup' and obj.size[0]>GAP[SIDES[j]]-.003:
+        path,who,style = side_clamp(obj,opened),'LR','clamp'
+    else:
+        who,style = SIDES[j],'single'
+        path = np.tile(np.r_[parked('L'),parked('R')],(len(PHASE),1))
+        path[:,8*j:8*j+8] = targets(who,obj,opened)
+    return Move(path,(who,'') if not j else ('',who),style)
+
+
+def execute(lib,m,j,item,move):
+    bodies = np.array([m.body(s+'item').id for s in SIDES],np.int32)
+    d = mj.MjData(m)
+    d.qpos[:16] = d.ctrl[:] = move.path[0]
+    mj.mj_forward(m,d)
+    trace,hits = step(lib,m,d,move.path,move,bodies)
+    mj.mj_forward(m,d)
+    if abs(d.time-CYCLE)>1e-6:
+        raise RuntimeError('unexpected cycle length')
+    t = trace[:,j].copy()
+    if move.strategy=='rim':
+        flags = trace[:,:,4].astype(int)
+        t[:,4] = (flags[:,j]&12)|(flags[:,0]&flags[:,1]&3)
+    score = reduce_trace(t,item,hits[j],False)
+    lo,hi = np.array(LIMITS).T
+    q = trace[:,:,11:17]
+    score.peak_joint_excursion = max(0.,float((q-hi).max()),float((lo-q).max()))
+    result = score.result(SIDES[j],item,0,0,d.xpos[bodies[j]])
+    return dict(outcome=result['outcome'],lift=int(result['sustained_lift']),
+                contact=result['bilateral_fraction'],rise=result['peak_rise_m'],
+                error=result['final_error_m'],collision=result['collision'])
+
+
+def trials(meta,lib,seed,cases,cache,baseline=False):
+    asset = load(meta['name'],cache)
+    if asset[0]!=meta:
+        raise ValueError('stale cache for '+meta['name'])
+    rows = []
+    for side in range(min(2,cases)):
+        items,j = scenario(meta,seed,side)
+        m = model(asset,items,j)
+        if meta['name'][4:7] in ('024','025','029','065'):
+            view,contact = cavity(m,j)
+            if None in (view,contact) or view<10 or abs(view-contact)>5:
+                raise ValueError('check vessel cavity for '+meta['name'])
+        for i in range(side,cases,2):
+            items,j = scenario(meta,seed,i)
+            reset(m,items,j)
+            item = items[j]
+            points = scan(m,j,'1080p',half_zone=.405)
+            xyz = cloud(points,'1080p',seed,i,stream=j)
+            obs = perceive(item.name,item.goal,xyz,baseline)
+            moves = []
+            reason = 'no_fit'
+            if obs is not None:
+                try:
+                    moves = [plan(obs,j,opened,baseline) for opened in (False,True)]
+                except ValueError as e:
+                    if str(e) not in ('outside vertical workspace','joint range'):
+                        raise
+                    reason = 'unreachable'
+            for k,mode in enumerate(('grip','open')):
+                row = dict(name=item.name,scene=i,side=SIDES[j],mode=mode,points=len(xyz),
+                           strategy=moves[k].strategy if moves else 'blocked',
+                           outcome=reason,lift=0,contact='',rise='',error='',collision='')
+                if moves:
+                    row.update(execute(lib,m,j,item,moves[k]))
+                rows.append(row)
+    return rows
+
+
+def summarize(rows):
+    grip = [r for r in rows if r['mode']=='grip']
+    controls = [r for r in rows if r['mode']=='open' and r['strategy']!='blocked']
+    outcomes = Counter(r['outcome'] for r in grip)
+    hits = outcomes['success']
+    seconds = len(grip)*CYCLE
+    return dict(requests=len(grip),successes=hits,misses=len(grip)-hits,
+                outcomes=dict(outcomes),lifts=sum(r['lift'] for r in grip),
+                simulated_cycle_seconds=round(seconds,6),correct_per_sim_min=60*hits/seconds,
+                executed_controls=len(controls),open_lifts=sum(r['lift'] for r in controls),
+                open_successes=sum(r['outcome']=='success' for r in controls))
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--seed',type=int,default=984211)
+    p.add_argument('--workers',type=int,default=4)
+    p.add_argument('--cases',type=int,default=16,help='requests per model')
+    p.add_argument('--cache',type=Path,default=CACHE)
+    p.add_argument('--out',type=Path,default=Path('local/gazebo-test'))
+    p.add_argument('--baseline',action='store_true',help='fixed tip depth and width-only clearance')
+    p.add_argument('--only',nargs='+',help='exact model folder names')
+    a = p.parse_args()
+    if min(a.workers,a.cases)<1 or a.seed<0:
+        p.error('expected positive workers and cases and nonnegative seed')
+    manifest = json.loads((a.cache/'assets.json').read_text())
+    models = {r['name']:r for r in manifest['assets']}
+    if manifest['source']!=PIN or manifest['parent']!=PARENT or len(models)!=79:
+        p.error('rebuild the pinned Gazebo cache')
+    if a.only:
+        if set(a.only)-models.keys():
+            p.error('unknown model name')
+        models = {k:models[k] for k in a.only}
+    a.out.mkdir(parents=True,exist_ok=True)
+    rows = []
+    with TemporaryDirectory() as tmp, ProcessPoolExecutor(a.workers) as pool:
+        job = partial(trials,lib=compile_trace(tmp),seed=a.seed,cases=a.cases,cache=a.cache,baseline=a.baseline)
+        for n,future in enumerate(as_completed([pool.submit(job,m) for m in models.values()]),1):
+            batch = future.result()
+            rows.extend(batch)
+            print(f"{n}/{len(models)}",batch[0]['name'],summarize(batch)['successes'],flush=True)
+    rows.sort(key=lambda r:(r['name'],r['scene'],r['mode']))
+    with (a.out/'trials.csv').open('w') as stream:
+        writer = csv.DictWriter(stream,fieldnames=list(rows[0]),lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(rows)
+    report = dict(source=PIN,seed=a.seed,baseline=a.baseline,cases=a.cases,engine=mj.__version__,overall=summarize(rows),
+                  assets={k:summarize([r for r in rows if r['name']==k]) for k in models})
+    (a.out/'summary.json').write_text(json.dumps(report,indent=2)+'\n')
+    print(report['overall'])
+    if report['overall']['open_lifts'] or report['overall']['open_successes']:
+        raise RuntimeError('no-squeeze control failed')
+
+
+if __name__=='__main__':
+    main()

@@ -1,0 +1,35 @@
+# Transfer tests on the virtual league's Gazebo assets
+
+The [official 2021 Virtual RoboCup@Home OPL environment](https://github.com/RoboCupAtHome/Simulation-OPL-TiaGO/tree/04edfdf29624e846a70b79671d43abd254a4b5e5/src) pins [tmc_wrs_gazebo at 777adea](https://github.com/hsr-project/tmc_wrs_gazebo/tree/777adea0028bb302f058f72911313ff61a1c2395/tmc_wrs_gazebo_worlds/models).
+This experiment uses all 79 YCB model folders in that dependency. It makes no claim that all 79 were used in competition. The physical [Incheon 2026 known objects](https://github.com/RoboCupAtHome/Incheon2026/blob/main/objects/objects.md) are a separate list.
+
+## Reproduce on a CPU
+
+Use Linux, Python 3.12, Git and a C compiler. Run from the repository root. The first command after installation downloads a sparse checkout, verifies the Git revision and converts the models locally. Keep all checkout, cache and output files under the ignored local directory.
+
+```bash
+python -m pip install -r train/gazebo/requirements.txt
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -m train.gazebo.assets --workers 4
+python -m unittest -v train.gazebo.checks
+python -m train.gazebo.bench --seed 984211 --cases 16 --workers 4 --out local/gazebo-test
+python -m train.gazebo.bench --seed 984213 --cases 32 --workers 3 \
+  --only ycb_024_bowl ycb_029_plate ycb_053_mini_soccer_ball --out local/gazebo-extra
+```
+
+Each run writes `trials.csv` and `summary.json` locally. Use a different output directory per run. To compare the initial strategy on identical scenes, repeat with `--baseline`. That switch fixes the finger tip height at 8 mm on dishes, uses the original radial fit, pinches both kinds of rim and chooses the gripper by projected width alone. Any sustained lift or successful placement in a no-squeeze control exits with an error after saving the diagnostics. Check misses separately. Passing the control alone does not establish a perfect run.
+
+## What is measured
+
+- Each request gets one attempt in its own dual xArm 6 scene. Even and odd indices alternate source side. Starts, destinations, yaw, friction and stereo noise vary by seed and index. A small distractor stays across the table. The policy knows the category, mask, side and goal. It estimates geometry and pose from a single simulated ZED 2 style 1080p stereo frame with disparity noise, calibration error and missing returns. The fixed crop can truncate large objects.
+- Deep rims get a two-hand pinch with the tips 12 mm below the observed lip, subject to 8 mm of table clearance. On shallow slopes, a circle fitted to the visible outer boundary sets the spacing of an opposing exterior clamp. A single-hand candidate for an oversized round object also has to clear its measured height. Other objects use the existing vertical grasps or a two-arm clamp.
+- The native MuJoCo recorder follows the free body through lift, hold, carry, release and settling. A rim grasp requires all four pads, a clamp requires the assigned outside pad of each hand and a single grasp requires both pads. The existing score requires 90 mm of lift, at least 90% qualifying contact during hold and carry, and 250 ms stable on the table within 35 mm of the destination. Collision, joint limit, early release and stability checks still apply. Each reachable motion gets a separate matched trial with squeeze disabled.
+- Correct transfers per simulated minute divide first-attempt placements by all requested cycles, each charged 4.66 seconds including blocked requests. Controls are outside the denominator. This measures isolated manipulation. It excludes robot travel between scenes, image capture, inference and planning latency. It cannot predict Xavier throughput, full challenge points or a physical success rate.
+
+## Conversion and limitations
+
+The source [YCB attribution and license](https://github.com/hsr-project/tmc_wrs_gazebo/blob/777adea0028bb302f058f72911313ff61a1c2395/tmc_wrs_gazebo_worlds/README.md) credit B. Calli et al., *The YCB Object and Model Set* (2015). The Gazebo conversions are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The importer reads the original collision STL in metres and recenters the SDF center of mass in the same frame. It retains mass and the full inertia tensor. The local manifest records both input hashes, original dimensions and changes in bounding extents. Stereo rays see the original STL triangles. Contact uses convex hulls with V-HACD decomposition for vessels and deeper concavities. The runner rejects a missing or filled bowl, mug, cup or plate cavity and discrepancies over 5 mm at its center. This check cannot validate every edge or wall thickness.
+
+MuJoCo uses the project's contact solver, randomized friction and approximate parallel jaws. Thin surfaces, rigid representations of flexible objects, hand geometry and ideal segmentation limit transfer to hardware. This optional experiment leaves the existing V4, Warp and training paths unchanged.
