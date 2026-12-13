@@ -14,14 +14,16 @@ import numpy as np
 from scipy.spatial import ConvexHull
 
 from sim.control import targets
-from sim.scene import GAP, Item, LIMITS, SIDES
+from sim.scene import DT, GAP, Item, LIMITS, SIDES
 from sim.trial import CYCLE
 from train.depth.observe import circle, rectangle
 from train.plates.depth import scan, cloud, fit
 from train.v3.plate import commands
 from train.v4.plan import Move, parked, side_clamp
+from train.v4.timing import score
 from train.v4.world import step
-from warpbench.native import compile_trace, PHASE, reduce_trace
+from warpbench.native import compile_trace, PHASE
+from . import effort
 from .assets import CACHE, PIN, PARENT
 from .world import cavity, load, model, reset, scenario
 
@@ -142,30 +144,43 @@ def plan(obs,j,opened,baseline=False):
     return Move(path,(who,'') if not j else ('',who),style)
 
 
-def execute(lib,m,j,item,move):
+def execute(lib,m,j,item,move,feedback=False):
     bodies = np.array([m.body(s+'item').id for s in SIDES],np.int32)
     d = mj.MjData(m)
     d.qpos[:16] = d.ctrl[:] = move.path[0]
     mj.mj_forward(m,d)
-    trace,hits = step(lib,m,d,move.path,move,bodies)
+    info = {}
+    if feedback:
+        trace,hits,info = effort.run(lib,m,d,move,bodies)
+    else:
+        trace,hits = step(lib,m,d,move.path,move,bodies)
     mj.mj_forward(m,d)
-    if abs(d.time-CYCLE)>1e-6:
+    expected = effort.LIFT if feedback and info['effort_state']!='ready' else len(PHASE)
+    expected += info.get('extra_steps',0)
+    if len(trace)!=expected or abs(d.time-expected*DT)>1e-6:
         raise RuntimeError('unexpected cycle length')
     t = trace[:,j].copy()
     if move.strategy=='rim':
         flags = trace[:,:,4].astype(int)
         t[:,4] = (flags[:,j]&12)|(flags[:,0]&flags[:,1]&3)
-    score = reduce_trace(t,item,hits[j],False)
+    if feedback and info['effort_state']!='ready':
+        return dict(outcome='collision' if hits[j] else 'unconfirmed',lift=0,contact='',
+                    rise=round(float(t[:,2].max()-item.size[2]/2),6),
+                    error='',collision=hits[j],**info)
+    clock = PHASE
+    if info.get('extra_steps'):
+        clock = np.insert(PHASE,effort.LIFT,['close']*info['extra_steps'])
+    measured = score(t,item,hits[j],clock)
     lo,hi = np.array(LIMITS).T
     q = trace[:,:,11:17]
-    score.peak_joint_excursion = max(0.,float((q-hi).max()),float((lo-q).max()))
-    result = score.result(SIDES[j],item,0,0,d.xpos[bodies[j]])
+    measured.peak_joint_excursion = max(0.,float((q-hi).max()),float((lo-q).max()))
+    result = measured.result(SIDES[j],item,0,0,d.xpos[bodies[j]])
     return dict(outcome=result['outcome'],lift=int(result['sustained_lift']),
                 contact=result['bilateral_fraction'],rise=result['peak_rise_m'],
-                error=result['final_error_m'],collision=result['collision'])
+                error=result['final_error_m'],collision=result['collision'],**info)
 
 
-def trials(meta,lib,seed,cases,cache,baseline=False,previous=False):
+def trials(meta,lib,seed,cases,cache,baseline=False,previous=False,feedback=False):
     asset = load(meta['name'],cache)
     if asset[0]!=meta:
         raise ValueError('stale cache for '+meta['name'])
@@ -197,8 +212,10 @@ def trials(meta,lib,seed,cases,cache,baseline=False,previous=False):
                 row = dict(name=item.name,scene=i,side=SIDES[j],mode=mode,points=len(xyz),
                            strategy=moves[k].strategy if moves else 'blocked',
                            outcome=reason,lift=0,contact='',rise='',error='',collision='')
+                if feedback:
+                    row.update(effort_state='bypassed',extra_steps=0,max_adjustment_mm=0.)
                 if moves:
-                    row.update(execute(lib,m,j,item,moves[k]))
+                    row.update(execute(lib,m,j,item,moves[k],feedback and mode=='grip'))
                 rows.append(row)
     return rows
 
@@ -208,7 +225,7 @@ def summarize(rows):
     controls = [r for r in rows if r['mode']=='open' and r['strategy']!='blocked']
     outcomes = Counter(r['outcome'] for r in grip)
     hits = outcomes['success']
-    seconds = len(grip)*CYCLE
+    seconds = len(grip)*CYCLE+sum(r.get("extra_steps",0) for r in grip)*DT
     return dict(requests=len(grip),successes=hits,misses=len(grip)-hits,
                 outcomes=dict(outcomes),lifts=sum(r['lift'] for r in grip),
                 simulated_cycle_seconds=round(seconds,6),correct_per_sim_min=60*hits/seconds,
@@ -224,6 +241,7 @@ def main():
     p.add_argument('--cache',type=Path,default=CACHE)
     p.add_argument('--out',type=Path,default=Path('local/gazebo-test'))
     variant = p.add_mutually_exclusive_group()
+    variant.add_argument('--effort',action='store_true',help='check simulated motor effort before lifting')
     variant.add_argument('--previous',action='store_true',help='use the rim improvements without cross-section grasps')
     variant.add_argument('--baseline',action='store_true',help='fixed tip depth and width-only clearance')
     p.add_argument('--only',nargs='+',help='exact model folder names')
@@ -241,7 +259,8 @@ def main():
     a.out.mkdir(parents=True,exist_ok=True)
     rows = []
     with TemporaryDirectory() as tmp, ProcessPoolExecutor(a.workers) as pool:
-        job = partial(trials,lib=compile_trace(tmp),seed=a.seed,cases=a.cases,cache=a.cache,baseline=a.baseline,previous=a.previous)
+        job = partial(trials,lib=compile_trace(tmp),seed=a.seed,cases=a.cases,
+                      cache=a.cache,baseline=a.baseline,previous=a.previous,feedback=a.effort)
         for n,future in enumerate(as_completed([pool.submit(job,m) for m in models.values()]),1):
             batch = future.result()
             rows.extend(batch)
@@ -253,6 +272,8 @@ def main():
         writer.writerows(rows)
     report = dict(source=PIN,seed=a.seed,baseline=a.baseline,previous=a.previous,cases=a.cases,engine=mj.__version__,overall=summarize(rows),
                   assets={k:summarize([r for r in rows if r['name']==k]) for k in models})
+    if a.effort:
+        report["effort"] = True
     (a.out/'summary.json').write_text(json.dumps(report,indent=2)+'\n')
     print(report['overall'])
     if report['overall']['open_lifts'] or report['overall']['open_successes']:

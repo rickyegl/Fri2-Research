@@ -27,6 +27,21 @@ Each run writes `trials.csv` and `summary.json` locally. Use a different output 
 - The native MuJoCo recorder follows the free body through lift, hold, carry, release and settling. A rim grasp requires all four pads, a clamp requires the assigned outside pad of each hand and a single grasp requires both pads. The existing score requires 90 mm of lift, at least 90% qualifying contact during hold and carry, and 250 ms stable on the table within 35 mm of the destination. Collision, joint limit, early release and stability checks still apply. Each reachable motion gets a separate matched trial with squeeze disabled.
 - Correct transfers per simulated minute divide first-attempt placements by all requested cycles, each charged 4.66 seconds including blocked requests. Controls are outside the denominator. This measures isolated manipulation. It excludes robot travel between scenes, image capture, inference and planning latency. It cannot predict Xavier throughput, full challenge points or a physical success rate.
 
+## Experimental pre-lift load check
+
+Compare the two commands on the same seed. Each request still has one approach.
+
+```bash
+python -m train.gazebo.bench --cases 2 --seed 984317 --out local/reference
+python -m train.gazebo.bench --cases 2 --seed 984317 --effort --out local/effort
+```
+
+The optional controller reads jaw opening, opening speed and summed slide actuator effort per active gripper. This simulates a single drive per hand. Simulator contact identities and object motion go to the scorer. The controller requires two consecutive readings 10 ms apart with at least 2 N of opposing effort, a gap above 1 mm and absolute gap speed below 35 mm/s on every active hand. These are simulator parameters. The model has no calibrated electrical current or tactile pressure measurement.
+
+An unloaded hand with a slow jaw can move another 1.5 mm per finger in a 40 ms interval. Each finger has 6 mm of additional travel at most, subject to the modeled jaw limits. Pinches close inward. An exterior clamp spreads the jaws so the facing outer surfaces move toward the object. Corrections persist through carry and fade during release. If confirmation fails after at most 320 ms, the episode stops before lift and counts as a miss. The benchmark charges the full cycle plus the extra time even on an abort. Open controls bypass feedback and replay the nominal no-squeeze path.
+
+Check `effort_state`, `max_adjustment_mm` and `extra_steps` in each trial. A ready signal can result from a jam, partial contact or interference. Only the usual contact, lift, transfer and settling tests earn credit. The optional load check leaves grasp selection to the stereo planner.
+
 ## Conversion and limitations
 
 The source [YCB attribution and license](https://github.com/hsr-project/tmc_wrs_gazebo/blob/777adea0028bb302f058f72911313ff61a1c2395/tmc_wrs_gazebo_worlds/README.md) credit B. Calli et al., *The YCB Object and Model Set* (2015). The Gazebo conversions are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

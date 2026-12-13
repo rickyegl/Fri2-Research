@@ -8,15 +8,42 @@ import unittest
 import mujoco as mj
 import numpy as np
 
-from sim.scene import Item, SIDES
+from sim.scene import DT, Item, SIDES
 from sim.trial import CYCLE
 from warpbench.native import compile_trace
 from .assets import CACHE, PIN, load_stl
-from .bench import cross_section, perceive, plan, plan_pair, summarize, trials
+from .effort import adjustment, INCREMENT
+from .bench import execute, cross_section, perceive, plan, plan_pair, summarize, trials
 from .world import cavity, load, model, reset, scenario
 
 
 class Checks(unittest.TestCase):
+    def test_effort_confirmation_and_limits(self):
+        def sample(left,right):
+            return np.array([left,right]),np.full(2,.02),np.zeros(2)
+
+        both = sample(4.,4.)
+        one = sample(4.,0.)
+        limits = np.array([.003,.003])
+        state,delta = adjustment([one,one],limits)
+        self.assertEqual(state,'checking')
+        np.testing.assert_allclose(delta,[0,INCREMENT])
+        self.assertEqual(adjustment([one,both],limits)[0],'checking')
+        self.assertEqual(adjustment([both,both],limits)[0],'ready')
+        self.assertEqual(adjustment([one,one],np.zeros(2))[0],'unconfirmed')
+        self.assertEqual(adjustment([both,sample(np.inf,4.)],limits)[0],'invalid')
+        closed = sample(4.,4.)
+        closed[1][0] = 0.
+        self.assertNotEqual(adjustment([closed,closed],limits)[0],'ready')
+        moving = sample(4.,4.)
+        moving[2][1] = .2
+        self.assertNotEqual(adjustment([both,moving],limits)[0],'ready')
+
+    def test_effort_budget_includes_aborted_attempts(self):
+        rows = [dict(mode='grip',strategy='single',outcome='success',lift=1,extra_steps=20),
+                dict(mode='grip',strategy='clamp',outcome='unconfirmed',lift=0,extra_steps=160)]
+        self.assertAlmostEqual(summarize(rows)['correct_per_sim_min'],60/(2*CYCLE+180*DT))
+
     def test_stl_order_and_truncation(self):
         tri = struct.pack('<12fH',0,0,1, 1,0,0, 0,1,0, 0,0,0, 0)
         raw = bytes(80)+struct.pack('<I',2)+2*tri
@@ -122,6 +149,34 @@ class PinnedModels(unittest.TestCase):
                     view,contact = cavity(m,j)
                     self.assertGreater(view,10.)
                     self.assertLess(abs(view-contact),5.)
+
+    def test_two_hand_recovery_and_empty_control(self):
+        from train.plates.depth import scan, cloud
+        asset = load('ycb_029_plate')
+        seed,index = 984314,2
+        items,j = scenario(asset[0],seed,index)
+        m = model(asset,items,j)
+        reset(m,items,j)
+        item = items[j]
+        xyz = cloud(scan(m,j,'1080p',half_zone=.405),'1080p',seed,index,stream=j)
+        obj,inset = perceive(item.name,item.goal,xyz)
+        width,length,height = obj.size
+        # Inject a 12 mm diameter error in the perception result.
+        obs = replace(obj,size=(width+.012,length+.012,height)),inset
+        active,control = plan_pair(obs,xyz,j)
+        self.assertEqual(active.strategy,'clamp')
+        original = active.path.copy()
+        with TemporaryDirectory() as tmp:
+            lib = compile_trace(tmp)
+            before = execute(lib,m,j,item,active)
+            after = execute(lib,m,j,item,active,feedback=True)
+            opened = execute(lib,m,j,item,control)
+        self.assertEqual(before['outcome'],'no_lift')
+        self.assertEqual(after['outcome'],'success')
+        self.assertGreater(after['max_adjustment_mm'],0)
+        self.assertGreater(after['extra_steps'],0)
+        self.assertFalse(opened['lift'])
+        np.testing.assert_equal(original,active.path)
 
     def test_reset_and_controls(self):
         with TemporaryDirectory() as tmp:
