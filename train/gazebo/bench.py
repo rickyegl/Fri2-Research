@@ -24,6 +24,7 @@ from train.v4.timing import score
 from train.v4.world import step
 from warpbench.native import compile_trace, PHASE
 from . import effort
+from .pinch import pinch
 from .assets import CACHE, PIN, PARENT
 from .world import cavity, load, model, reset, scenario
 
@@ -105,18 +106,30 @@ def cross_section(obj,xyz,side):
                    size=(width,.030,height),kind='utensil' if height<.025 else 'box')
 
 
-def plan_pair(obs,xyz,j,baseline=False,previous=False):
+def plan_pair(obs,xyz,j,baseline=False,previous=False,fixed_angle=False):
     if not baseline and not previous and obs[0].kind!='dish':
-        local = cross_section(obs[0],xyz,SIDES[j])
+        local = None if fixed_angle else pinch(obs[0],xyz,SIDES[j])
+        arm = j
+        # The wider left hand may reach a large Duplo section across the table.
+        if not fixed_angle and local is None and j==1 and obs[0].name=='ycb_073-g_lego_duplo':
+            local = pinch(obs[0],xyz,'L')
+            if local is not None:
+                arm = 0
+                local = replace(local,kind='box')
+        strategy = 'edge_pinch' if local is not None else 'cross_section'
+        if local is None:
+            local = cross_section(obs[0],xyz,SIDES[j])
         if local is not None:
             try:
-                moves = [plan((local,0.),j,opened) for opened in (False,True)]
+                moves = [plan((local,0.),arm,opened) for opened in (False,True)]
             except ValueError as error:
                 if str(error) not in ('outside vertical workspace','joint range'):
                     raise
             else:
                 for move in moves:
-                    move.strategy = 'cross_section'
+                    move.strategy = strategy
+                    if arm!=j:
+                        move.owners = ('','L')
                 return moves
     return [plan(obs,j,opened,baseline) for opened in (False,True)]
 
@@ -160,6 +173,8 @@ def execute(lib,m,j,item,move,feedback=False):
     if len(trace)!=expected or abs(d.time-expected*DT)>1e-6:
         raise RuntimeError('unexpected cycle length')
     t = trace[:,j].copy()
+    if move.owners[j] == SIDES[1-j]:
+        t[:,11:] = trace[:,1-j,11:]
     if move.strategy=='rim':
         flags = trace[:,:,4].astype(int)
         t[:,4] = (flags[:,j]&12)|(flags[:,0]&flags[:,1]&3)
@@ -180,7 +195,7 @@ def execute(lib,m,j,item,move,feedback=False):
                 error=result['final_error_m'],collision=result['collision'],**info)
 
 
-def trials(meta,lib,seed,cases,cache,baseline=False,previous=False,feedback=False):
+def trials(meta,lib,seed,cases,cache,baseline=False,previous=False,feedback=False,fixed_angle=False):
     asset = load(meta['name'],cache)
     if asset[0]!=meta:
         raise ValueError('stale cache for '+meta['name'])
@@ -203,7 +218,7 @@ def trials(meta,lib,seed,cases,cache,baseline=False,previous=False,feedback=Fals
             reason = 'no_fit'
             if obs is not None:
                 try:
-                    moves = plan_pair(obs,xyz,j,baseline,previous)
+                    moves = plan_pair(obs,xyz,j,baseline,previous,fixed_angle)
                 except ValueError as e:
                     if str(e) not in ('outside vertical workspace','joint range'):
                         raise
@@ -241,6 +256,7 @@ def main():
     p.add_argument('--cache',type=Path,default=CACHE)
     p.add_argument('--out',type=Path,default=Path('local/gazebo-test'))
     variant = p.add_mutually_exclusive_group()
+    variant.add_argument('--fixed-angle',action='store_true',help='use the previous fixed wrist angle and section')
     variant.add_argument('--effort',action='store_true',help='check simulated motor effort before lifting')
     variant.add_argument('--previous',action='store_true',help='use the rim improvements without cross-section grasps')
     variant.add_argument('--baseline',action='store_true',help='fixed tip depth and width-only clearance')
@@ -260,7 +276,8 @@ def main():
     rows = []
     with TemporaryDirectory() as tmp, ProcessPoolExecutor(a.workers) as pool:
         job = partial(trials,lib=compile_trace(tmp),seed=a.seed,cases=a.cases,
-                      cache=a.cache,baseline=a.baseline,previous=a.previous,feedback=a.effort)
+                      cache=a.cache,baseline=a.baseline,previous=a.previous,feedback=a.effort,
+                      fixed_angle=a.fixed_angle)
         for n,future in enumerate(as_completed([pool.submit(job,m) for m in models.values()]),1):
             batch = future.result()
             rows.extend(batch)
@@ -272,6 +289,8 @@ def main():
         writer.writerows(rows)
     report = dict(source=PIN,seed=a.seed,baseline=a.baseline,previous=a.previous,cases=a.cases,engine=mj.__version__,overall=summarize(rows),
                   assets={k:summarize([r for r in rows if r['name']==k]) for k in models})
+    if a.fixed_angle:
+        report["fixed_angle"] = True
     if a.effort:
         report["effort"] = True
     (a.out/'summary.json').write_text(json.dumps(report,indent=2)+'\n')

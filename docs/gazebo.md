@@ -27,6 +27,23 @@ Each run writes `trials.csv` and `summary.json` locally. Use a different output 
 - The native MuJoCo recorder follows the free body through lift, hold, carry, release and settling. A rim grasp requires all four pads, a clamp requires the assigned outside pad of each hand and a single grasp requires both pads. The existing score requires 90 mm of lift, at least 90% qualifying contact during hold and carry, and 250 ms stable on the table within 35 mm of the destination. Collision, joint limit, early release and stability checks still apply. Each reachable motion gets a separate matched trial with squeeze disabled.
 - Correct transfers per simulated minute divide first-attempt placements by all requested cycles, each charged 4.66 seconds including blocked requests. Controls are outside the denominator. This measures isolated manipulation. It excludes robot travel between scenes, image capture, inference and planning latency. It cannot predict Xavier throughput, full challenge points or a physical success rate.
 
+## Choosing the wrist angle from opposite edges
+
+The power drill, extra-large clamp and Duplo model G use an additional search before motion. The known model label selects the search and the maximum admissible section width. The search estimates the grasp from the segmented stereo points.
+
+The controller samples wrist yaw within 36 degrees of the fitted box at 4-degree intervals. At each yaw it tests 17 positions at 7 mm spacing around the projected cloud center. Four adjacent 7 mm strips cover one pad. Each strip needs at least 6 mm of measured span. The fit must leave 9 mm of jaw clearance. Empirical width limits of 54 mm for the drill and 75 mm for the clamp steer the search away from broader sections.
+
+The score adds the variation in each opposing edge position and 0.12 times the distance from the visible cloud center, all in metres. For the drill, the search rejects grips more than 40 mm from the visible center to reduce the tendency to twist. The lowest remaining score wins. The center approximates balance and can be biased by occlusion or uneven mass. If the right gripper cannot span the Duplo section, the planner also checks the wider left gripper with increased fingertip clearance. In the CSV, side identifies the source of the object. The controller offsets the release point by the same amount as the grasp. It falls back to the prior plan when no candidate fits or inverse kinematics fails. Each scene has one physical attempt. The CSV labels this route `edge_pinch`.
+
+To compare matched scenes, use the same seed and a distinct output directory for each mode.
+
+```bash
+models=(ycb_035_power_drill ycb_052_extra_large_clamp ycb_073-g_lego_duplo)
+python -m train.gazebo.bench --seed 984332 --cases 24 --only "${models[@]}" --fixed-angle --out local/fixed
+python -m train.gazebo.bench --seed 984332 --cases 24 --only "${models[@]}" --out local/search
+python -m train.gazebo.bench --seed 984332 --cases 24 --only "${models[@]}" --effort --out local/search-effort
+```
+
 ## Experimental pre-lift load check
 
 Compare the two commands on the same seed. Each request still has one approach.

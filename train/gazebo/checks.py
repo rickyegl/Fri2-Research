@@ -13,6 +13,7 @@ from sim.trial import CYCLE
 from warpbench.native import compile_trace
 from .assets import CACHE, PIN, load_stl
 from .effort import adjustment, INCREMENT
+from .pinch import pinch
 from .bench import execute, cross_section, perceive, plan, plan_pair, summarize, trials
 from .world import cavity, load, model, reset, scenario
 
@@ -109,6 +110,35 @@ class Checks(unittest.TestCase):
         prior,_ = plan_pair((obj,0.),xyz,0,previous=True)
         self.assertEqual(prior.strategy,'single')
 
+    def test_handle_angle_and_translation(self):
+        # The handle is rotated relative to the overall detection.
+        u,v = np.meshgrid(np.linspace(-.018,.018,25),np.linspace(-.065,.065,80))
+        theta = np.deg2rad(20)
+        c,s = np.cos(theta),np.sin(theta)
+        xy = np.column_stack((u.ravel(),v.ravel()))@np.array([[c,s],[-s,c]])
+        xyz = np.column_stack((xy+[.39,.26],np.full(len(xy),.04)))
+        obj = Item('ycb_035_power_drill','box',(.12,.18,.06),0.,0.,
+                   (.41,.27),(.44,.05),0.,(0.,0.),0.)
+        candidate = pinch(obj,xyz,'L')
+        self.assertAlmostEqual(candidate.yaw,theta,delta=np.deg2rad(2))
+        self.assertAlmostEqual(candidate.size[0],.036,delta=.002)
+        np.testing.assert_allclose(candidate.xy,[.39,.26],atol=.004)
+        np.testing.assert_allclose(np.subtract(candidate.goal,candidate.xy),
+                                   np.subtract(obj.goal,obj.xy))
+        grip,control = plan_pair((obj,0.),xyz,0)
+        self.assertEqual(grip.strategy,'edge_pinch')
+        self.assertEqual(grip.owners,('L',''))
+        np.testing.assert_array_equal(grip.path[:,:6],control.path[:,:6])
+        self.assertGreater(np.max(control.path[:,6]-grip.path[:,6]),.005)
+        self.assertEqual(plan_pair((obj,0.),xyz,0,fixed_angle=True)[0].strategy,'clamp')
+        self.assertIsNone(pinch(obj,xyz[:10],'L'))
+        self.assertIsNone(pinch(replace(obj,name='ycb_026_sponge'),xyz,'L'))
+        wide = replace(obj,name='ycb_073-g_lego_duplo')
+        x,y = np.meshgrid(np.linspace(-.048,.048,60),np.linspace(-.09,.09,100))
+        cloud = np.column_stack((x.ravel()+.41,y.ravel()+.27,np.full(x.size,.04)))
+        self.assertIsNone(pinch(wide,cloud,'R'))
+        self.assertIsNotNone(pinch(wide,cloud,'L'))
+
     def test_blocked_requests_still_cost_time(self):
         rows = [dict(mode=m,strategy=k,outcome=o,lift=int(o=='success'))
                 for m in ['grip','open']
@@ -149,6 +179,26 @@ class PinnedModels(unittest.TestCase):
                     view,contact = cavity(m,j)
                     self.assertGreater(view,10.)
                     self.assertLess(abs(view-contact),5.)
+
+    def test_wide_hand_reaches_across_for_duplo(self):
+        from train.plates.depth import scan, cloud
+        asset = load('ycb_073-g_lego_duplo')
+        seed,index = 984211,1
+        items,j = scenario(asset[0],seed,index)
+        m = model(asset,items,j)
+        reset(m,items,j)
+        item = items[j]
+        xyz = cloud(scan(m,j,'1080p',half_zone=.405),'1080p',seed,index,stream=j)
+        obs = perceive(item.name,item.goal,xyz)
+        grip,control = plan_pair(obs,xyz,j)
+        self.assertEqual(j,1)
+        self.assertEqual(grip.owners,('','L'))
+        self.assertEqual(grip.owners,control.owners)
+        self.assertEqual(grip.strategy,'edge_pinch')
+        with TemporaryDirectory() as tmp:
+            lib = compile_trace(tmp)
+            self.assertEqual(execute(lib,m,j,item,grip)['outcome'],'success')
+            self.assertFalse(execute(lib,m,j,item,control)['lift'])
 
     def test_two_hand_recovery_and_empty_control(self):
         from train.plates.depth import scan, cloud
