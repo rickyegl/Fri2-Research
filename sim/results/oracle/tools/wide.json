@@ -1,0 +1,41 @@
+{
+  "seed": 985073,
+  "slots": 12,
+  "retained": 114,
+  "misses": 14,
+  "trials": 109,
+  "recoverable": 10,
+  "combined": 124,
+  "missing": [
+    [
+      "ycb_037_scissors",
+      13
+    ],
+    [
+      "ycb_037_scissors",
+      17
+    ],
+    [
+      "ycb_037_scissors",
+      29
+    ],
+    [
+      "ycb_037_scissors",
+      47
+    ]
+  ],
+  "recovered_by_rank": {
+    "1": 0,
+    "2": 3,
+    "3": 4,
+    "4": 5,
+    "5": 8,
+    "6": 9,
+    "7": 9,
+    "8": 9,
+    "9": 10,
+    "10": 10,
+    "11": 10,
+    "12": 10
+  }
+}

@@ -195,7 +195,19 @@ def simulate(job):
     return execute(lib,m,j,item,move,True,clock=clock,monitor_tilt=True)
 
 
-def select(lib, executor, obj, xyz, j, poses=None, scores=None, limit=4, *, prefer_level=False):
+def candidate_pool(obj,xyz,j,fit,poses,scores,limit=4):
+    pool = candidates(obj,xyz,j,fit,poses,scores)
+    picks = shortlist(pool,limit)
+    if j==1 and obj.name=='ycb_037_scissors':
+        # Right-hand scissors grasps can exceed the 84 mm opening.
+        wide = candidates(obj,xyz,0,fit,None,None)
+        pool += wide
+        picks = shortlist(wide,2)+picks[:limit-2]
+    return pool,picks
+
+
+def select(lib, executor, obj, xyz, j, poses=None, scores=None, limit=4, *,
+           prefer_level=False, forecast_log=None):
     """Predict on separate estimated scenes, then commit to at most one attempt."""
     fit = register(obj.name,xyz)
     stats = dict(generated=0 if poses is None else len(poses), feasible=0,
@@ -204,13 +216,7 @@ def select(lib, executor, obj, xyz, j, poses=None, scores=None, limit=4, *, pref
         return None, stats
     fit = refine(obj,j,xyz,fit)
     stats['fit_mm'] = round(1000*fit[0],3)
-    pool = candidates(obj,xyz,j,fit,poses,scores)
-    picks = shortlist(pool,limit)
-    if j==1 and obj.name=='ycb_037_scissors':
-        # Right-hand scissors grasps can exceed the 84 mm opening.
-        wide = candidates(obj,xyz,0,fit,None,None)
-        pool += wide
-        picks = shortlist(wide,2)+picks[:limit-2]
+    pool,picks = candidate_pool(obj,xyz,j,fit,poses,scores,limit)
     stats['feasible'] = len(pool)
     if not picks:
         return None,stats
@@ -235,7 +241,11 @@ def select(lib, executor, obj, xyz, j, poses=None, scores=None, limit=4, *, pref
         for k,(p,moves) in enumerate(paths):
             sample = outcomes[3*k:3*k+3]
             wins = sum(r['outcome']=='success' for r in sample)
-            if wins<2 or any(r['collision'] for r in sample):
+            collision = any(r['collision'] for r in sample)
+            if forecast_log is not None:
+                rank = next(i for i,q in enumerate(picks,1) if q is p)
+                forecast_log.append(dict(rank=rank,fast=int(fast),wins=wins,collision=collision))
+            if wins<2 or collision:
                 continue
             # For equally successful plans at the same speed, minimize rotation
             # under gravity. Use the median to tolerate one adverse forecast.

@@ -1,0 +1,19 @@
+{
+  "seed": 985073,
+  "engine": "3.3.7",
+  "requests": 128,
+  "needed_95": 122,
+  "placed": 114,
+  "reranked": 119,
+  "shortlist": 120,
+  "pool": 128,
+  "alternate": 0,
+  "network": 0,
+  "expanded": 128,
+  "shortlist_trials": 996,
+  "shortlist_wins": 680,
+  "trials": 1431,
+  "controls": 1004,
+  "both": 0,
+  "unsolved": {}
+}

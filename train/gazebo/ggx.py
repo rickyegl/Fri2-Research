@@ -58,6 +58,11 @@ def vertical(obj, xyz, arm, pose):
 
 def choose(obj, xyz, j, arm, poses, scores):
     """Take the highest-ranked feasible proposal before any simulation."""
+    return next(feasible(obj,xyz,j,arm,poses,scores), ([], {}))
+
+
+def feasible(obj, xyz, j, arm, poses, scores):
+    """Yield every reachable projection in the original confidence order."""
     if (poses.shape != (N, 4, 4) or scores.shape != (N,)
             or not np.isfinite(poses).all() or not np.isfinite(scores).all()):
         raise ValueError('invalid proposals')
@@ -80,9 +85,8 @@ def choose(obj, xyz, j, arm, poses, scores):
             start = 8*SIDES.index(arm)
             joint[:, start:start+8] = path
             moves.append(Move(joint, owners, 'graspgenx'))
-        return moves, dict(rank=rank, score=float(scores[k]), height_m=bottom,
+        yield moves, dict(rank=rank, score=float(scores[k]), height_m=bottom,
                            yaw=float(local.yaw), width_m=local.size[0])
-    return [], {}
 
 
 def compare(meta, lib, seed, cases, proposals, use_for=None):
