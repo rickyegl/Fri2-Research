@@ -2,7 +2,7 @@
 
 **Synthetic fixtures only.** Course times come from a scripted clock. CPU latency is measured on the runner. No Xavier, physical robot or trained model was used.
 
-Source [fde612acb3](https://github.com/rickyegl/Fri2-Research/commit/fde612acb32eeb30ddb500f2439235bf527b705e) · 2026-12-12T11:59:04+00:00 · [JSON history](history)
+Source [24ca3b4f5e](https://github.com/rickyegl/Fri2-Research/commit/24ca3b4f5e9458e6528e713b9de32216a25b0f6c) · 2026-12-13T00:15:04+00:00 · [JSON history](history)
 
 ## Seven-minute course
 
@@ -17,10 +17,10 @@ The single-arm limit allows either hand on the same rig. A timeout or failed att
 
 | Operation | Samples | Median (ms) | p95 (ms) |
 |---|---:|---:|---:|
-| propose | 100 | 0.6159 | 0.6718 |
-| replay | 100 | 2.5315 | 2.5902 |
-| plan_single | 100 | 4.8485 | 6.0009 |
-| plan_paired | 100 | 5.3186 | 6.3758 |
+| propose | 100 | 0.3233 | 0.3483 |
+| replay | 100 | 1.3702 | 1.4110 |
+| plan_single | 100 | 3.0275 | 3.8483 |
+| plan_paired | 100 | 3.3203 | 4.0112 |
 
 Repeated timings exclude five warmups. Shared runner speeds vary. Proposal timing starts with a point cloud. Replay includes scripted sensor and actuator responses.
 
