@@ -1,0 +1,1630 @@
+{
+  "Replay": {
+    "1080p": {
+      "previous": {
+        "n": 2000,
+        "placed": 1985,
+        "lift": 2000,
+        "collisions": 0,
+        "early": 32,
+        "drops": 0,
+        "ticks": 2544379,
+        "per_minute": 23.404532107834566,
+        "angle_median_p95": {
+          "lemon": [
+            4.283,
+            11.537
+          ],
+          "red_bellpepper": [
+            19.672,
+            72.521
+          ],
+          "yellow_bellpepper": [
+            15.66,
+            84.447
+          ],
+          "peach": [
+            51.468,
+            82.644
+          ]
+        },
+        "open_lifts": 9,
+        "open_placed": 1,
+        "outcomes": {
+          "success": 1985,
+          "unstable_placement": 15
+        },
+        "routes": {
+          "single": 245,
+          "clamp": 175,
+          "parallel": 1512,
+          "rim": 68
+        }
+      },
+      "fitted": {
+        "n": 2000,
+        "placed": 1998,
+        "lift": 1998,
+        "collisions": 0,
+        "early": 2,
+        "drops": 0,
+        "ticks": 2549682,
+        "per_minute": 23.508814040339146,
+        "angle_median_p95": {
+          "lemon": [
+            0.177,
+            0.539
+          ],
+          "red_bellpepper": [
+            0.109,
+            0.252
+          ],
+          "yellow_bellpepper": [
+            0.1,
+            0.277
+          ],
+          "peach": [
+            2.221,
+            7.168
+          ]
+        },
+        "open_lifts": 0,
+        "open_placed": 0,
+        "outcomes": {
+          "success": 1998,
+          "no_lift": 2
+        },
+        "routes": {
+          "single": 244,
+          "clamp": 175,
+          "parallel": 1508,
+          "rim": 68,
+          "cross": 3,
+          "blocked": 2
+        }
+      },
+      "gains": [
+        [
+          "995000",
+          "8",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "995000",
+          "72",
+          "L",
+          "lemon"
+        ],
+        [
+          "995000",
+          "108",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "995000",
+          "112",
+          "L",
+          "lemon"
+        ],
+        [
+          "995000",
+          "306",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "995000",
+          "450",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "995000",
+          "455",
+          "L",
+          "lemon"
+        ],
+        [
+          "995000",
+          "488",
+          "L",
+          "peach"
+        ],
+        [
+          "996000",
+          "95",
+          "R",
+          "yellow_bellpepper"
+        ],
+        [
+          "996000",
+          "225",
+          "L",
+          "lemon"
+        ],
+        [
+          "996000",
+          "302",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "996000",
+          "329",
+          "L",
+          "lemon"
+        ],
+        [
+          "996000",
+          "330",
+          "L",
+          "lemon"
+        ],
+        [
+          "996000",
+          "386",
+          "L",
+          "lemon"
+        ],
+        [
+          "996000",
+          "456",
+          "R",
+          "red_bellpepper"
+        ]
+      ],
+      "regressions": [
+        [
+          "996000",
+          "127",
+          "L",
+          "apple",
+          "lost placement"
+        ],
+        [
+          "996000",
+          "127",
+          "L",
+          "apple",
+          "lost lift"
+        ],
+        [
+          "996000",
+          "127",
+          "R",
+          "white_shirt",
+          "lost placement"
+        ],
+        [
+          "996000",
+          "127",
+          "R",
+          "white_shirt",
+          "lost lift"
+        ]
+      ],
+      "passed": false
+    },
+    "720p": {
+      "previous": {
+        "n": 2000,
+        "placed": 1987,
+        "lift": 2000,
+        "collisions": 0,
+        "early": 26,
+        "drops": 0,
+        "ticks": 2541699,
+        "per_minute": 23.452816403515914,
+        "angle_median_p95": {
+          "lemon": [
+            3.879,
+            9.851
+          ],
+          "red_bellpepper": [
+            18.645,
+            71.54
+          ],
+          "yellow_bellpepper": [
+            14.676,
+            79.397
+          ],
+          "peach": [
+            51.468,
+            82.644
+          ]
+        },
+        "open_lifts": 6,
+        "open_placed": 0,
+        "outcomes": {
+          "success": 1987,
+          "unstable_placement": 13
+        },
+        "routes": {
+          "single": 244,
+          "clamp": 174,
+          "parallel": 1514,
+          "rim": 68
+        }
+      },
+      "fitted": {
+        "n": 2000,
+        "placed": 1998,
+        "lift": 1998,
+        "collisions": 0,
+        "early": 1,
+        "drops": 0,
+        "ticks": 2552559,
+        "per_minute": 23.48231715701772,
+        "angle_median_p95": {
+          "lemon": [
+            0.606,
+            1.772
+          ],
+          "red_bellpepper": [
+            0.217,
+            0.627
+          ],
+          "yellow_bellpepper": [
+            0.218,
+            0.72
+          ],
+          "peach": [
+            5.326,
+            17.406
+          ]
+        },
+        "open_lifts": 0,
+        "open_placed": 0,
+        "outcomes": {
+          "success": 1998,
+          "no_lift": 2
+        },
+        "routes": {
+          "single": 245,
+          "clamp": 174,
+          "parallel": 1506,
+          "rim": 68,
+          "cross": 5,
+          "blocked": 2
+        }
+      },
+      "gains": [
+        [
+          "995000",
+          "2",
+          "L",
+          "lemon"
+        ],
+        [
+          "995000",
+          "5",
+          "R",
+          "peach"
+        ],
+        [
+          "995000",
+          "112",
+          "L",
+          "lemon"
+        ],
+        [
+          "995000",
+          "126",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "995000",
+          "306",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "995000",
+          "450",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "995000",
+          "455",
+          "L",
+          "lemon"
+        ],
+        [
+          "995000",
+          "488",
+          "L",
+          "peach"
+        ],
+        [
+          "996000",
+          "87",
+          "R",
+          "peach"
+        ],
+        [
+          "996000",
+          "225",
+          "L",
+          "lemon"
+        ],
+        [
+          "996000",
+          "284",
+          "L",
+          "peach"
+        ],
+        [
+          "996000",
+          "302",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "996000",
+          "330",
+          "L",
+          "lemon"
+        ]
+      ],
+      "regressions": [
+        [
+          "996000",
+          "127",
+          "L",
+          "apple",
+          "lost placement"
+        ],
+        [
+          "996000",
+          "127",
+          "L",
+          "apple",
+          "lost lift"
+        ],
+        [
+          "996000",
+          "127",
+          "R",
+          "white_shirt",
+          "lost placement"
+        ],
+        [
+          "996000",
+          "127",
+          "R",
+          "white_shirt",
+          "lost lift"
+        ]
+      ],
+      "passed": false
+    }
+  },
+  "Fresh": {
+    "1080p": {
+      "previous": {
+        "n": 1000,
+        "placed": 990,
+        "lift": 1000,
+        "collisions": 1,
+        "early": 18,
+        "drops": 1,
+        "ticks": 1258164,
+        "per_minute": 23.60582563163467,
+        "angle_median_p95": {
+          "lemon": [
+            4.727,
+            10.967
+          ],
+          "red_bellpepper": [
+            32.275,
+            82.675
+          ],
+          "yellow_bellpepper": [
+            17.898,
+            49.186
+          ],
+          "peach": [
+            52.071,
+            82.154
+          ]
+        },
+        "open_lifts": 4,
+        "open_placed": 0,
+        "outcomes": {
+          "success": 990,
+          "unstable_placement": 9,
+          "collision": 1
+        },
+        "routes": {
+          "parallel": 768,
+          "rim": 33,
+          "single": 116,
+          "clamp": 83
+        }
+      },
+      "fitted": {
+        "n": 1000,
+        "placed": 999,
+        "lift": 1000,
+        "collisions": 1,
+        "early": 0,
+        "drops": 1,
+        "ticks": 1263625,
+        "per_minute": 23.717479473736276,
+        "angle_median_p95": {
+          "lemon": [
+            0.184,
+            0.553
+          ],
+          "red_bellpepper": [
+            0.096,
+            0.285
+          ],
+          "yellow_bellpepper": [
+            0.102,
+            0.255
+          ],
+          "peach": [
+            2.695,
+            7.758
+          ]
+        },
+        "open_lifts": 0,
+        "open_placed": 0,
+        "outcomes": {
+          "success": 999,
+          "collision": 1
+        },
+        "routes": {
+          "parallel": 764,
+          "rim": 33,
+          "single": 118,
+          "clamp": 83,
+          "cross": 2
+        }
+      },
+      "gains": [
+        [
+          "997000",
+          "24",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "997000",
+          "40",
+          "L",
+          "lemon"
+        ],
+        [
+          "997000",
+          "46",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "997000",
+          "237",
+          "L",
+          "lemon"
+        ],
+        [
+          "997000",
+          "251",
+          "L",
+          "lemon"
+        ],
+        [
+          "997000",
+          "308",
+          "L",
+          "lemon"
+        ],
+        [
+          "997000",
+          "382",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "997000",
+          "394",
+          "L",
+          "lemon"
+        ],
+        [
+          "997000",
+          "455",
+          "R",
+          "red_bellpepper"
+        ]
+      ],
+      "regressions": [],
+      "passed": false
+    },
+    "720p": {
+      "previous": {
+        "n": 1000,
+        "placed": 989,
+        "lift": 999,
+        "collisions": 2,
+        "early": 18,
+        "drops": 1,
+        "ticks": 1255718,
+        "per_minute": 23.62791645895018,
+        "angle_median_p95": {
+          "lemon": [
+            4.554,
+            9.358
+          ],
+          "red_bellpepper": [
+            25.35,
+            84.281
+          ],
+          "yellow_bellpepper": [
+            17.107,
+            47.343
+          ],
+          "peach": [
+            52.071,
+            82.154
+          ]
+        },
+        "open_lifts": 5,
+        "open_placed": 0,
+        "outcomes": {
+          "success": 989,
+          "unstable_placement": 9,
+          "collision": 2
+        },
+        "routes": {
+          "parallel": 770,
+          "rim": 33,
+          "single": 115,
+          "clamp": 82
+        }
+      },
+      "fitted": {
+        "n": 1000,
+        "placed": 997,
+        "lift": 998,
+        "collisions": 0,
+        "early": 0,
+        "drops": 0,
+        "ticks": 1263972,
+        "per_minute": 23.66349887497508,
+        "angle_median_p95": {
+          "lemon": [
+            0.827,
+            2.059
+          ],
+          "red_bellpepper": [
+            0.26,
+            0.496
+          ],
+          "yellow_bellpepper": [
+            0.267,
+            0.643
+          ],
+          "peach": [
+            6.513,
+            22.143
+          ]
+        },
+        "open_lifts": 0,
+        "open_placed": 0,
+        "outcomes": {
+          "success": 997,
+          "unstable_placement": 1,
+          "no_lift": 2
+        },
+        "routes": {
+          "parallel": 762,
+          "rim": 33,
+          "single": 118,
+          "clamp": 82,
+          "blocked": 2,
+          "cross": 3
+        }
+      },
+      "gains": [
+        [
+          "997000",
+          "24",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "997000",
+          "46",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "997000",
+          "237",
+          "L",
+          "lemon"
+        ],
+        [
+          "997000",
+          "251",
+          "L",
+          "lemon"
+        ],
+        [
+          "997000",
+          "298",
+          "L",
+          "plate"
+        ],
+        [
+          "997000",
+          "298",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "997000",
+          "308",
+          "L",
+          "lemon"
+        ],
+        [
+          "997000",
+          "382",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "997000",
+          "394",
+          "L",
+          "lemon"
+        ],
+        [
+          "997000",
+          "455",
+          "R",
+          "red_bellpepper"
+        ]
+      ],
+      "regressions": [
+        [
+          "997000",
+          "155",
+          "L",
+          "knife",
+          "lost placement"
+        ],
+        [
+          "997000",
+          "155",
+          "L",
+          "knife",
+          "lost lift"
+        ],
+        [
+          "997000",
+          "155",
+          "R",
+          "apple",
+          "lost placement"
+        ],
+        [
+          "997000",
+          "155",
+          "R",
+          "apple",
+          "lost lift"
+        ]
+      ],
+      "passed": false
+    }
+  },
+  "995000": {
+    "1080p": {
+      "previous": {
+        "n": 1000,
+        "placed": 992,
+        "lift": 1000,
+        "collisions": 0,
+        "early": 12,
+        "drops": 0,
+        "ticks": 1276611,
+        "per_minute": 23.31172142492897,
+        "angle_median_p95": {
+          "lemon": [
+            4.518,
+            11.441
+          ],
+          "red_bellpepper": [
+            24.573,
+            69.929
+          ],
+          "yellow_bellpepper": [
+            15.352,
+            86.619
+          ],
+          "peach": [
+            52.887,
+            81.003
+          ]
+        },
+        "open_lifts": 5,
+        "open_placed": 0,
+        "outcomes": {
+          "success": 992,
+          "unstable_placement": 8
+        },
+        "routes": {
+          "single": 127,
+          "clamp": 85,
+          "parallel": 754,
+          "rim": 34
+        }
+      },
+      "fitted": {
+        "n": 1000,
+        "placed": 1000,
+        "lift": 1000,
+        "collisions": 0,
+        "early": 1,
+        "drops": 0,
+        "ticks": 1277185,
+        "per_minute": 23.489157796247216,
+        "angle_median_p95": {
+          "lemon": [
+            0.166,
+            0.525
+          ],
+          "red_bellpepper": [
+            0.1,
+            0.247
+          ],
+          "yellow_bellpepper": [
+            0.094,
+            0.261
+          ],
+          "peach": [
+            2.239,
+            7.061
+          ]
+        },
+        "open_lifts": 0,
+        "open_placed": 0,
+        "outcomes": {
+          "success": 1000
+        },
+        "routes": {
+          "single": 126,
+          "clamp": 85,
+          "parallel": 754,
+          "rim": 34,
+          "cross": 1
+        }
+      },
+      "gains": [
+        [
+          "995000",
+          "8",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "995000",
+          "72",
+          "L",
+          "lemon"
+        ],
+        [
+          "995000",
+          "108",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "995000",
+          "112",
+          "L",
+          "lemon"
+        ],
+        [
+          "995000",
+          "306",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "995000",
+          "450",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "995000",
+          "455",
+          "L",
+          "lemon"
+        ],
+        [
+          "995000",
+          "488",
+          "L",
+          "peach"
+        ]
+      ],
+      "regressions": [],
+      "passed": true
+    },
+    "720p": {
+      "previous": {
+        "n": 1000,
+        "placed": 992,
+        "lift": 1000,
+        "collisions": 0,
+        "early": 11,
+        "drops": 0,
+        "ticks": 1274001,
+        "per_minute": 23.35947930967087,
+        "angle_median_p95": {
+          "lemon": [
+            4.553,
+            9.484
+          ],
+          "red_bellpepper": [
+            21.402,
+            70.187
+          ],
+          "yellow_bellpepper": [
+            14.062,
+            79.174
+          ],
+          "peach": [
+            52.887,
+            81.003
+          ]
+        },
+        "open_lifts": 3,
+        "open_placed": 0,
+        "outcomes": {
+          "success": 992,
+          "unstable_placement": 8
+        },
+        "routes": {
+          "single": 126,
+          "clamp": 84,
+          "parallel": 756,
+          "rim": 34
+        }
+      },
+      "fitted": {
+        "n": 1000,
+        "placed": 1000,
+        "lift": 1000,
+        "collisions": 0,
+        "early": 1,
+        "drops": 0,
+        "ticks": 1277341,
+        "per_minute": 23.486289095863984,
+        "angle_median_p95": {
+          "lemon": [
+            0.54,
+            1.667
+          ],
+          "red_bellpepper": [
+            0.217,
+            0.589
+          ],
+          "yellow_bellpepper": [
+            0.284,
+            0.63
+          ],
+          "peach": [
+            5.472,
+            20.446
+          ]
+        },
+        "open_lifts": 0,
+        "open_placed": 0,
+        "outcomes": {
+          "success": 1000
+        },
+        "routes": {
+          "single": 126,
+          "clamp": 84,
+          "parallel": 754,
+          "rim": 34,
+          "cross": 2
+        }
+      },
+      "gains": [
+        [
+          "995000",
+          "2",
+          "L",
+          "lemon"
+        ],
+        [
+          "995000",
+          "5",
+          "R",
+          "peach"
+        ],
+        [
+          "995000",
+          "112",
+          "L",
+          "lemon"
+        ],
+        [
+          "995000",
+          "126",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "995000",
+          "306",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "995000",
+          "450",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "995000",
+          "455",
+          "L",
+          "lemon"
+        ],
+        [
+          "995000",
+          "488",
+          "L",
+          "peach"
+        ]
+      ],
+      "regressions": [],
+      "passed": true
+    }
+  },
+  "996000": {
+    "1080p": {
+      "previous": {
+        "n": 1000,
+        "placed": 993,
+        "lift": 1000,
+        "collisions": 0,
+        "early": 20,
+        "drops": 0,
+        "ticks": 1267768,
+        "per_minute": 23.49799016854819,
+        "angle_median_p95": {
+          "lemon": [
+            4.264,
+            11.614
+          ],
+          "red_bellpepper": [
+            19.219,
+            68.033
+          ],
+          "yellow_bellpepper": [
+            17.188,
+            78.608
+          ],
+          "peach": [
+            51.468,
+            85.086
+          ]
+        },
+        "open_lifts": 4,
+        "open_placed": 1,
+        "outcomes": {
+          "success": 993,
+          "unstable_placement": 7
+        },
+        "routes": {
+          "parallel": 758,
+          "single": 118,
+          "clamp": 90,
+          "rim": 34
+        }
+      },
+      "fitted": {
+        "n": 1000,
+        "placed": 998,
+        "lift": 998,
+        "collisions": 0,
+        "early": 1,
+        "drops": 0,
+        "ticks": 1272497,
+        "per_minute": 23.528542699904204,
+        "angle_median_p95": {
+          "lemon": [
+            0.179,
+            0.552
+          ],
+          "red_bellpepper": [
+            0.111,
+            0.247
+          ],
+          "yellow_bellpepper": [
+            0.117,
+            0.301
+          ],
+          "peach": [
+            2.128,
+            6.823
+          ]
+        },
+        "open_lifts": 0,
+        "open_placed": 0,
+        "outcomes": {
+          "success": 998,
+          "no_lift": 2
+        },
+        "routes": {
+          "parallel": 754,
+          "single": 118,
+          "clamp": 90,
+          "rim": 34,
+          "blocked": 2,
+          "cross": 2
+        }
+      },
+      "gains": [
+        [
+          "996000",
+          "95",
+          "R",
+          "yellow_bellpepper"
+        ],
+        [
+          "996000",
+          "225",
+          "L",
+          "lemon"
+        ],
+        [
+          "996000",
+          "302",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "996000",
+          "329",
+          "L",
+          "lemon"
+        ],
+        [
+          "996000",
+          "330",
+          "L",
+          "lemon"
+        ],
+        [
+          "996000",
+          "386",
+          "L",
+          "lemon"
+        ],
+        [
+          "996000",
+          "456",
+          "R",
+          "red_bellpepper"
+        ]
+      ],
+      "regressions": [
+        [
+          "996000",
+          "127",
+          "L",
+          "apple",
+          "lost placement"
+        ],
+        [
+          "996000",
+          "127",
+          "L",
+          "apple",
+          "lost lift"
+        ],
+        [
+          "996000",
+          "127",
+          "R",
+          "white_shirt",
+          "lost placement"
+        ],
+        [
+          "996000",
+          "127",
+          "R",
+          "white_shirt",
+          "lost lift"
+        ]
+      ],
+      "passed": false
+    },
+    "720p": {
+      "previous": {
+        "n": 1000,
+        "placed": 995,
+        "lift": 1000,
+        "collisions": 0,
+        "early": 15,
+        "drops": 0,
+        "ticks": 1267698,
+        "per_minute": 23.546617569799746,
+        "angle_median_p95": {
+          "lemon": [
+            3.691,
+            11.841
+          ],
+          "red_bellpepper": [
+            18.628,
+            65.16
+          ],
+          "yellow_bellpepper": [
+            15.63,
+            78.276
+          ],
+          "peach": [
+            51.468,
+            85.086
+          ]
+        },
+        "open_lifts": 3,
+        "open_placed": 0,
+        "outcomes": {
+          "success": 995,
+          "unstable_placement": 5
+        },
+        "routes": {
+          "parallel": 758,
+          "single": 118,
+          "clamp": 90,
+          "rim": 34
+        }
+      },
+      "fitted": {
+        "n": 1000,
+        "placed": 998,
+        "lift": 998,
+        "collisions": 0,
+        "early": 0,
+        "drops": 0,
+        "ticks": 1275218,
+        "per_minute": 23.478338605634487,
+        "angle_median_p95": {
+          "lemon": [
+            0.624,
+            1.948
+          ],
+          "red_bellpepper": [
+            0.208,
+            0.643
+          ],
+          "yellow_bellpepper": [
+            0.181,
+            0.773
+          ],
+          "peach": [
+            4.748,
+            13.862
+          ]
+        },
+        "open_lifts": 0,
+        "open_placed": 0,
+        "outcomes": {
+          "success": 998,
+          "no_lift": 2
+        },
+        "routes": {
+          "parallel": 752,
+          "single": 119,
+          "clamp": 90,
+          "rim": 34,
+          "blocked": 2,
+          "cross": 3
+        }
+      },
+      "gains": [
+        [
+          "996000",
+          "87",
+          "R",
+          "peach"
+        ],
+        [
+          "996000",
+          "225",
+          "L",
+          "lemon"
+        ],
+        [
+          "996000",
+          "284",
+          "L",
+          "peach"
+        ],
+        [
+          "996000",
+          "302",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "996000",
+          "330",
+          "L",
+          "lemon"
+        ]
+      ],
+      "regressions": [
+        [
+          "996000",
+          "127",
+          "L",
+          "apple",
+          "lost placement"
+        ],
+        [
+          "996000",
+          "127",
+          "L",
+          "apple",
+          "lost lift"
+        ],
+        [
+          "996000",
+          "127",
+          "R",
+          "white_shirt",
+          "lost placement"
+        ],
+        [
+          "996000",
+          "127",
+          "R",
+          "white_shirt",
+          "lost lift"
+        ]
+      ],
+      "passed": false
+    }
+  },
+  "997000": {
+    "1080p": {
+      "previous": {
+        "n": 1000,
+        "placed": 990,
+        "lift": 1000,
+        "collisions": 1,
+        "early": 18,
+        "drops": 1,
+        "ticks": 1258164,
+        "per_minute": 23.60582563163467,
+        "angle_median_p95": {
+          "lemon": [
+            4.727,
+            10.967
+          ],
+          "red_bellpepper": [
+            32.275,
+            82.675
+          ],
+          "yellow_bellpepper": [
+            17.898,
+            49.186
+          ],
+          "peach": [
+            52.071,
+            82.154
+          ]
+        },
+        "open_lifts": 4,
+        "open_placed": 0,
+        "outcomes": {
+          "success": 990,
+          "unstable_placement": 9,
+          "collision": 1
+        },
+        "routes": {
+          "parallel": 768,
+          "rim": 33,
+          "single": 116,
+          "clamp": 83
+        }
+      },
+      "fitted": {
+        "n": 1000,
+        "placed": 999,
+        "lift": 1000,
+        "collisions": 1,
+        "early": 0,
+        "drops": 1,
+        "ticks": 1263625,
+        "per_minute": 23.717479473736276,
+        "angle_median_p95": {
+          "lemon": [
+            0.184,
+            0.553
+          ],
+          "red_bellpepper": [
+            0.096,
+            0.285
+          ],
+          "yellow_bellpepper": [
+            0.102,
+            0.255
+          ],
+          "peach": [
+            2.695,
+            7.758
+          ]
+        },
+        "open_lifts": 0,
+        "open_placed": 0,
+        "outcomes": {
+          "success": 999,
+          "collision": 1
+        },
+        "routes": {
+          "parallel": 764,
+          "rim": 33,
+          "single": 118,
+          "clamp": 83,
+          "cross": 2
+        }
+      },
+      "gains": [
+        [
+          "997000",
+          "24",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "997000",
+          "40",
+          "L",
+          "lemon"
+        ],
+        [
+          "997000",
+          "46",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "997000",
+          "237",
+          "L",
+          "lemon"
+        ],
+        [
+          "997000",
+          "251",
+          "L",
+          "lemon"
+        ],
+        [
+          "997000",
+          "308",
+          "L",
+          "lemon"
+        ],
+        [
+          "997000",
+          "382",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "997000",
+          "394",
+          "L",
+          "lemon"
+        ],
+        [
+          "997000",
+          "455",
+          "R",
+          "red_bellpepper"
+        ]
+      ],
+      "regressions": [],
+      "passed": false
+    },
+    "720p": {
+      "previous": {
+        "n": 1000,
+        "placed": 989,
+        "lift": 999,
+        "collisions": 2,
+        "early": 18,
+        "drops": 1,
+        "ticks": 1255718,
+        "per_minute": 23.62791645895018,
+        "angle_median_p95": {
+          "lemon": [
+            4.554,
+            9.358
+          ],
+          "red_bellpepper": [
+            25.35,
+            84.281
+          ],
+          "yellow_bellpepper": [
+            17.107,
+            47.343
+          ],
+          "peach": [
+            52.071,
+            82.154
+          ]
+        },
+        "open_lifts": 5,
+        "open_placed": 0,
+        "outcomes": {
+          "success": 989,
+          "unstable_placement": 9,
+          "collision": 2
+        },
+        "routes": {
+          "parallel": 770,
+          "rim": 33,
+          "single": 115,
+          "clamp": 82
+        }
+      },
+      "fitted": {
+        "n": 1000,
+        "placed": 997,
+        "lift": 998,
+        "collisions": 0,
+        "early": 0,
+        "drops": 0,
+        "ticks": 1263972,
+        "per_minute": 23.66349887497508,
+        "angle_median_p95": {
+          "lemon": [
+            0.827,
+            2.059
+          ],
+          "red_bellpepper": [
+            0.26,
+            0.496
+          ],
+          "yellow_bellpepper": [
+            0.267,
+            0.643
+          ],
+          "peach": [
+            6.513,
+            22.143
+          ]
+        },
+        "open_lifts": 0,
+        "open_placed": 0,
+        "outcomes": {
+          "success": 997,
+          "unstable_placement": 1,
+          "no_lift": 2
+        },
+        "routes": {
+          "parallel": 762,
+          "rim": 33,
+          "single": 118,
+          "clamp": 82,
+          "blocked": 2,
+          "cross": 3
+        }
+      },
+      "gains": [
+        [
+          "997000",
+          "24",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "997000",
+          "46",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "997000",
+          "237",
+          "L",
+          "lemon"
+        ],
+        [
+          "997000",
+          "251",
+          "L",
+          "lemon"
+        ],
+        [
+          "997000",
+          "298",
+          "L",
+          "plate"
+        ],
+        [
+          "997000",
+          "298",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "997000",
+          "308",
+          "L",
+          "lemon"
+        ],
+        [
+          "997000",
+          "382",
+          "R",
+          "red_bellpepper"
+        ],
+        [
+          "997000",
+          "394",
+          "L",
+          "lemon"
+        ],
+        [
+          "997000",
+          "455",
+          "R",
+          "red_bellpepper"
+        ]
+      ],
+      "regressions": [
+        [
+          "997000",
+          "155",
+          "L",
+          "knife",
+          "lost placement"
+        ],
+        [
+          "997000",
+          "155",
+          "L",
+          "knife",
+          "lost lift"
+        ],
+        [
+          "997000",
+          "155",
+          "R",
+          "apple",
+          "lost placement"
+        ],
+        [
+          "997000",
+          "155",
+          "R",
+          "apple",
+          "lost lift"
+        ]
+      ],
+      "passed": false
+    }
+  }
+}
