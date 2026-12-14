@@ -23,6 +23,16 @@ def run(data,driver,*,demo=False,limit=2,clock=time.monotonic):
         t=420-(clock()-start)
         check(math.isfinite(t) and t>0,'deadline exceeded')
         return t
+    def record(route,evidence):
+        for task in route['tasks']:
+            if task in evidence:
+                entry = dict(evidence[task],task=task)
+                count = entry.get('attempts')
+                if type(count) is not int or count<1:
+                    entry.pop('attempts',None)
+                    entry['ok'] = False
+                log['attempts'].append(entry)
+
     try:
         driver.enter(data['entry_end'],remaining())
         at=data['entry_end']
@@ -33,19 +43,15 @@ def run(data,driver,*,demo=False,limit=2,clock=time.monotonic):
                 evidence=driver.perform(route,remaining())
             except Exception:
                 # Preserve any already verified item in an interrupted paired trip.
-                partial=getattr(driver,'current_result',{})
-                for task in route['tasks']:
-                    if task in partial:
-                        log['attempts'].append(dict(partial[task],task=task))
+                record(route,getattr(driver,'current_result',{}))
                 raise
+            record(route,evidence)
             check(set(evidence)==set(route['tasks']),'incomplete route result')
-            clean=True
-            for task in route['tasks']:
-                e=evidence[task]
-                ok=e.get('ok') is True and e.get('attempts')==1
-                if task in TRANSFERS:ok=ok and e.get('destination_verified') is True
-                log['attempts'].append(dict(e,task=task,ok=ok))
-                clean=clean and ok
+            clean = all(
+                e.get('ok') is True and type(e.get('attempts')) is int and e['attempts']==1
+                and (task not in TRANSFERS or e.get('destination_verified') is True)
+                for task,e in evidence.items()
+            )
             log['history'].append(dict(name=name,elapsed_s=clock()-start))
             check(clean,'miss on '+name)
             at=route['end']

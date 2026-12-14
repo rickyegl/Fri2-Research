@@ -40,7 +40,9 @@ Only the first two commands use the included data directly. For the last two use
 
 ### Make run.json from run_template.json
 
-Log every physical attempt in order, including failed closes, retries and repeated placements. A paired trip has two transfer entries. Set ok only for a successful attempt and destination_verified only when the correct item is stable in its intended location. Keep missed tasks false or remove them. Use incident_free only for a run without drops, spills, human intervention or other faults. Fill in elapsed_s and the actual referee_points if available. The audit trusts the log. It reports throughput separately from the stricter clean rate, which is zero for any failed, duplicate, missing, late or incident-affected run. A perfect score requires independent judging.
+Log every physical attempt in order, including failed closes, retries and repeated placements. A paired trip has two transfer entries. Set ok only for a successful attempt and destination_verified only when the correct item is stable in its intended location. Keep missed tasks false or remove them. Use incident_free only for a run without drops, spills, human intervention or other faults. Fill in elapsed_s and the actual referee_points if available. The audit trusts the log. It reports verified first-attempt transfers per elapsed minute, counting a task only when its first entry records a verified success with one attempt. It also reports eventual verified transfers, including successful retries. The stricter clean rate is zero for any failed, duplicate, missing, late or incident-affected run. A perfect score requires independent judging.
+
+The aggregate includes elapsed time from every run, including stopped runs. Average referee points use only scored runs, and the summary reports how many runs had scores. An unscored run still contributes to throughput.
 
 ## Control stack to prototype
 

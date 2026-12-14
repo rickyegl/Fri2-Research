@@ -70,13 +70,14 @@ def render(r):
              '',f"Source [{source[:10]}](https://github.com/rickyegl/Fri2-Research/commit/{source}) · "
              + r['timestamp'] + ' · [JSON history](history)', '',
              '## Seven-minute course', '',
-             '| Active arms per action | Planned seconds | Verified transfers | Transfers/min | Clean transfers/min | Outcome |',
-             '|---|---:|---:|---:|---:|---|']
+             '| Active arms per action | Planned seconds | Verified transfers | First-attempt transfers/min | Transfers/min | Clean transfers/min | Outcome |',
+             '|---|---:|---:|---:|---:|---:|---|']
     for limit, c in r['courses'].items():
         outcome = 'Clean' if c['clean_complete'] else c['stop'] or 'Incomplete'
         lines.append(f"| {limit} | {c['planned_s']:.1f} | {c['correct_transfers']}/12 | "
-                     f"{c['completed_per_minute']:.3f} | {c['clean_rate']:.3f} | {outcome} |")
+                     f"{c['first_attempt_per_minute']:.3f} | {c['completed_per_minute']:.3f} | {c['clean_rate']:.3f} | {outcome} |")
     lines += ['', 'The single-arm limit allows either hand on the same rig. '
+              'The first-attempt rate credits each verified transfer once and excludes recovered misses. '
               'A timeout or failed attempt makes the clean rate zero. The runner checks the deadline between actions.',
               '', '## CPU latency', '', '| Operation | Samples | Median (ms) | p95 (ms) |',
               '|---|---:|---:|---:|']

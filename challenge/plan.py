@@ -77,25 +77,40 @@ def solve(d, arms=2, demo=False):
     return seconds+d['entry_seconds'],path
 
 def audit(log):
-    # Every attempt is recorded. Repeated, skipped, or incorrect transfers fail clean status.
     check(positive(log['elapsed_s']), 'elapsed_s')
-    attempts=log['attempts']
-    done=set()
-    faults=[]
-    for i,e in enumerate(attempts):
-        t=e['task']
-        check(t in INDEX,t)
-        if (e.get('ok') is not True or e.get('attempts',1)!=1 or t in done or
-            (t in TRANSFERS and e.get('destination_verified') is not True)):
-            faults.append([i+1,t])
-        elif t not in done: done.add(t)
-    missing=sorted(set(TASKS)-done)
-    n=len(done.intersection(TRANSFERS))
-    clean=not faults and not missing and log['elapsed_s']<=420 and log.get('incident_free') is True
-    return dict(correct_transfers=n, completed_per_minute=round(60*n/log['elapsed_s'],3),
+    done = set()
+    seen = set()
+    first_attempts = set()
+    faults = []
+    for i, evidence in enumerate(log['attempts'], 1):
+        task = evidence['task']
+        check(task in INDEX, task)
+        count = evidence.get('attempts', 1)
+        check(type(count) is int and count>=1, 'invalid attempt count')
+        transfer = task in TRANSFERS
+        verified = evidence.get('ok') is True and (
+            not transfer or evidence.get('destination_verified') is True
+        )
+        duplicate = task in done
+        if verified:
+            if transfer and task not in seen and count==1:
+                first_attempts.add(task)
+            done.add(task)
+        if not verified or count!=1 or duplicate:
+            faults.append([i,task])
+        seen.add(task)
+    missing = sorted(set(TASKS)-done)
+    n = len(done.intersection(TRANSFERS))
+    minutes = log['elapsed_s']/60
+    points = log.get('referee_points')
+    check(points is None or type(points) is int, 'invalid referee points')
+    clean = not faults and not missing and log['elapsed_s']<=420 and log.get('incident_free') is True
+    return dict(correct_transfers=n, completed_per_minute=round(n/minutes,3),
+                first_attempt_transfers=len(first_attempts),
+                first_attempt_per_minute=round(len(first_attempts)/minutes,3),
                 failed_or_duplicate_attempts=faults, missing=missing, clean_complete=clean,
-                clean_rate=round(60*n/log['elapsed_s'],3) if clean else 0,
-                max_score_reported=clean and log.get('referee_points')==3515)
+                clean_rate=round(n/minutes,3) if clean else 0,
+                referee_points=points, max_score_reported=clean and points==3515)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
