@@ -4,7 +4,7 @@ import json
 import math
 import time
 from pathlib import Path
-from .plan import solve,audit,TRANSFERS,ROOT,check
+from .plan import solve,audit,TRANSFERS,ROOT,CHALLENGE_SECONDS,check
 
 def run(data,driver,*,demo=False,limit=2,clock=time.monotonic):
     check(demo or data.get('measured') is True,'unmeasured station times')
@@ -16,11 +16,11 @@ def run(data,driver,*,demo=False,limit=2,clock=time.monotonic):
     log=dict(attempts=[],incident_free=False,referee_points=None,estimated_s=total,
              synthetic=demo,history=[])
     if not demo:
-        check(total<=420,'predicted timeout')
+        check(total<=CHALLENGE_SECONDS,'predicted timeout')
         driver.preflight([routes[n] for n,_,_ in order])
     start=clock()
     def remaining():
-        t=420-(clock()-start)
+        t=CHALLENGE_SECONDS-(clock()-start)
         check(math.isfinite(t) and t>0,'deadline exceeded')
         return t
     def record(route,evidence):
@@ -55,7 +55,7 @@ def run(data,driver,*,demo=False,limit=2,clock=time.monotonic):
             log['history'].append(dict(name=name,elapsed_s=clock()-start))
             check(clean,'miss on '+name)
             at=route['end']
-        check(clock()-start<=420,'deadline exceeded')
+        check(clock()-start<=CHALLENGE_SECONDS,'deadline exceeded')
         log['incident_free']=True
     except Exception as exc:
         log['error']=str(exc)

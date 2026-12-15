@@ -1,7 +1,7 @@
 """Offline dual xArm 6 task scheduler and run auditor. Python 3.8+, standard library."""
 from functools import lru_cache
 from pathlib import Path
-from math import isfinite
+from math import exp, isfinite, log
 import argparse, json, sys
 
 ROOT = Path(__file__).resolve().parent
@@ -13,6 +13,7 @@ TRANSFERS = TASKS[:12]
 DISH = TASKS[:3]
 CLEAR = TASKS[:6]
 BREAKFAST = TASKS[8:12]
+CHALLENGE_SECONDS = 420
 
 def mask(tasks):
     return sum(INDEX[t] for t in set(tasks))
@@ -23,7 +24,53 @@ def positive(x):
 def check(cond, msg):
     if not cond: raise ValueError(msg)
 
+def route_risk(route):
+    chance = route.get('first_attempt_success')
+    check(positive(chance) and chance<=1,
+          "first_attempt_success must be in (0, 1] for "+route['name'])
+    return -log(chance)
+
+
+def reliable_path(options, start, budget):
+    """Keep the fastest path at each non-dominated risk from a scheduler state."""
+    @lru_cache(None)
+    def visit(done, station):
+        if done==ALL:
+            return ((0,0,()),)
+        candidates = []
+        for bits,route,move,risk in options(done,station):
+            step_seconds = move+route['seconds']
+            if step_seconds>budget:
+                continue
+            step = (route['name'],move,route['seconds'])
+            for seconds,rest_risk,path in visit(done|bits,route['end']):
+                total = step_seconds+seconds
+                if total<=budget:
+                    candidates.append((total,risk+rest_risk,(step,)+path))
+        candidates.sort(key=lambda item: item[:2])
+        frontier = []
+        best_risk = float('inf')
+        for candidate in candidates:
+            if candidate[1]<best_risk:
+                frontier.append(candidate)
+                best_risk = candidate[1]
+        return tuple(frontier)
+
+    feasible = visit(0,start)
+    if not feasible:
+        return None
+    seconds,_,path = min(feasible,key=lambda item: (item[1],item[0]))
+    return seconds,path
+
+
 def solve(d, arms=2, demo=False):
+    selection = d.get('selection','fastest')
+    check(selection in ('fastest','reliable'),'unknown route selection')
+    entry = d['entry_seconds']
+    check(positive(entry),'entry_seconds')
+    if selection=='reliable':
+        budget = d.get('planning_budget_s',CHALLENGE_SECONDS)
+        check(positive(budget) and budget<=CHALLENGE_SECONDS,'planning_budget_s')
     # Each edge is an entire independently checked motion sequence.
     # It starts and ends in a standard empty-handed pose at a named station.
     routes=[]
@@ -57,17 +104,31 @@ def solve(d, arms=2, demo=False):
             if t=='open_milk': need.add('milk')
             if t=='pour_milk': need.update(['open_milk','pour_cereal','bowl'])
             if t=='pour_cereal': need.update(['bowl','cereal'])
-        routes.append((mask(tasks),mask(need),mask(a.get('blocked_after',[])),a))
-    check(positive(d['entry_seconds']),'entry_seconds')
+        risk = route_risk(a) if selection=='reliable' else 0
+        routes.append((mask(tasks),mask(need),mask(a.get('blocked_after',[])),a,risk))
+
+    def options(done, at):
+        for bits,pre,forbid,route,risk in routes:
+            if done & (bits|forbid) or done & pre != pre:
+                continue
+            move = 0 if at==route['start'] else d['travel'].get(at,{}).get(route['start'])
+            if move is None:
+                continue
+            check(at==route['start'] or positive(move),'travel time')
+            yield bits,route,move,risk
+
+    if selection=='reliable':
+        result = reliable_path(options,d['entry_end'],budget-entry)
+        if result is None:
+            return None
+        seconds,path = result
+        return seconds+entry,path
+
     @lru_cache(None)
     def visit(done,at):
         if done==ALL: return (0,())
         best=(float('inf'),())
-        for bits,pre,forbid,a in routes:
-            if done & (bits|forbid) or done & pre != pre: continue
-            move=0 if at==a['start'] else d['travel'].get(at,{}).get(a['start'])
-            if move is None: continue
-            check(at==a['start'] or positive(move),'travel time')
+        for bits,a,move,_ in options(done,at):
             rest,seq=visit(done|bits,a['end'])
             total=move+a['seconds']+rest
             if total<best[0]: best=(total,((a['name'],move,a['seconds']),)+seq)
@@ -104,7 +165,7 @@ def audit(log):
     minutes = log['elapsed_s']/60
     points = log.get('referee_points')
     check(points is None or type(points) is int, 'invalid referee points')
-    clean = not faults and not missing and log['elapsed_s']<=420 and log.get('incident_free') is True
+    clean = not faults and not missing and log['elapsed_s']<=CHALLENGE_SECONDS and log.get('incident_free') is True
     return dict(correct_transfers=n, completed_per_minute=round(n/minutes,3),
                 first_attempt_transfers=len(first_attempts),
                 first_attempt_per_minute=round(len(first_attempts)/minutes,3),
@@ -124,13 +185,18 @@ def main():
         print(json.dumps(audit(d),indent=2)); return
     if demo: print('SYNTHETIC EXAMPLE | hypothetical times and jaw gaps, no hardware measurements')
     else: check(d.get('measured') is True,'Supply measured timings and set measured=true')
+    if d.get('selection')=='reliable':
+        eligible = {route['name']:route for route in d['routes']}
     for arms in (1,2):
         result=solve(d,arms,demo)
         if result is None:
             print(arms,'arm(s) active per action | No complete route under these constraints.'); continue
         total,path=result
         print('%d arm(s) active per action | %.1fs | %.2f transfers/min | %+.1fs spare'%
-              (arms,total,720/total,420-total))
+              (arms,total,720/total,CHALLENGE_SECONDS-total))
+        if d.get('selection')=='reliable':
+            chance = exp(-sum(route_risk(eligible[name]) for name,_,_ in path))
+            print('      Estimated first-attempt course completion %.2f%%'%(100*chance))
         elapsed=d['entry_seconds']
         print('%6.1f  Entry, scan and announcements'%elapsed)
         for name,move,sec in path:

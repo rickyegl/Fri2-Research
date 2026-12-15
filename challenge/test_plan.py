@@ -22,6 +22,53 @@ class Test(unittest.TestCase):
             self.assertLess(seq.index('tablet'),seq.index('close_door'))
             self.assertLess(seq.index('open_milk'),seq.index('pour_milk'))
 
+    def test_reliable_route_constrained_by_course_budget(self):
+        self.d.update(selection='reliable', planning_budget_s=420, entry_seconds=15)
+        for route in self.d['routes']:
+            route['first_attempt_success'] = .98
+        plate = next(route for route in self.d['routes'] if route['name']=='plate')
+        plate['first_attempt_success'] = .70
+        steadier = dict(plate,name='guarded plate',seconds=34,first_attempt_success=.96)
+        too_slow = dict(plate,name='slow plate',seconds=38,first_attempt_success=1)
+        self.d['routes'].extend([steadier,too_slow])
+
+        seconds,path = solve(self.d,demo=True)
+        self.assertEqual(seconds,417)
+        self.assertIn('guarded plate',[step[0] for step in path])
+        # The higher-reliability route fits when the budget is exactly met.
+        self.d['planning_budget_s'] = 417
+        self.assertEqual(solve(self.d,demo=True),(seconds,path))
+        io = Scripted(self.d)
+        result = run(self.d,io,demo=True,clock=lambda:io.t)
+        self.assertTrue(audit(result)['clean_complete'])
+        self.assertEqual(result['elapsed_s'],417)
+
+        self.d['planning_budget_s'] = 416
+        seconds,path = solve(self.d,demo=True)
+        self.assertEqual(seconds,411)
+        self.assertIn('plate',[step[0] for step in path])
+        steadier['first_attempt_success'] = plate['first_attempt_success']
+        self.d['planning_budget_s'] = 420
+        self.assertEqual(solve(self.d,demo=True),(seconds,path))
+        self.d['planning_budget_s'] = 410
+        self.assertIsNone(solve(self.d,demo=True))
+
+    def test_reliable_requires_estimates_only_for_eligible_routes(self):
+        self.d['selection'] = 'reliable'
+        for route in self.d['routes']:
+            route['validated'] = False
+        plate = self.d['routes'][0]
+        plate['validated'] = True
+        for chance in (None,0,True,1.1,float('nan')):
+            with self.subTest(chance=chance), self.assertRaises(ValueError):
+                plate['first_attempt_success'] = chance
+                solve(self.d)
+        plate['first_attempt_success'] = 1
+        self.assertIsNone(solve(self.d))
+        self.d['planning_budget_s'] = 421
+        with self.assertRaises(ValueError):
+            solve(self.d)
+
     def test_gaps(self):
         self.d['usable_jaw_mm']=[10,10]
         self.assertIsNone(solve(self.d,demo=True))
