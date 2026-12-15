@@ -1,0 +1,415 @@
+{
+  "schema": 1,
+  "engine": "MuJoCo",
+  "mujoco": "3.3.7",
+  "numpy": "2.3.5",
+  "source": "1fb562a3e902560bff2cb4e04840e1fc8c7815f7",
+  "sim_sha256": "ce58cd4d497a1ae492b3336998527dd82c48c3c3a0e4fb1498980aad7533918d",
+  "seed": 617034,
+  "mode": "open_control",
+  "seconds_per_world": 4.66,
+  "dt": 0.002,
+  "thresholds": {
+    "lift_m": 0.09,
+    "target_m": 0.035,
+    "min_bilateral": 0.9,
+    "max_tilt_deg": 15.0,
+    "rest_s": 0.25,
+    "max_speed_m_s": 0.03,
+    "max_spin_rad_s": 0.4,
+    "max_release_height_m": 0.02,
+    "max_unsupported_s": 0.02
+  },
+  "worlds": 500,
+  "overall": {
+    "attempts": 1000,
+    "successes": 0,
+    "success_fraction": 0.0,
+    "sustained_lifts": 1,
+    "collisions": 18,
+    "early_touches": 113,
+    "outcomes": {
+      "collision": 18,
+      "lost_grip": 1,
+      "no_lift": 980,
+      "unstable_placement": 1
+    }
+  },
+  "approximate_paired_95_interval": null,
+  "both_success": 0,
+  "neither_success": 500,
+  "placements_per_sim_minute": 0.0,
+  "clean_pair_placements_per_sim_minute": 0.0,
+  "by_arm": {
+    "L": {
+      "attempts": 500,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 5,
+      "early_touches": 4,
+      "outcomes": {
+        "collision": 5,
+        "no_lift": 495
+      }
+    },
+    "R": {
+      "attempts": 500,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 1,
+      "collisions": 13,
+      "early_touches": 109,
+      "outcomes": {
+        "collision": 13,
+        "lost_grip": 1,
+        "no_lift": 485,
+        "unstable_placement": 1
+      }
+    }
+  },
+  "by_object": {
+    "apple": {
+      "attempts": 34,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 0,
+      "early_touches": 7,
+      "outcomes": {
+        "no_lift": 34
+      }
+    },
+    "black_shirt": {
+      "attempts": 34,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 1,
+      "collisions": 0,
+      "early_touches": 14,
+      "outcomes": {
+        "no_lift": 33,
+        "unstable_placement": 1
+      }
+    },
+    "blue_shirt": {
+      "attempts": 34,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 0,
+      "early_touches": 17,
+      "outcomes": {
+        "lost_grip": 1,
+        "no_lift": 33
+      }
+    },
+    "bowl": {
+      "attempts": 32,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 0,
+      "early_touches": 0,
+      "outcomes": {
+        "no_lift": 32
+      }
+    },
+    "coke": {
+      "attempts": 32,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 0,
+      "early_touches": 1,
+      "outcomes": {
+        "no_lift": 32
+      }
+    },
+    "cornflakes": {
+      "attempts": 34,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 0,
+      "early_touches": 0,
+      "outcomes": {
+        "no_lift": 34
+      }
+    },
+    "cup": {
+      "attempts": 33,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 0,
+      "early_touches": 5,
+      "outcomes": {
+        "no_lift": 33
+      }
+    },
+    "dishwasher_tab": {
+      "attempts": 34,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 0,
+      "early_touches": 0,
+      "outcomes": {
+        "no_lift": 34
+      }
+    },
+    "fork": {
+      "attempts": 33,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 0,
+      "early_touches": 0,
+      "outcomes": {
+        "no_lift": 33
+      }
+    },
+    "grey_shirt": {
+      "attempts": 34,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 0,
+      "early_touches": 12,
+      "outcomes": {
+        "no_lift": 34
+      }
+    },
+    "hand_towel": {
+      "attempts": 32,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 0,
+      "early_touches": 2,
+      "outcomes": {
+        "no_lift": 32
+      }
+    },
+    "instant_noodles": {
+      "attempts": 33,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 1,
+      "early_touches": 16,
+      "outcomes": {
+        "collision": 1,
+        "no_lift": 32
+      }
+    },
+    "knife": {
+      "attempts": 34,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 0,
+      "early_touches": 0,
+      "outcomes": {
+        "no_lift": 34
+      }
+    },
+    "lemon": {
+      "attempts": 34,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 0,
+      "early_touches": 0,
+      "outcomes": {
+        "no_lift": 34
+      }
+    },
+    "mangostane": {
+      "attempts": 34,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 0,
+      "early_touches": 0,
+      "outcomes": {
+        "no_lift": 34
+      }
+    },
+    "milk": {
+      "attempts": 32,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 0,
+      "early_touches": 1,
+      "outcomes": {
+        "no_lift": 32
+      }
+    },
+    "peach": {
+      "attempts": 34,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 0,
+      "early_touches": 0,
+      "outcomes": {
+        "no_lift": 34
+      }
+    },
+    "pepsi": {
+      "attempts": 34,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 0,
+      "early_touches": 1,
+      "outcomes": {
+        "no_lift": 34
+      }
+    },
+    "plate": {
+      "attempts": 34,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 0,
+      "early_touches": 0,
+      "outcomes": {
+        "no_lift": 34
+      }
+    },
+    "pringles": {
+      "attempts": 33,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 1,
+      "early_touches": 8,
+      "outcomes": {
+        "collision": 1,
+        "no_lift": 32
+      }
+    },
+    "red_bellpepper": {
+      "attempts": 33,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 10,
+      "early_touches": 7,
+      "outcomes": {
+        "collision": 10,
+        "no_lift": 23
+      }
+    },
+    "red_bull": {
+      "attempts": 33,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 0,
+      "early_touches": 0,
+      "outcomes": {
+        "no_lift": 33
+      }
+    },
+    "rubiks_cube": {
+      "attempts": 34,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 0,
+      "early_touches": 0,
+      "outcomes": {
+        "no_lift": 34
+      }
+    },
+    "seaweed": {
+      "attempts": 33,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 0,
+      "early_touches": 0,
+      "outcomes": {
+        "no_lift": 33
+      }
+    },
+    "soju": {
+      "attempts": 33,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 0,
+      "early_touches": 0,
+      "outcomes": {
+        "no_lift": 33
+      }
+    },
+    "sponge": {
+      "attempts": 32,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 0,
+      "early_touches": 1,
+      "outcomes": {
+        "no_lift": 32
+      }
+    },
+    "spoon": {
+      "attempts": 34,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 0,
+      "early_touches": 0,
+      "outcomes": {
+        "no_lift": 34
+      }
+    },
+    "toothpaste": {
+      "attempts": 33,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 0,
+      "early_touches": 0,
+      "outcomes": {
+        "no_lift": 33
+      }
+    },
+    "white_shirt": {
+      "attempts": 34,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 0,
+      "early_touches": 17,
+      "outcomes": {
+        "no_lift": 34
+      }
+    },
+    "yellow_bellpepper": {
+      "attempts": 33,
+      "successes": 0,
+      "success_fraction": 0.0,
+      "sustained_lifts": 0,
+      "collisions": 6,
+      "early_touches": 4,
+      "outcomes": {
+        "collision": 6,
+        "no_lift": 27
+      }
+    }
+  },
+  "device": "cpu",
+  "workers": 2,
+  "wall_seconds": 17.764987125999937,
+  "end_to_end_sps": 65578.43198743246,
+  "runner": "native-trace",
+  "trials_sha256": "b868f17a0c84ebbebdd398319e438600c203287174d4abb2416cfbc5591ad86a"
+}
