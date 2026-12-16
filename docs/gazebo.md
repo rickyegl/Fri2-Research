@@ -29,11 +29,11 @@ Each run writes `trials.csv` and `summary.json` locally. Use a different output 
 
 ## Choosing the wrist angle from opposite edges
 
-The power drill, extra-large clamp and Duplo model G use an additional search before motion. The known model label selects the search and the maximum admissible section width. The search estimates the grasp from the segmented stereo points.
+The power drill, extra-large clamp, Duplo model G, scissors, adjustable wrench and hammer use an additional search before motion. The known model label selects the search and the maximum admissible section width. The search estimates the grasp from the segmented stereo points.
 
 The controller samples wrist yaw within 36 degrees of the fitted box at 4-degree intervals. At each yaw it tests 17 positions at 7 mm spacing around the projected cloud center. Four adjacent 7 mm strips cover one pad. Each strip needs at least 6 mm of measured span. The fit must leave 9 mm of jaw clearance. Empirical width limits of 54 mm for the drill and 75 mm for the clamp steer the search away from broader sections.
 
-The score adds the variation in each opposing edge position and 0.12 times the distance from the visible cloud center, all in metres. For the drill, the search rejects grips more than 40 mm from the visible center to reduce the tendency to twist. The lowest remaining score wins. The center approximates balance and can be biased by occlusion or uneven mass. If the right gripper cannot span the Duplo section, the planner also checks the wider left gripper with increased fingertip clearance. In the CSV, side identifies the source of the object. The controller offsets the release point by the same amount as the grasp. It falls back to the prior plan when no candidate fits or inverse kinematics fails. Each scene has one physical attempt. The CSV labels this route `edge_pinch`.
+The original score adds the variation in each opposing edge position and 0.12 times the distance from the visible cloud center, all in metres. For the drill, the search rejects grips more than 40 mm from the visible center to reduce the tendency to twist. The lowest remaining score wins. The center approximates balance and can be biased by occlusion or uneven mass. If the right gripper cannot span the Duplo section, the planner also checks the wider left gripper with increased fingertip clearance. In the CSV, side identifies the source of the object. The controller offsets the release point by the same amount as the grasp. It falls back to the prior plan when no candidate fits or inverse kinematics fails. Each scene has one physical attempt. The CSV labels this route `edge_pinch`.
 
 To compare matched scenes, use the same seed and a distinct output directory for each mode.
 
@@ -43,6 +43,24 @@ python -m train.gazebo.bench --seed 984332 --cases 24 --only "${models[@]}" --fi
 python -m train.gazebo.bench --seed 984332 --cases 24 --only "${models[@]}" --out local/search
 python -m train.gazebo.bench --seed 984332 --cases 24 --only "${models[@]}" --effort --out local/search-effort
 ```
+
+## Checking the closing gap on tools
+
+The single-hand planner normally commands a final gap 23 mm below the estimated width with a 0.5 mm floor. A wide head or handle can inflate that estimate enough to leave the fingers clear of the shaft. The scissors, adjustable wrench and hammer now use the opposing-edge search with a 55 mm section limit. For the heavier wrench and hammer the distance penalty has weight 1.0. For the wrench, the search center shifts half a pad width toward the end favored by the observed point centroid. This approximates the heavier head using the known category and the visible outline. Occlusion can bias the estimate. The planner uses the same section offset for pickup and placement.
+
+Compare the original whole-object plans with the new section plans on these three models. Both commands execute separate no-squeeze controls and count rejected requests.
+
+```bash
+tools=(ycb_037_scissors ycb_042_adjustable_wrench ycb_048_hammer)
+python -m train.gazebo.bench --only "${tools[@]}" --seed 986217 --cases 32 --fixed-angle --out local/tools-outline
+python -m train.gazebo.bench --only "${tools[@]}" --seed 986217 --cases 32 --out local/tools-section
+```
+
+The Gazebo and side-entry plate CSVs report the final close step, including any extra effort checks. Blocked requests have blank fields.
+
+- `L_command_mm` and `L_gap_mm` give the commanded and measured left jaw opening. The right hand uses the corresponding `R_` fields. Inactive hands are blank. An exterior clamp uses the outer pad on each hand, so its jaw opening differs from the distance between the two contact surfaces.
+- `close_required` lists the assigned pads. `close_touching` lists those touching the target at that step, or `none`. A target gap reached without contact can indicate excess opening or a misplaced grasp. One pad can resist closure without securing the object.
+- Full contact at the end of closure does not establish a stable hold. Check lift, transport contact, collision and final placement separately. Contact identities come from the simulator and are used only for diagnostics and scoring.
 
 ## One-arm side entry on plates
 

@@ -157,6 +157,31 @@ def plan(obs,j,opened,baseline=False):
     return Move(path,(who,'') if not j else ('',who),style)
 
 
+EMPTY_CLOSURE = dict(close_required='',close_touching='',L_command_mm='',L_gap_mm='',
+                     R_command_mm='',R_gap_mm='')
+
+
+def closure(move,j,frame,ctrl):
+    """Report the last close step, including any effort correction. Scoring only."""
+    report = EMPTY_CLOSURE.copy()
+    required,touching = [],[]
+    for arm,side in enumerate(SIDES):
+        if side not in move.owners[j]:
+            continue
+        # The recorder stores rim contacts per hand, all other contacts
+        # on the object's channel. Clamp bits identify the opposing hands.
+        mask = int(frame[arm if move.strategy=='rim' else j,4])
+        for pad in ([arm] if move.strategy=='clamp' else [0,1]):
+            name = side+str(pad)
+            required.append(name)
+            if mask & (1<<pad):
+                touching.append(name)
+        report[side+'_command_mm'] = round(float(ctrl[8*arm+6:8*arm+8].sum()*1000),3)
+        report[side+'_gap_mm'] = round(float(frame[arm,17:19].sum()*1000),3)
+    report.update(close_required=' '.join(required),close_touching=' '.join(touching) or 'none')
+    return report
+
+
 def execute(lib,m,j,item,move,feedback=False):
     bodies = np.array([m.body(s+'item').id for s in SIDES],np.int32)
     d = mj.MjData(m)
@@ -172,6 +197,9 @@ def execute(lib,m,j,item,move,feedback=False):
     expected += info.get('extra_steps',0)
     if len(trace)!=expected or abs(d.time-expected*DT)>1e-6:
         raise RuntimeError('unexpected cycle length')
+    end = effort.LIFT-1+info.get('extra_steps',0)
+    ctrl = info.pop('close_ctrl',move.path[effort.LIFT-1])
+    info.update(closure(move,j,trace[end],ctrl))
     t = trace[:,j].copy()
     if move.owners[j] == SIDES[1-j]:
         t[:,11:] = trace[:,1-j,11:]
@@ -226,7 +254,7 @@ def trials(meta,lib,seed,cases,cache,baseline=False,previous=False,feedback=Fals
             for k,mode in enumerate(('grip','open')):
                 row = dict(name=item.name,scene=i,side=SIDES[j],mode=mode,points=len(xyz),
                            strategy=moves[k].strategy if moves else 'blocked',
-                           outcome=reason,lift=0,contact='',rise='',error='',collision='')
+                           outcome=reason,lift=0,contact='',rise='',error='',collision='',**EMPTY_CLOSURE)
                 if feedback:
                     row.update(effort_state='bypassed',extra_steps=0,max_adjustment_mm=0.)
                 if moves:

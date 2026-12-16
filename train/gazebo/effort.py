@@ -87,11 +87,12 @@ def run(lib,m,d,move,bodies):
     if state=='checking':
         state = 'unconfirmed'
     extra = attempt*4*SAMPLE
+    close_ctrl = d.ctrl.copy()
     if state=='ready':
         carry = path[LIFT:].copy()
         if travel.any():
             carry[:,indices] += direction*(RELEASE[:,None]*travel)[:,:,None]
         advance(carry)
-    info = dict(effort_state=state,extra_steps=extra,
+    info = dict(close_ctrl=close_ctrl,effort_state=state,extra_steps=extra,
                 max_adjustment_mm=round(float(travel.max()*1000),3))
     return np.concatenate(chunks),hits,info

@@ -11,7 +11,7 @@ import numpy as np
 
 from sim.scene import GAP, SIDES
 from sim.trial import CYCLE
-from train.gazebo.bench import execute, perceive, plan_pair
+from train.gazebo.bench import EMPTY_CLOSURE, execute, perceive, plan_pair
 from train.grip.env import ramp, STEPS
 from train.v4.plan import Move, parked
 from warpbench.native import compile_trace
@@ -101,10 +101,11 @@ def trial(key, *, lib, seed):
     for mode in ('reference','side_rim'):
         row = dict(profile=profile.name,scene=index,source=SIDES[side],mode=mode,
                    outcome=rejected.get(mode,''),lift=0,collision='',open_lift=0,
-                   open_success=0,arms=0,rise_m='',bilateral_fraction='')
+                   open_success=0,arms=0,rise_m='',bilateral_fraction='',**EMPTY_CLOSURE)
         if mode in pairs:
             grip,control = pairs[mode]
             actual,opened = [execute(lib,world,side,item,move) for move in (grip,control)]
+            row.update({key:actual[key] for key in EMPTY_CLOSURE})
             row.update(outcome=actual['outcome'],lift=actual['lift'],
                        collision=actual['collision'],open_lift=opened['lift'],
                        open_success=int(opened['outcome']=='success'),

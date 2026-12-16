@@ -26,6 +26,9 @@ class SidePlateTests(unittest.TestCase):
         self.assertEqual(reference['arms'],2)
         self.assertEqual(side['outcome'],'under-rim clearance')
         self.assertEqual(side['arms'],0)
+        self.assertEqual(side['close_touching'],'')
+        self.assertTrue(reference['close_required'])
+        self.assertEqual(reference['close_required'],reference['close_touching'])
         self.assertFalse(reference['open_lift'] or reference['open_success'])
 
     def test_inclined_pickup_pose_and_no_squeeze_control(self):

@@ -5,10 +5,13 @@ import numpy as np
 from sim.scene import GAP
 
 
-# Limit the drill and clamp search to narrower sections of the silhouette.
+# Limit the search to graspable sections of each silhouette.
 # These are empirical bounds on the measured width, in metres.
 WIDTH_LIMITS = {
     'ycb_035_power_drill': .054,
+    'ycb_037_scissors': .055,
+    'ycb_042_adjustable_wrench': .055,
+    'ycb_048_hammer': .055,
     'ycb_052_extra_large_clamp': .075,
     'ycb_073-g_lego_duplo': np.inf,
 }
@@ -22,7 +25,16 @@ def pinch(obj,xyz,side):
     if obj.name not in WIDTH_LIMITS or len(xyz)<24 or not np.isfinite(xyz).all():
         return None
     points = xyz[:,:2]-obj.xy
-    centroid = points.mean(axis=0)
+    center = points.mean(axis=0)
+    # Favor balance over edge straightness on heavy tools. The wrench
+    # head biases the visible centroid along the fitted long axis. Move
+    # another half pad toward it, independent of the axis sign.
+    weight = .12
+    if obj.name in ('ycb_042_adjustable_wrench','ycb_048_hammer'):
+        weight = 1.
+    if obj.name=='ycb_042_adjustable_wrench':
+        axis = np.array([-np.sin(obj.yaw),np.cos(obj.yaw)])
+        center += 2*STRIP*np.sign(center@axis)*axis
     max_width = min(GAP[side]-.009,WIDTH_LIMITS[obj.name])
     best_cost = np.inf
     best = None
@@ -30,7 +42,7 @@ def pinch(obj,xyz,side):
         c,s = np.cos(yaw),np.sin(yaw)
         axes = np.array([[c,-s],[s,c]])
         across,along = (points@axes).T
-        middle = centroid@axes[:,1]
+        middle = center@axes[:,1]
         # Candidate centers span +/-56 mm. Include two strips beyond
         # each extreme to cover the pad at either end of the search.
         start = POSITIONS[0]-2
@@ -50,11 +62,11 @@ def pinch(obj,xyz,side):
             if width>max_width:
                 continue
             offset = axes@[(left.min()+right.max())/2,middle+position*STRIP]
-            distance = np.linalg.norm(offset-centroid)
+            distance = np.linalg.norm(offset-center)
             # Reject drill contacts with a long lever arm about the visible center.
             if obj.name=='ycb_035_power_drill' and distance>.040:
                 continue
-            cost = np.ptp(left)+np.ptp(right)+.12*distance
+            cost = np.ptp(left)+np.ptp(right)+weight*distance
             if cost<best_cost:
                 best_cost = cost
                 best = yaw,offset,width

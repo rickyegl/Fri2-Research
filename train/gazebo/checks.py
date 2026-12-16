@@ -14,11 +14,34 @@ from warpbench.native import compile_trace
 from .assets import CACHE, PIN, load_stl
 from .effort import adjustment, INCREMENT
 from .pinch import pinch
-from .bench import execute, cross_section, perceive, plan, plan_pair, summarize, trials
+from .bench import closure, execute, cross_section, perceive, plan, plan_pair, summarize, trials
 from .world import cavity, load, model, reset, scenario
 
 
 class Checks(unittest.TestCase):
+    def test_close_channels_and_pad_identity(self):
+        from train.v4.plan import Move
+        frame = np.zeros((2,25))
+        frame[:,4] = (5,2)
+        frame[:,17:19] = [[.012,.011],[.019,.020]]
+        ctrl = np.zeros(16)
+        ctrl[6:8] = .009
+        ctrl[14:16] = .016
+        def report(who,strategy):
+            return closure(Move(None,('',who),strategy),1,frame,ctrl)
+        cross = report('L','edge_pinch')
+        self.assertEqual((cross['close_required'],cross['close_touching']),('L0 L1','L1'))
+        self.assertEqual((cross['L_command_mm'],cross['L_gap_mm']),(18.,23.))
+        self.assertEqual(cross['R_gap_mm'],'')
+        rim = report('LR','rim')
+        self.assertEqual(rim['close_required'],'L0 L1 R0 R1')
+        self.assertEqual(rim['close_touching'],'L0 R1')
+        clamp = report('LR','clamp')
+        self.assertEqual((clamp['close_required'],clamp['close_touching']),('L0 R1','R1'))
+        self.assertEqual((clamp['R_command_mm'],clamp['R_gap_mm']),(32.,39.))
+        frame[:,4] = (4,8)
+        self.assertEqual(report('LR','clamp')['close_touching'],'none')
+
     def test_effort_confirmation_and_limits(self):
         def sample(left,right):
             return np.array([left,right]),np.full(2,.02),np.zeros(2)
@@ -139,6 +162,25 @@ class Checks(unittest.TestCase):
         self.assertIsNone(pinch(wide,cloud,'R'))
         self.assertIsNotNone(pinch(wide,cloud,'L'))
 
+    def test_tool_grasp_uses_local_width_and_preserves_translation(self):
+        x,y = np.meshgrid(np.linspace(-.01,.01,20),np.linspace(-.09,.09,100))
+        stem = np.column_stack((x.ravel(),y.ravel()))
+        x,y = np.meshgrid(np.linspace(-.05,.05,50),np.linspace(.065,.09,16))
+        xy = np.vstack((stem,np.column_stack((x.ravel(),y.ravel()))))+[.4,.27]
+        xyz = np.column_stack((xy,np.full(len(xy),.016)))
+        for name in ['ycb_037_scissors','ycb_042_adjustable_wrench','ycb_048_hammer']:
+            obj = Item(name,'box',(.1,.18,.016),0.,0.,(.4,.27),(.43,.05),0.,(0.,0.),0.)
+            local = pinch(obj,xyz,'L')
+            self.assertAlmostEqual(local.size[0],.020,delta=.001)
+            np.testing.assert_allclose(np.subtract(local.goal,local.xy),np.subtract(obj.goal,obj.xy))
+            if 'wrench' in name:
+                self.assertGreater(local.xy[1],xy[:,1].mean()+.01)
+            grip,control = plan_pair((obj,0.),xyz,0)
+            self.assertEqual(grip.strategy,'edge_pinch')
+            self.assertLess(grip.path[:,6:8].sum(1).min(),.001)
+            self.assertGreater(control.path[:,6:8].sum(1).min(),.04)
+            self.assertEqual(plan_pair((obj,0.),xyz,0,fixed_angle=True)[0].strategy,'single')
+
     def test_blocked_requests_still_cost_time(self):
         rows = [dict(mode=m,strategy=k,outcome=o,lift=int(o=='success'))
                 for m in ['grip','open']
@@ -200,6 +242,21 @@ class PinnedModels(unittest.TestCase):
             self.assertEqual(execute(lib,m,j,item,grip)['outcome'],'success')
             self.assertFalse(execute(lib,m,j,item,control)['lift'])
 
+    def test_scissors_close_on_both_pads_before_lift(self):
+        meta = load('ycb_037_scissors')[0]
+        with TemporaryDirectory() as tmp:
+            lib = compile_trace(tmp)
+            before,_ = trials(meta,lib,984211,1,CACHE,fixed_angle=True)
+            after,opened = trials(meta,lib,984211,1,CACHE)
+        self.assertEqual((before['outcome'],before['close_touching']),('no_lift','none'))
+        self.assertGreater(before['L_command_mm'],55.)
+        self.assertAlmostEqual(before['L_command_mm'],before['L_gap_mm'],delta=.2)
+        self.assertEqual((after['outcome'],after['close_touching']),('success','L0 L1'))
+        self.assertLess(after['L_command_mm'],after['L_gap_mm'])
+        self.assertLess(after['L_gap_mm'],20.)
+        self.assertEqual(opened['close_touching'],'none')
+        self.assertFalse(opened['lift'])
+
     def test_two_hand_recovery_and_empty_control(self):
         from train.plates.depth import scan, cloud
         asset = load('ycb_029_plate')
@@ -225,6 +282,9 @@ class PinnedModels(unittest.TestCase):
         self.assertEqual(after['outcome'],'success')
         self.assertGreater(after['max_adjustment_mm'],0)
         self.assertGreater(after['extra_steps'],0)
+        self.assertEqual(after['close_touching'],'L0 R1')
+        self.assertAlmostEqual(max(after[s+'_command_mm']-before[s+'_command_mm'] for s in SIDES),
+                               2*after['max_adjustment_mm'],delta=.002)
         self.assertFalse(opened['lift'])
         np.testing.assert_equal(original,active.path)
 
