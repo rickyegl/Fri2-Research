@@ -44,6 +44,21 @@ python -m train.gazebo.bench --seed 984332 --cases 24 --only "${models[@]}" --ou
 python -m train.gazebo.bench --seed 984332 --cases 24 --only "${models[@]}" --effort --out local/search-effort
 ```
 
+## One-arm side entry on plates
+
+Run the paired simulation with the Gazebo Python requirements installed.
+
+```bash
+python -m unittest train.plates.side_checks
+python -m train.plates.side --seed 981209 --cases 16 --out local/plate-side.csv
+```
+
+The benchmark compares the existing two-arm clamp or rim pinch against an inclined one-arm pinch across the eight plate profiles in `train/plates/shapes.py`. Both routes use the same noisy 1080p depth observation, start pose, goal and friction. The side entry reads rim thickness from the profile as a known geometry prior. The overhead depth image can supply the outline and lip height, while the underside requires separate evidence on hardware.
+
+The side-entry planner checks nominal lower-pad clearance and wrist reach across a fixed set of approach directions. It selects the first eligible pose before the physics rollout. The comparison includes geometrically rejected requests in both the attempt count and the fixed-cycle throughput denominator. Each feasible motion has a matched open control. The ledger records collision pairs, lift height and bilateral contact to distinguish interference from an unsuccessful close. Throughput uses the simulated motion clock. Camera and planning time require a separate measurement.
+
+The wrist solver comes from the [lateral grasp study](https://github.com/rickyegl/Fri2-Research/blob/4ff5ee0/train/gazebo/lateral.py). This experiment uses the standard simulated pads and a plate resting on the table. A different pad geometry, an overhanging rim or a deliberate plate tilt calls for a separate comparison.
+
 ## Experimental pre-lift load check
 
 Compare the two commands on the same seed. Each request still has one approach.
