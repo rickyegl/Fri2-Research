@@ -23,7 +23,7 @@ from train.v4.plan import Move, parked, side_clamp
 from train.v4.timing import score
 from train.v4.world import step
 from warpbench.native import compile_trace, PHASE
-from . import effort
+from . import effort, opposed
 from .pinch import pinch
 from .assets import CACHE, PIN, PARENT
 from .world import cavity, load, model, reset, scenario
@@ -106,8 +106,10 @@ def cross_section(obj,xyz,side):
                    size=(width,.030,height),kind='utensil' if height<.025 else 'box')
 
 
-def plan_pair(obs,xyz,j,baseline=False,previous=False,fixed_angle=False):
+def plan_pair(obs,xyz,j,baseline=False,previous=False,fixed_angle=False,overhead=False):
     if not baseline and not previous and obs[0].kind!='dish':
+        if not fixed_angle and not overhead and obs[0].name in opposed.MODELS:
+            return opposed.opposed_pair(obs[0],xyz,j)
         local = None if fixed_angle else pinch(obs[0],xyz,SIDES[j])
         arm = j
         # The wider left hand may reach a large Duplo section across the table.
@@ -223,7 +225,7 @@ def execute(lib,m,j,item,move,feedback=False):
                 error=result['final_error_m'],collision=result['collision'],**info)
 
 
-def trials(meta,lib,seed,cases,cache,baseline=False,previous=False,feedback=False,fixed_angle=False):
+def trials(meta,lib,seed,cases,cache,baseline=False,previous=False,feedback=False,fixed_angle=False,overhead=False):
     asset = load(meta['name'],cache)
     if asset[0]!=meta:
         raise ValueError('stale cache for '+meta['name'])
@@ -246,7 +248,9 @@ def trials(meta,lib,seed,cases,cache,baseline=False,previous=False,feedback=Fals
             reason = 'no_fit'
             if obs is not None:
                 try:
-                    moves = plan_pair(obs,xyz,j,baseline,previous,fixed_angle)
+                    moves = plan_pair(obs,xyz,j,baseline,previous,fixed_angle,overhead)
+                    if not moves:
+                        reason = 'no_side_plan'
                 except ValueError as e:
                     if str(e) not in ('outside vertical workspace','joint range'):
                         raise
@@ -284,6 +288,7 @@ def main():
     p.add_argument('--cache',type=Path,default=CACHE)
     p.add_argument('--out',type=Path,default=Path('local/gazebo-test'))
     variant = p.add_mutually_exclusive_group()
+    variant.add_argument('--overhead',action='store_true',help='disable opposed side entry on blocks and peg board')
     variant.add_argument('--fixed-angle',action='store_true',help='use the previous fixed wrist angle and section')
     variant.add_argument('--effort',action='store_true',help='check simulated motor effort before lifting')
     variant.add_argument('--previous',action='store_true',help='use the rim improvements without cross-section grasps')
@@ -305,7 +310,7 @@ def main():
     with TemporaryDirectory() as tmp, ProcessPoolExecutor(a.workers) as pool:
         job = partial(trials,lib=compile_trace(tmp),seed=a.seed,cases=a.cases,
                       cache=a.cache,baseline=a.baseline,previous=a.previous,feedback=a.effort,
-                      fixed_angle=a.fixed_angle)
+                      fixed_angle=a.fixed_angle,overhead=a.overhead)
         for n,future in enumerate(as_completed([pool.submit(job,m) for m in models.values()]),1):
             batch = future.result()
             rows.extend(batch)
@@ -317,6 +322,8 @@ def main():
         writer.writerows(rows)
     report = dict(source=PIN,seed=a.seed,baseline=a.baseline,previous=a.previous,cases=a.cases,engine=mj.__version__,overall=summarize(rows),
                   assets={k:summarize([r for r in rows if r['name']==k]) for k in models})
+    if a.overhead:
+        report["overhead"] = True
     if a.fixed_angle:
         report["fixed_angle"] = True
     if a.effort:

@@ -4,6 +4,7 @@ import json
 import struct
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 import mujoco as mj
 import numpy as np
@@ -13,6 +14,7 @@ from sim.trial import CYCLE
 from warpbench.native import compile_trace
 from .assets import CACHE, PIN, load_stl
 from .effort import adjustment, INCREMENT
+from .opposed import BOARD, BLOCKS
 from .pinch import pinch
 from .bench import closure, execute, cross_section, perceive, plan, plan_pair, summarize, trials
 from .world import cavity, load, model, reset, scenario
@@ -181,6 +183,48 @@ class Checks(unittest.TestCase):
             self.assertGreater(control.path[:,6:8].sum(1).min(),.04)
             self.assertEqual(plan_pair((obj,0.),xyz,0,fixed_angle=True)[0].strategy,'single')
 
+    def test_opposed_entry_and_translation(self):
+        from sim.scene import build, sample
+        from train.grip.env import END
+
+        obj = Item(BOARD,'box',(.125,.148,.042),0.,0.,(.40,-.27),(.44,-.06),0.,(0.,0.),0.)
+        # A lopsided top surface shifts both hands only along the contact edges.
+        x,y = np.meshgrid(np.linspace(.37,.45,12),np.linspace(-.30,-.22,10))
+        xyz = np.column_stack((x.ravel(),y.ravel(),np.full(x.size,.04)))
+        grip,control = plan_pair((obj,0.),xyz,1)
+        self.assertEqual((grip.strategy,grip.owners),('clamp',('','LR')))
+        self.assertEqual(control.owners,grip.owners)
+        np.testing.assert_array_equal(grip.path[:END['descend']],control.path[:END['descend']])
+        np.testing.assert_allclose(grip.path[:,[6,7,14,15]],.04)
+        m = build([sample(11,0,s) for s in SIDES])
+        d = mj.MjData(m)
+
+        def tips(move,phase):
+            d.qpos[:16] = move.path[END[phase]-1]
+            mj.mj_forward(m,d)
+            return np.array([d.site(side+'tip').xpos for side in SIDES])
+
+        pickup = tips(grip,'close')
+        np.testing.assert_allclose(pickup.mean(0),[.41,-.27,.006],atol=1e-7)
+        np.testing.assert_allclose(tips(grip,'lower').mean(0),[.45,-.06,.008],atol=1e-7)
+        hover = tips(grip,'settle')
+        np.testing.assert_allclose(hover[:,2],pickup[:,2],atol=1e-7)
+        np.testing.assert_allclose(hover[:,1]-tips(grip,'descend')[:,1],[.020,-.020],atol=1e-7)
+        np.testing.assert_allclose(tips(control,'close'),tips(grip,'descend'),atol=1e-7)
+        self.assertLess(np.ptp(pickup[:,1]),np.ptp(tips(control,'close')[:,1]))
+        old,_ = plan_pair((obj,0.),xyz,1,overhead=True)
+        self.assertGreater(tips(old,'settle')[0,2],.14)
+
+    def test_opposed_rejects_missing_evidence_and_blocked_paths(self):
+        obj = Item(BLOCKS,'box',(.134,.136,.163),0.,0.,(.4,.27),(.42,.06),.25,(0.,0.),0.)
+        xyz = np.tile([.4,.27,.16],(32,1))
+        self.assertFalse(plan_pair((obj,0.),xyz[:23],0))
+        self.assertFalse(plan_pair((replace(obj,size=(.10,.136,.163)),0.),xyz,0))
+        with patch('train.gazebo.opposed.clear',return_value=False) as screen:
+            self.assertFalse(plan_pair((obj,0.),xyz,0))
+            self.assertTrue(screen.called)
+            self.assertEqual(len(screen.call_args.args),2)
+
     def test_blocked_requests_still_cost_time(self):
         rows = [dict(mode=m,strategy=k,outcome=o,lift=int(o=='success'))
                 for m in ['grip','open']
@@ -193,6 +237,24 @@ class Checks(unittest.TestCase):
 
 @unittest.skipUnless((CACHE/'assets.json').exists(),'run train.gazebo.assets first')
 class PinnedModels(unittest.TestCase):
+    def test_opposed_transfer_and_controls(self):
+        with TemporaryDirectory() as tmp:
+            lib = compile_trace(tmp)
+            for name in (BOARD,BLOCKS):
+                meta = load(name)[0]
+                before,_ = trials(meta,lib,984211,1,CACHE,overhead=True)
+                after,control = trials(meta,lib,984211,1,CACHE)
+                self.assertNotEqual(before['outcome'],'success')
+                self.assertEqual(after['outcome'],'success')
+                self.assertEqual(after['close_touching'],'L0 R1')
+                self.assertEqual(control['lift'],0)
+                self.assertNotEqual(control['outcome'],'success')
+            with patch('train.gazebo.opposed.clear',return_value=False):
+                rows = trials(meta,lib,984211,1,CACHE)
+            self.assertEqual(rows[0]['outcome'],'no_side_plan')
+            self.assertEqual(summarize(rows)['simulated_cycle_seconds'],CYCLE)
+            self.assertEqual(summarize(rows)['executed_controls'],0)
+
     def test_geometry_and_inertia(self):
         manifest = json.loads((CACHE/'assets.json').read_text())
         self.assertEqual(manifest['source'],PIN)
