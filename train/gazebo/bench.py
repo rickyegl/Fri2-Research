@@ -277,6 +277,7 @@ def summarize(rows):
                 outcomes=dict(outcomes),lifts=sum(r['lift'] for r in grip),
                 simulated_cycle_seconds=round(seconds,6),correct_per_sim_min=60*hits/seconds,
                 executed_controls=len(controls),open_lifts=sum(r['lift'] for r in controls),
+                open_collisions=sum(r['outcome']=='collision' for r in controls),
                 open_successes=sum(r['outcome']=='success' for r in controls))
 
 
@@ -288,7 +289,7 @@ def main():
     p.add_argument('--cache',type=Path,default=CACHE)
     p.add_argument('--out',type=Path,default=Path('local/gazebo-test'))
     variant = p.add_mutually_exclusive_group()
-    variant.add_argument('--overhead',action='store_true',help='disable opposed side entry on blocks and peg board')
+    variant.add_argument('--overhead',action='store_true',help='disable opposed side entry on blocks, peg board and skillet')
     variant.add_argument('--fixed-angle',action='store_true',help='use the previous fixed wrist angle and section')
     variant.add_argument('--effort',action='store_true',help='check simulated motor effort before lifting')
     variant.add_argument('--previous',action='store_true',help='use the rim improvements without cross-section grasps')

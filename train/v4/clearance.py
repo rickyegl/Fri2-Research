@@ -16,14 +16,16 @@ def robot():
     return m,group
 
 
-def clear(*segments):
-    """Reject interarm contacts within the planning margin at 20 ms intervals."""
+def clear(*segments,check_self=False):
+    """Check inter-arm and optionally same-arm clearance every 20 ms."""
     m,group = robot()
     d = mj.MjData(m)
     for q in segments:
         for i in range(0,len(q)+10,10):
             d.qpos[:] = q[min(i,len(q)-1)]
             mj.mj_fwdPosition(m,d)
-            if any(group[g1]*group[g2]==2 for g1,g2 in d.contact.geom):
-                return False
+            for g1,g2 in d.contact.geom:
+                a,b = group[g1],group[g2]
+                if a and b and (check_self or a!=b):
+                    return False
     return True

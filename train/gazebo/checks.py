@@ -14,7 +14,7 @@ from sim.trial import CYCLE
 from warpbench.native import compile_trace
 from .assets import CACHE, PIN, load_stl
 from .effort import adjustment, INCREMENT
-from .opposed import BOARD, BLOCKS
+from .opposed import BOARD, BLOCKS, SKILLET, skillet_fit
 from .pinch import pinch
 from .bench import closure, execute, cross_section, perceive, plan, plan_pair, summarize, trials
 from .world import cavity, load, model, reset, scenario
@@ -183,6 +183,35 @@ class Checks(unittest.TestCase):
             self.assertGreater(control.path[:,6:8].sum(1).min(),.04)
             self.assertEqual(plan_pair((obj,0.),xyz,0,fixed_angle=True)[0].strategy,'single')
 
+    def test_skillet_rotates_load_and_destination_with_handle(self):
+        center = np.array([.40,-.20])
+        angle = np.linspace(0,2*np.pi,96,endpoint=False)
+        rim = np.column_stack((center+.132*np.column_stack((np.cos(angle),np.sin(angle))),
+                               np.full(len(angle),.04)))
+        for yaw in (0.,1.,-2.6):
+            along = np.array([np.cos(yaw),np.sin(yaw)])
+            across = np.array([-along[1],along[0]])
+            handle = np.column_stack((center+np.linspace(.17,.29,48)[:,None]*along,
+                                      np.full(48,.08)))
+            xyz = np.vstack((rim,handle))
+            obj,_ = perceive(SKILLET,(.41,-.06),xyz)
+            pan,heading,mass = skillet_fit(obj,xyz)
+            np.testing.assert_allclose(pan.xy,center,atol=1e-8)
+            self.assertAlmostEqual(heading,yaw)
+            np.testing.assert_allclose(mass,.024*along+.022*across)
+            np.testing.assert_allclose(pan.goal+.083*along-.014*across,obj.goal)
+
+    def test_skillet_requires_a_round_body_and_one_visible_handle(self):
+        theta = np.linspace(0,2*np.pi,64,endpoint=False)
+        rim = np.column_stack((.132*np.cos(theta),.132*np.sin(theta),np.full(64,.04)))
+        handle = np.column_stack((np.linspace(.17,.29,32),np.zeros(32),np.full(32,.08)))
+        obj, _ = perceive(SKILLET,(.41,-.06),np.vstack((rim,handle)))
+        for bad in (rim,handle,np.vstack((rim[:30],handle)),np.vstack((rim,handle[:10])),
+                    np.vstack((rim,handle,handle[:,[1,0,2]])),
+                    np.vstack((rim*[1,0,1],handle)),np.vstack((rim*.6,handle)),
+                    np.vstack((rim,handle,[np.nan,0.,.07]))):
+            self.assertFalse(plan_pair((obj,0.),bad,0))
+
     def test_opposed_entry_and_translation(self):
         from sim.scene import build, sample
         from train.grip.env import END
@@ -232,6 +261,10 @@ class Checks(unittest.TestCase):
         r = summarize(rows)
         self.assertEqual((r['requests'],r['misses'],r['executed_controls']),(2,1,1))
         self.assertEqual((r['open_lifts'],r['open_successes']),(1,1))
+        self.assertEqual(r['open_collisions'],0)
+        rows[-1].update(outcome='collision',lift=0)
+        self.assertEqual(summarize(rows)['open_collisions'],1)
+        self.assertEqual(summarize(rows)['outcomes'],r['outcomes'])
         self.assertAlmostEqual(r['correct_per_sim_min'],60/(2*CYCLE))
 
 
@@ -240,7 +273,7 @@ class PinnedModels(unittest.TestCase):
     def test_opposed_transfer_and_controls(self):
         with TemporaryDirectory() as tmp:
             lib = compile_trace(tmp)
-            for name in (BOARD,BLOCKS):
+            for name in (BOARD,BLOCKS,SKILLET):
                 meta = load(name)[0]
                 before,_ = trials(meta,lib,984211,1,CACHE,overhead=True)
                 after,control = trials(meta,lib,984211,1,CACHE)
@@ -254,6 +287,32 @@ class PinnedModels(unittest.TestCase):
             self.assertEqual(rows[0]['outcome'],'no_side_plan')
             self.assertEqual(summarize(rows)['simulated_cycle_seconds'],CYCLE)
             self.assertEqual(summarize(rows)['executed_controls'],0)
+
+    def test_skillet_avoids_folded_arm_before_first_attempt(self):
+        from train.plates.depth import scan, cloud
+        from train.v4.clearance import clear
+
+        asset = load(SKILLET)
+        seed,index = 987612,25
+        items,j = scenario(asset[0],seed,index)
+        m = model(asset,items,j)
+        reset(m,items,j)
+        item = items[j]
+        xyz = cloud(scan(m,j,'1080p',half_zone=.405),'1080p',seed,index,stream=j)
+        obs = perceive(item.name,item.goal,xyz)
+        # The first reachable angle keeps the two arms apart but folds
+        # the right wrist into the upper links of the same arm.
+        with patch('train.gazebo.opposed.clear',return_value=True):
+            first,control = plan_pair(obs,xyz,j)
+        self.assertTrue(clear(first.path,control.path))
+        self.assertFalse(clear(first.path,control.path,check_self=True))
+        grip,opened = plan_pair(obs,xyz,j)
+        self.assertTrue(clear(grip.path,opened.path,check_self=True))
+        self.assertEqual(grip.owners,('','LR'))
+        with TemporaryDirectory() as tmp:
+            lib = compile_trace(tmp)
+            self.assertEqual(execute(lib,m,j,item,grip)['outcome'],'success')
+            self.assertFalse(execute(lib,m,j,item,opened)['lift'])
 
     def test_geometry_and_inertia(self):
         manifest = json.loads((CACHE/'assets.json').read_text())

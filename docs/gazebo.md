@@ -17,7 +17,7 @@ python -m train.gazebo.bench --seed 984213 --cases 32 --workers 3 \
   --only ycb_024_bowl ycb_029_plate ycb_053_mini_soccer_ball --out local/gazebo-extra
 ```
 
-Each run writes `trials.csv` and `summary.json` locally. Use a different output directory per run. Use `--overhead` to disable the new two-arm side entry, or `--previous` to reproduce the older controller from before the cross-section search. To reproduce the original dish ablation, use `--baseline`. That switch fixes the finger tip height at 8 mm on dishes, uses the original radial fit, pinches both kinds of rim and chooses the gripper by projected width alone. Any sustained lift or successful placement in a no-squeeze control exits with an error after saving the diagnostics. Check misses separately. Passing the control alone does not establish a perfect run.
+Each run writes `trials.csv` and `summary.json` locally. Use a different output directory per run. Use `--overhead` to disable the new two-arm side entry, or `--previous` to reproduce the older controller from before the cross-section search. To reproduce the original dish ablation, use `--baseline`. That switch fixes the finger tip height at 8 mm on dishes, uses the original radial fit, pinches both kinds of rim and chooses the gripper by projected width alone. Any sustained lift or successful placement in a no-squeeze control exits with an error after saving the diagnostics. The report counts collisions during these controls separately in `open_collisions`. A control still follows the carry and lowering path even if the object remains at pickup. This can cause contact when the object overlaps the destination. Check misses and collisions separately. Passing the lift control alone does not establish a perfect run.
 
 ## What is measured
 
@@ -27,18 +27,28 @@ Each run writes `trials.csv` and `summary.json` locally. Use a different output 
 - The native MuJoCo recorder follows the free body through lift, hold, carry, release and settling. A rim grasp requires all four pads, a clamp requires the assigned outside pad of each hand and a single grasp requires both pads. The existing score requires 90 mm of lift, at least 90% qualifying contact during hold and carry, and 250 ms stable on the table within 35 mm of the destination. Collision, joint limit, early release and stability checks still apply. Each reachable motion gets a separate matched trial with squeeze disabled.
 - Correct transfers per simulated minute divide first-attempt placements by all requested cycles, each charged 4.66 seconds including blocked requests. Controls are outside the denominator. This measures isolated manipulation. It excludes robot travel between scenes, image capture, inference and planning latency. It cannot predict Xavier throughput, full challenge points or a physical success rate.
 
-## Two-arm side entry for oversized rectangular objects
+## Two-arm side entry for oversized objects
 
-The Gazebo planner uses opposing exterior pads for the nine-hole peg board and colored wood blocks A. Both wrists point down. The arms start on opposite sides at pickup height and move horizontally toward the object. The first 20 mm of motion leaves 12 mm of nominal clearance on each side. During closure the arms move inward together. The jaw opening stays at 80 mm unless the optional effort check adds a correction. The CSV strategy remains `clamp`, with contacts required on L0 and R1.
+The Gazebo planner uses opposing exterior pads for the nine-hole peg board, colored wood blocks A and skillet. Both wrists point down. The arms start on opposite sides at pickup height and move horizontally toward the object. The first 20 mm of motion leaves 12 mm of nominal clearance on each side. During closure the arms move inward together. The commanded jaw opening stays at 60 mm for the skillet and 80 mm for the rectangular objects unless the optional effort check adds a correction. The CSV strategy remains `clamp`, with contacts required on L0 and R1.
 
-This extends the [opposed motion experiment](https://github.com/rickyegl/Fri2-Research/blob/993029d/train/gazebo/lateral.py) with a measured span and contact location. The planner fits a rectangle to the noisy stereo points and shifts both pads along the chosen edges toward the centroid of the top 8 mm of visible surface. The shift is capped at half a pad width (14 mm) and follows the object through placement. This helps balance an asymmetric top surface. A partial view can bias the estimate.
+This extends the [opposed motion experiment](https://github.com/rickyegl/Fri2-Research/blob/993029d/train/gazebo/lateral.py) with a measured span and contact location. For the board and blocks, the planner fits a rectangle to the noisy stereo points and shifts both pads along the chosen edges toward the centroid of the top 8 mm of visible surface. The shift is capped at half a pad width (14 mm) and follows the object through placement. This helps balance an asymmetric top surface. A partial view can bias the estimate.
 
-The planner tries the face normal closest to the line between the bases first. It checks reach and samples inter-arm clearance every 20 ms on the active and no-squeeze paths. If that fails, it checks the perpendicular pair before motion. A missing or incompatible fit, insufficient top points or two infeasible choices count as a miss. There is no simulated retry. This screen cannot guarantee clearance during loaded motion. The side approach assumes clear space beside the object at the start of the cycle and excludes travel into that starting pose.
+For these rectangular objects the planner tries the face normal closest to the line between the bases first, then the perpendicular pair.
+
+### Skillet
+
+A rectangle around both the handle and the pan can put one pad in empty space. For `ycb_027_skillet`, the planner fits the low silhouette below 54 mm to a circle with a nominal radius of 132 mm. It requires rim points around the center and estimates handle direction from the raised points beyond a 160 mm radius. A missing handle, a broad scatter of handle points or a rim seen only on one side of the center blocks the attempt.
+
+The planner rotates two model-specific offsets with the observed handle. One maps the requested object destination to the pan center. The other estimates the center of mass so the line between the pads can pass through the estimated load. The grip uses a nominal 261 mm contact span and tries up to five diagonal orientations relative to the handle. These assumptions come from the pinned skillet geometry and inertia. They require a known upright, empty skillet with the correct label and segmentation. They do not generalize to arbitrary cookware or contents.
+
+### Clearance and comparison
+
+For all three objects, the planner checks reach and samples both inter-arm and same-arm clearance every 20 ms on the active and no-squeeze paths. It selects the first feasible pair before execution, without consulting the simulated outcome. Missing evidence or no feasible angle counts as a miss. There is no simulated retry. This screen cannot guarantee clearance during loaded motion. The side approach assumes clear space beside the object at the start of the cycle and excludes travel into that starting pose.
 
 Compare the two approaches on matching scenes with the pinned cache installed.
 
 ```bash
-models=(ycb_070-a_colored_wood_blocks ycb_071_nine_hole_peg_test)
+models=(ycb_070-a_colored_wood_blocks ycb_071_nine_hole_peg_test ycb_027_skillet)
 python -m train.gazebo.bench --seed 987431 --cases 32 --only "${models[@]}" --overhead --out local/overhead-test
 python -m train.gazebo.bench --seed 987431 --cases 32 --only "${models[@]}" --out local/opposed-test
 ```
