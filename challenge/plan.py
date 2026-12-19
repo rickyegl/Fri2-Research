@@ -1,5 +1,6 @@
 """Offline dual xArm 6 task scheduler and run auditor. Python 3.8+, standard library."""
 from functools import lru_cache
+from typing import Callable, NamedTuple, Optional
 from pathlib import Path
 from math import exp, isfinite, log
 import argparse, json, sys
@@ -31,7 +32,7 @@ def route_risk(route):
     return -log(chance)
 
 
-def reliable_path(options, start, budget):
+def reliable_frontier(options, budget):
     """Keep the fastest path at each non-dominated risk from a scheduler state."""
     @lru_cache(None)
     def visit(done, station):
@@ -56,16 +57,48 @@ def reliable_path(options, start, budget):
                 best_risk = candidate[1]
         return tuple(frontier)
 
-    feasible = visit(0,start)
-    if not feasible:
-        return None
-    seconds,_,path = min(feasible,key=lambda item: (item[1],item[0]))
-    return seconds,path
+    return visit
 
 
-def solve(d, arms=2, demo=False):
+def best_fit(frontier, seconds):
+    # The frontier is ordered by increasing time and strictly decreasing risk.
+    for duration,_,path in reversed(frontier):
+        if duration<=seconds:
+            return duration,path
+    return None
+
+
+def reliable_path(options, start, budget):
+    """Return the best complete itinerary within a fixed budget."""
+    return best_fit(reliable_frontier(options,budget)(0,start),budget)
+
+
+class Course(NamedTuple):
+    seconds: float
+    order: tuple
+    preflight: tuple
+    frontier: Optional[Callable] = None
+
+    def continuation(self,done,station,seconds_left):
+        """Choose a cached suffix at a verified empty-handed boundary."""
+        choices = self.frontier(done,station)
+        check(choices,'no continuation from current station')
+        choice = best_fit(choices,seconds_left)
+        if choice is not None:
+            return choice
+        # Preserve as much of the course as possible when behind schedule.
+        # The dispatcher separately enforces the deadline for each action.
+        seconds,_,path = choices[0]
+        return seconds,path
+
+
+def prepare(d, arms=2, demo=False):
+    """Compile the initial itinerary and optional alternatives before entry."""
     selection = d.get('selection','fastest')
     check(selection in ('fastest','reliable'),'unknown route selection')
+    adaptive = d.get('adaptive',False)
+    check(type(adaptive) is bool and (not adaptive or selection=='reliable'),
+          'adaptive must be boolean and requires reliable selection when enabled')
     entry = d['entry_seconds']
     check(positive(entry),'entry_seconds')
     if selection=='reliable':
@@ -117,12 +150,23 @@ def solve(d, arms=2, demo=False):
             check(at==route['start'] or positive(move),'travel time')
             yield bits,route,move,risk
 
+    def course(seconds,path,frontier=None):
+        names = (tuple(route['name'] for _,_,_,route,_ in routes) if adaptive
+                 else tuple(name for name,_,_ in path))
+        return Course(seconds+entry,path,names,frontier)
+
     if selection=='reliable':
-        result = reliable_path(options,d['entry_end'],budget-entry)
+        # A quicker entry can free time for a slower route. Cache every
+        # reachable suffix through the official deadline before starting.
+        visit = None
+        if adaptive:
+            visit = reliable_frontier(options,CHALLENGE_SECONDS)
+            result = best_fit(visit(0,d['entry_end']),budget-entry)
+        else:
+            result = reliable_path(options,d['entry_end'],budget-entry)
         if result is None:
             return None
-        seconds,path = result
-        return seconds+entry,path
+        return course(*result,frontier=visit)
 
     @lru_cache(None)
     def visit(done,at):
@@ -135,7 +179,14 @@ def solve(d, arms=2, demo=False):
         return best
     seconds,path=visit(0,d['entry_end'])
     if not isfinite(seconds): return None
-    return seconds+d['entry_seconds'],path
+    return course(seconds,path)
+
+
+def solve(d, arms=2, demo=False):
+    course = prepare(d,arms,demo)
+    if course is not None:
+        return course.seconds,course.order
+
 
 def audit(log):
     check(positive(log['elapsed_s']), 'elapsed_s')

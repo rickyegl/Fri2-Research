@@ -4,20 +4,21 @@ import json
 import math
 import time
 from pathlib import Path
-from .plan import solve,audit,TRANSFERS,ROOT,CHALLENGE_SECONDS,check
+from .plan import prepare,mask,audit,TRANSFERS,ROOT,CHALLENGE_SECONDS,check
 
 def run(data,driver,*,demo=False,limit=2,clock=time.monotonic):
     check(demo or data.get('measured') is True,'unmeasured station times')
     check(not demo or isinstance(driver,Scripted),'demo times cannot drive a robot')
-    solution=solve(data,limit,demo)
+    solution=prepare(data,limit,demo)
     check(solution is not None,'no complete itinerary')
-    total,order=solution
+    total,order=solution.seconds,solution.order
+    adaptive=solution.frontier is not None
     routes={r['name']:r for r in data['routes']}
     log=dict(attempts=[],incident_free=False,referee_points=None,estimated_s=total,
              synthetic=demo,history=[])
     if not demo:
         check(total<=CHALLENGE_SECONDS,'predicted timeout')
-        driver.preflight([routes[n] for n,_,_ in order])
+        driver.preflight([routes[n] for n in solution.preflight])
     start=clock()
     def remaining():
         t=CHALLENGE_SECONDS-(clock()-start)
@@ -36,11 +37,32 @@ def run(data,driver,*,demo=False,limit=2,clock=time.monotonic):
     try:
         driver.enter(data['entry_end'],remaining())
         at=data['entry_end']
-        for name,move,duration in order:
+        done=0
+        if adaptive:
+            log['replans']=[]
+        while order:
+            if adaptive:
+                elapsed=clock()-start
+                check(math.isfinite(elapsed) and 0<=elapsed<CHALLENGE_SECONDS,'deadline exceeded')
+                budget=data.get('planning_budget_s',CHALLENGE_SECONDS)
+                seconds,path=solution.continuation(done,at,budget-elapsed)
+                if path!=order:
+                    log['replans'].append(dict(elapsed_s=elapsed,station=at,
+                        previous=[step[0] for step in order],selected=[step[0] for step in path],
+                        projected_finish_s=elapsed+seconds))
+                order=path
+            name,move,duration=order[0]
+            order=order[1:]
             route=routes[name]
-            if at!=route['start']: driver.navigate(at,route['start'],remaining())
+            if adaptive:
+                check(move+duration<=remaining(),'route would exceed deadline: '+name)
+            if at!=route['start']:
+                driver.navigate(at,route['start'],remaining())
+            action_budget=remaining()
+            if adaptive:
+                check(duration<=action_budget,'action would exceed deadline: '+name)
             try:
-                evidence=driver.perform(route,remaining())
+                evidence=driver.perform(route,action_budget)
             except Exception:
                 # Preserve any already verified item in an interrupted paired trip.
                 record(route,getattr(driver,'current_result',{}))
@@ -54,6 +76,7 @@ def run(data,driver,*,demo=False,limit=2,clock=time.monotonic):
             )
             log['history'].append(dict(name=name,elapsed_s=clock()-start))
             check(clean,'miss on '+name)
+            done |= mask(route['tasks'])
             at=route['end']
         check(clock()-start<=CHALLENGE_SECONDS,'deadline exceeded')
         log['incident_free']=True

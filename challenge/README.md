@@ -36,7 +36,7 @@ Only the first two commands use the included data directly. For the last two use
 2. Set entry_seconds to time spent reaching the first station and doing initial perception. For each route, time the whole action from its start station to its end station including loaded travel, object confirmation, placement, required announcements and return to a known empty-handed pose. Use conservative measured durations. Replace the two usable_jaw_mm limits in left, right order. Each jaw_mm entry is the required pre-opening with uncertainty margin for the corresponding letter in hands. A single task can use both hands. A paired trip must include all work for both objects.
 3. Populate requires and blocked_after with task IDs for layout constraints such as an obstructing cup. The planner assumes the table is cleared before breakfast, the rack is out for tableware, the rack is in before the door closes, and cereal is poured first. The example also schedules the tablet after pushing in the rack. Adjust that dependency for your machine. Validate every unloaded transit in each relevant appliance state. If an open door changes access, restrict routes or remodel the stations.
 4. Only mark a route validated after checking all motions, jaw limits, load, placement, collisions, transit and recovery on the actual layout. Set measured to true after replacing the example inputs. The planner trusts these flags. By default the exact search minimizes additive time across that finite set. The planner relies on the caller for geometry and route evidence. A missing full route is an explicit failure.
-5. Compare the selected plan against a full timed replay. If the table moves, an item shifts, or another arm is in the way, recheck the affected paths. The script plans from the start of a run. Online replanning from live state needs a robot integration.
+5. Compare the selected plan against a full timed replay. If the table moves, an item shifts, or another arm is in the way, recheck the affected paths. The default plan is fixed at entry. The optional timing adjustment below assumes each verified route ends at its declared station with both hands empty.
 
 ### Choose a route within a time budget
 
@@ -45,6 +45,16 @@ Set `"selection": "reliable"` at the top level of the timings file to enable rel
 Set `planning_budget_s` to leave a reserve for variation. It defaults to 420 seconds and includes entry, station travel and every required action. The planner selects the complete itinerary with the largest product of route success probabilities within that budget. It breaks probability ties with the shortest total time. The search keeps faster routes available when a slower, more reliable route would miss the deadline. The offline planner and full-run dispatcher use the same selection. An infeasible budget yields no complete route.
 
 The product is a planning estimate that assumes independent route outcomes. Shared factors such as layout or perception can make failures correlated. The estimate and the timed replay do not award referee points. Keep the existing attempt log and referee score for evaluation.
+
+### Adjust the route when ahead or behind schedule
+
+Set `"adaptive": true` alongside `"selection": "reliable"` to enable timing adjustments in the full-run dispatcher. Leave it off for a fixed itinerary. Before the clock starts, the planner caches alternatives by completed tasks and station. The driver must pass preflight for **every eligible route**, including alternatives outside the initial plan. All allowed empty-handed connections must be commissioned for the applicable appliance states. The dispatcher cannot detect a changed layout or choose a new grasp within a skill.
+
+After entry and each fully verified route, the dispatcher uses actual elapsed time to choose the most reliable remaining sequence that fits the planning budget. A quicker entry can make a slower, more reliable route feasible. A delay can instead favor a faster alternative. If no sequence still fits the target, it follows the fastest remaining sequence, using the reserve as needed. The initial plan must still fit the target.
+
+Before starting travel, the dispatcher checks that the next trip and its action are expected to finish by 420 seconds. It checks the action again after navigation. It stops if the next action cannot fit. Running late can still leave a partial course, and a missed or incomplete result still stops dispatch immediately. The planner does not retry tasks or optimize partial referee points. The log retains the initial `estimated_s`, records changes in `replans` with the station, elapsed time, old and new sequences and projected finish, and records executed routes in `history`.
+
+Run `python3 -m unittest -v tests.test_run.AdaptiveItinerary` for scripted delay comparisons, early arrivals, reserve use, preflight and stop behavior. The matched sweep adds a delay of zero through nine whole seconds to each action in turn, once per synthetic run. Their success probabilities rank choices only. They do not sample physical grasp failures.
 
 ### Make run.json from run_template.json
 
