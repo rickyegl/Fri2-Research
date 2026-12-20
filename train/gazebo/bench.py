@@ -289,7 +289,7 @@ def main():
     p.add_argument('--cache',type=Path,default=CACHE)
     p.add_argument('--out',type=Path,default=Path('local/gazebo-test'))
     variant = p.add_mutually_exclusive_group()
-    variant.add_argument('--overhead',action='store_true',help='disable opposed side entry on blocks, peg board and skillet')
+    variant.add_argument('--overhead',action='store_true',help='disable opposed side entry on blocks, peg board, sugar box and skillet')
     variant.add_argument('--fixed-angle',action='store_true',help='use the previous fixed wrist angle and section')
     variant.add_argument('--effort',action='store_true',help='check simulated motor effort before lifting')
     variant.add_argument('--previous',action='store_true',help='use the rim improvements without cross-section grasps')

@@ -27,13 +27,19 @@ Each run writes `trials.csv` and `summary.json` locally. Use a different output 
 - The native MuJoCo recorder follows the free body through lift, hold, carry, release and settling. A rim grasp requires all four pads, a clamp requires the assigned outside pad of each hand and a single grasp requires both pads. The existing score requires 90 mm of lift, at least 90% qualifying contact during hold and carry, and 250 ms stable on the table within 35 mm of the destination. Collision, joint limit, early release and stability checks still apply. Each reachable motion gets a separate matched trial with squeeze disabled.
 - Correct transfers per simulated minute divide first-attempt placements by all requested cycles, each charged 4.66 seconds including blocked requests. Controls are outside the denominator. This measures isolated manipulation. It excludes robot travel between scenes, image capture, inference and planning latency. It cannot predict Xavier throughput, full challenge points or a physical success rate.
 
-## Two-arm side entry for oversized objects
+## Two-arm side entry
 
-The Gazebo planner uses opposing exterior pads for the nine-hole peg board, colored wood blocks A and skillet. Both wrists point down. The arms start on opposite sides at pickup height and move horizontally toward the object. The first 20 mm of motion leaves 12 mm of nominal clearance on each side. During closure the arms move inward together. The commanded jaw opening stays at 60 mm for the skillet and 80 mm for the rectangular objects unless the optional effort check adds a correction. The CSV strategy remains `clamp`, with contacts required on L0 and R1.
+The Gazebo planner uses opposing exterior pads for the nine-hole peg board, colored wood blocks A, sugar box and skillet. Both wrists point down. The arms start on opposite sides at pickup height and move horizontally toward the object. The first 20 mm of motion leaves 12 mm of nominal clearance on each side. During closure the arms move inward together. The commanded jaw opening stays at 60 mm for the skillet, 70 mm for the sugar box and 80 mm for the board and blocks unless the optional effort check adds a correction. The CSV strategy remains `clamp`, with contacts required on L0 and R1.
 
 This extends the [opposed motion experiment](https://github.com/rickyegl/Fri2-Research/blob/993029d/train/gazebo/lateral.py) with a measured span and contact location. For the board and blocks, the planner fits a rectangle to the noisy stereo points and shifts both pads along the chosen edges toward the centroid of the top 8 mm of visible surface. The shift is capped at half a pad width (14 mm) and follows the object through placement. This helps balance an asymmetric top surface. A partial view can bias the estimate.
 
-For these rectangular objects the planner tries the face normal closest to the line between the bases first, then the perpendicular pair.
+For the board and blocks the planner tries the face normal closest to the line between the bases first, then the perpendicular pair.
+
+### Sugar box
+
+A single hand can lift `ycb_004_sugar_box` across its narrow dimension and still let it tip during carry. The two-arm planner fits an upright rectangle to the stereo cloud and presses on the short ends, using the measured long dimension for pad spacing. It accepts widths of 30–60 mm, lengths of 80–105 mm and heights of 160–190 mm, with strict bounds. The planner uses the known label and assumes an upright box.
+
+The finger tips start 90 mm above the table. Each arm commands 12 mm of travel past nominal first contact, with compliance in the simulated actuators. Both arms lift 145 mm. After release the hands rise 110 mm in place. This avoids sweeping an unused finger sideways through a box left at pickup in a no-squeeze control. Reach and arm clearance can rule out this end grasp at some positions and orientations. Use `--overhead` to compare the original single-hand grasp on identical scenes.
 
 ### Skillet
 
@@ -43,12 +49,12 @@ The planner rotates two model-specific offsets with the observed handle. One map
 
 ### Clearance and comparison
 
-For all three objects, the planner checks reach and samples both inter-arm and same-arm clearance every 20 ms on the active and no-squeeze paths. It selects the first feasible pair before execution, without consulting the simulated outcome. Missing evidence or no feasible angle counts as a miss. There is no simulated retry. This screen cannot guarantee clearance during loaded motion. The side approach assumes clear space beside the object at the start of the cycle and excludes travel into that starting pose.
+For all four objects, the planner checks reach and samples both inter-arm and same-arm clearance every 20 ms on the active and no-squeeze paths. It selects the first feasible pair before execution, without consulting the simulated outcome. Missing evidence or no feasible angle counts as a miss. There is no simulated retry. This screen cannot guarantee clearance during loaded motion. The side approach assumes clear space beside the object at the start of the cycle and excludes travel into that starting pose.
 
 Compare the two approaches on matching scenes with the pinned cache installed.
 
 ```bash
-models=(ycb_070-a_colored_wood_blocks ycb_071_nine_hole_peg_test ycb_027_skillet)
+models=(ycb_004_sugar_box ycb_070-a_colored_wood_blocks ycb_071_nine_hole_peg_test ycb_027_skillet)
 python -m train.gazebo.bench --seed 987431 --cases 32 --only "${models[@]}" --overhead --out local/overhead-test
 python -m train.gazebo.bench --seed 987431 --cases 32 --only "${models[@]}" --out local/opposed-test
 ```

@@ -14,7 +14,7 @@ from sim.trial import CYCLE
 from warpbench.native import compile_trace
 from .assets import CACHE, PIN, load_stl
 from .effort import adjustment, INCREMENT
-from .opposed import BOARD, BLOCKS, SKILLET, skillet_fit
+from .opposed import BOARD, BLOCKS, SKILLET, SUGAR, skillet_fit
 from .pinch import pinch
 from .bench import closure, execute, cross_section, perceive, plan, plan_pair, summarize, trials
 from .world import cavity, load, model, reset, scenario
@@ -244,6 +244,42 @@ class Checks(unittest.TestCase):
         old,_ = plan_pair((obj,0.),xyz,1,overhead=True)
         self.assertGreater(tips(old,'settle')[0,2],.14)
 
+    def test_sugar_clamps_measured_ends_and_retreats_vertically(self):
+        from sim.scene import build, sample
+        from train.grip.env import END
+
+        x,y = np.meshgrid(np.linspace(-.022,.022,8),np.linspace(-.045,.045,12))
+        c,s = np.cos(.3),np.sin(.3)
+        xyz = np.column_stack(((.4+c*x-s*y).ravel(),(.18+s*x+c*y).ravel(),np.full(x.size,.176)))
+        obs = perceive(SUGAR,(.42,.06),xyz)
+        obj,_ = obs
+        grip,control = plan_pair(obs,xyz,0)
+        self.assertEqual((grip.strategy,grip.owners),('clamp',('LR','')))
+        self.assertEqual(plan_pair(obs,xyz,0,overhead=True)[0].strategy,'single')
+        m = build([sample(11,0,s) for s in SIDES])
+        d = mj.MjData(m)
+
+        def tips(move,phase):
+            d.qpos[:16] = move.path[END[phase]-1]
+            mj.mj_forward(m,d)
+            return np.array([d.site(side+'tip').xpos for side in SIDES])
+
+        axis = np.array([-np.sin(obj.yaw),np.cos(obj.yaw)])
+        pickup = tips(grip,'close')
+        np.testing.assert_allclose(pickup.mean(0),[*obj.xy,.09],atol=1e-7)
+        # Centers include two 35 mm slides. The 12 mm exterior pad
+        # thickness and 12 mm commanded compression cancel on each end.
+        np.testing.assert_allclose(pickup[0,:2]-pickup[1,:2],axis*(obj.size[1]+.070),atol=1e-7)
+        np.testing.assert_allclose(tips(control,'close'),tips(grip,'descend'),atol=1e-7)
+        for move in (grip,control):
+            delta = tips(move,'retreat')-tips(move,'release')
+            np.testing.assert_allclose(delta,[[0.,0.,.110]]*2,atol=1e-7)
+        for size in ((.02,.09,.176),(.044,.07,.176),(.044,.09,.12)):
+            self.assertFalse(plan_pair((replace(obj,size=size),0.),xyz,0))
+        self.assertFalse(plan_pair(obs,xyz[:23],0))
+        xyz[0,2] = np.nan
+        self.assertFalse(plan_pair(obs,xyz,0))
+
     def test_opposed_rejects_missing_evidence_and_blocked_paths(self):
         obj = Item(BLOCKS,'box',(.134,.136,.163),0.,0.,(.4,.27),(.42,.06),.25,(0.,0.),0.)
         xyz = np.tile([.4,.27,.16],(32,1))
@@ -287,6 +323,28 @@ class PinnedModels(unittest.TestCase):
             self.assertEqual(rows[0]['outcome'],'no_side_plan')
             self.assertEqual(summarize(rows)['simulated_cycle_seconds'],CYCLE)
             self.assertEqual(summarize(rows)['executed_controls'],0)
+
+    def test_sugar_stable_placement_and_clear_empty_retreat(self):
+        from train.plates.depth import scan, cloud
+
+        asset = load(SUGAR)
+        seed,index = 947063,21
+        items,j = scenario(asset[0],seed,index)
+        m = model(asset,items,j)
+        reset(m,items,j)
+        item = items[j]
+        xyz = cloud(scan(m,j,'1080p',half_zone=.405),'1080p',seed,index,stream=j)
+        obs = perceive(item.name,item.goal,xyz)
+        old,_ = plan_pair(obs,xyz,j,overhead=True)
+        grip,control = plan_pair(obs,xyz,j)
+        with TemporaryDirectory() as tmp:
+            lib = compile_trace(tmp)
+            before = execute(lib,m,j,item,old)
+            after = execute(lib,m,j,item,grip)
+            empty = execute(lib,m,j,item,control)
+        self.assertEqual((before['lift'],before['outcome']),(1,'unstable_placement'))
+        self.assertEqual((after['close_touching'],after['outcome']),('L0 R1','success'))
+        self.assertEqual((empty['lift'],empty['outcome'],empty['collision']),(0,'no_lift',''))
 
     def test_skillet_avoids_folded_arm_before_first_attempt(self):
         from train.plates.depth import scan, cloud

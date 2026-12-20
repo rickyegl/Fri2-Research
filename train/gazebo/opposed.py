@@ -1,4 +1,4 @@
-"""Two-arm side entry for oversized objects in the Gazebo suite."""
+"""Two-arm side entry for selected objects in the Gazebo suite."""
 from dataclasses import replace
 
 import numpy as np
@@ -14,7 +14,8 @@ from train.v4.plan import Move
 BLOCKS = 'ycb_070-a_colored_wood_blocks'
 BOARD = 'ycb_071_nine_hole_peg_test'
 SKILLET = 'ycb_027_skillet'
-MODELS = frozenset((BLOCKS,BOARD,SKILLET))
+SUGAR = 'ycb_004_sugar_box'
+MODELS = frozenset((BLOCKS,BOARD,SKILLET,SUGAR))
 
 
 def skillet_fit(obj,xyz):
@@ -69,6 +70,8 @@ def _pair(obj,j,yaw,span,offset):
     """Adapt the research branch's opposed motion to the measured contact span."""
     if obj.name==SKILLET:
         height,lift,squeeze,gap = .013,.150,.022,.030
+    elif obj.name==SUGAR:
+        height,lift,squeeze,gap = .090,.145,.012,.035
     elif obj.name==BLOCKS:
         height,lift,squeeze,gap = obj.size[2]-.060,.175,.021,.040
     else:
@@ -78,7 +81,13 @@ def _pair(obj,j,yaw,span,offset):
     # Preserve the translation of the object when shifting the contact line.
     xy = start+offset+(np.asarray(obj.goal)-start)*ramp('carry')[:,None]
     z = height+lift*(ramp('lift')-ramp('lower'))+.002*ramp('lower')
-    entry = 1-ramp('descend')+ramp('retreat')
+    entry = 1-ramp('descend')
+    if obj.name==SUGAR:
+        # A lateral retreat can sweep the unused pad through a tall box
+        # left at pickup. Withdraw vertically after releasing the load.
+        z += .110*ramp('retreat')
+    else:
+        entry += ramp('retreat')
     owners = ('','LR') if j else ('LR','')
     moves = []
     for opened in (False,True):
@@ -108,6 +117,14 @@ def _candidates(obj,xyz):
             tangent = np.array([np.sin(yaw),-np.cos(yaw)])
             # Center the contact chord on the projected load.
             yield pan,yaw,.261,tangent*(mass@tangent)
+        return
+    if obj.name==SUGAR:
+        # The narrow faces are farther apart. Press on these ends to
+        # resist tipping during carry instead of pinching across the waist.
+        width,length,height = obj.size
+        if (len(xyz)>=24 and np.isfinite(xyz).all() and .030<width<.060
+                and .080<length<.105 and .160<height<.190):
+            yield obj,(obj.yaw+np.pi/2)%np.pi,length,np.zeros(2)
         return
     # These profiles assume a full, upright object larger than one jaw.
     # Reject a truncated outline or an incompatible measured height.
