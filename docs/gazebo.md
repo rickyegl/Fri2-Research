@@ -59,6 +59,19 @@ python -m train.gazebo.bench --seed 987431 --cases 32 --only "${models[@]}" --ov
 python -m train.gazebo.bench --seed 987431 --cases 32 --only "${models[@]}" --out local/opposed-test
 ```
 
+## Pinching the mug wall with one arm
+
+A rectangle around the entire mug includes the handle. That can shift a grasp away from the wall or put a finger too deep into the tapered base. For the known upright, empty `ycb_025_mug`, the planner fits a circle to the outer edge of the top 6 mm of stereo returns. It requires a measured radius between 42 and 50 mm and rim coverage with no angular gap above 90 degrees. Points beyond a 52 mm radius indicate handle direction. A missing or ambiguous handle or an incomplete fit counts as a `no_fit` miss.
+
+The source arm pinches the opposite wall at a nominal radius of 34 mm with its fingertips 35 mm above the table. The curved, tapered section between the simulated pads has an effective width of about 26 mm. The planner starts with a 49 mm opening to clear the inner taper and commands a 3 mm gap during closure. Contact limits actual closure. The no-squeeze control keeps the 49 mm opening throughout the same trajectory. The planner estimates the model origin 12 mm from the rim center toward the handle and preserves the offset from origin to grip during placement. These dimensions are specific to this mesh. The experiment assumes a known mask and label and leaves the second arm parked.
+
+Compare the original rectangle grasp with the `mug_wall` strategy on matching scenes.
+
+```bash
+python -m train.gazebo.bench --only ycb_025_mug --seed 511327 --cases 64 --fixed-angle --out local/mug-outline
+python -m train.gazebo.bench --only ycb_025_mug --seed 511327 --cases 64 --out local/mug-wall
+```
+
 ## Choosing the wrist angle from opposite edges
 
 The power drill, extra-large clamp, Duplo model G, scissors, adjustable wrench and hammer use an additional search before motion. The known model label selects the search and the maximum admissible section width. The search estimates the grasp from the segmented stereo points.

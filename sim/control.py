@@ -46,6 +46,10 @@ def targets(s,item,disable=False):
     dx=np.array([np.cos(yaw),np.sin(yaw)])*offset
     start=np.asarray(item.xy)+item.error+dx
     goal=np.asarray(item.goal)+dx
+    return vertical_path(s,start,goal,yaw,width,bottom,disable)
+
+def vertical_path(s,start,goal,yaw,width,bottom,disable=False):
+    """Vertical pinch through explicit pad midpoints at a given tip height."""
     pre=min(GAP[s],width+.023)
     pinch=max(.0005,width-.023)
     if disable:pinch=pre

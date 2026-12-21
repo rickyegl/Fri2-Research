@@ -11,9 +11,9 @@ from tempfile import TemporaryDirectory
 
 import mujoco as mj
 import numpy as np
-from scipy.spatial import ConvexHull
+from scipy.spatial import ConvexHull, QhullError
 
-from sim.control import targets
+from sim.control import targets, vertical_path
 from sim.scene import DT, GAP, Item, LIMITS, SIDES
 from sim.trial import CYCLE
 from train.depth.observe import circle, rectangle
@@ -106,8 +106,63 @@ def cross_section(obj,xyz,side):
                    size=(width,.030,height),kind='utensil' if height<.025 else 'box')
 
 
+MUG = 'ycb_025_mug'
+
+
+def mug_wall(obj,xyz):
+    """Locate a wall opposite the handle of the upright, empty YCB mug."""
+    if len(xyz)<24 or not np.isfinite(xyz).all() or not .073<obj.size[2]<.090:
+        return None
+    # The upper lip extends above the handle. Require a ring around the
+    # center, since a partial arc alone can give a plausible circle fit.
+    rim = xyz[xyz[:,2]>obj.size[2]-.006,:2]
+    if len(rim)<24:
+        return None
+    try:
+        edge = rim[ConvexHull(rim).vertices]
+    except QhullError:
+        return None
+    center = circle(edge)
+    delta = edge-center
+    radii = np.linalg.norm(delta,axis=1)
+    angles = np.sort(np.arctan2(delta[:,1],delta[:,0]))
+    if (len(edge)<12 or not .042<np.median(radii)<.050
+            or np.ptp(radii)>.010 or np.diff(np.r_[angles,angles[0]+2*np.pi]).max()>np.pi/2):
+        return None
+    xy = xyz[:,:2]-center
+    handle = xy[np.linalg.norm(xy,axis=1)>.052]
+    if len(handle)<12:
+        return None
+    direction = handle.mean(0)
+    length = np.linalg.norm(direction)
+    if not .054<length<.073:
+        return None
+    direction /= length
+    if np.any(handle@direction<.045):
+        return None
+    # Center the pads 34 mm from the rim center to clear the inner taper,
+    # and the requested body origin lies 12 mm toward the handle.
+    contact = center-.034*direction
+    origin = center+.012*direction
+    return contact,contact+(np.asarray(obj.goal)-origin),np.arctan2(-direction[1],-direction[0])
+
+
+def single_arm(j,active,strategy):
+    path = np.tile(np.r_[parked('L'),parked('R')],(len(PHASE),1))
+    path[:,8*j:8*j+8] = active
+    return Move(path,('',SIDES[j]) if j else (SIDES[j],''),strategy)
+
+
 def plan_pair(obs,xyz,j,baseline=False,previous=False,fixed_angle=False,overhead=False):
     if not baseline and not previous and obs[0].kind!='dish':
+        if not fixed_angle and obs[0].name==MUG:
+            wall = mug_wall(obs[0],xyz)
+            if wall is None:
+                return []
+            # The pads span a curved, tapered section of the collision mesh.
+            # Its effective width sets a 49 mm approach and 3 mm close command.
+            return [single_arm(j,vertical_path(SIDES[j],*wall,.026,.035,opened),'mug_wall')
+                    for opened in (False,True)]
         if not fixed_angle and not overhead and obs[0].name in opposed.MODELS:
             return opposed.opposed_pair(obs[0],xyz,j)
         local = None if fixed_angle else pinch(obs[0],xyz,SIDES[j])
@@ -153,9 +208,7 @@ def plan(obs,j,opened,baseline=False):
     elif obj.kind!='cup' and obj.size[0]>GAP[SIDES[j]]-.003:
         path,who,style = side_clamp(obj,opened),'LR','clamp'
     else:
-        who,style = SIDES[j],'single'
-        path = np.tile(np.r_[parked('L'),parked('R')],(len(PHASE),1))
-        path[:,8*j:8*j+8] = targets(who,obj,opened)
+        return single_arm(j,targets(SIDES[j],obj,opened),'single')
     return Move(path,(who,'') if not j else ('',who),style)
 
 
@@ -249,7 +302,7 @@ def trials(meta,lib,seed,cases,cache,baseline=False,previous=False,feedback=Fals
             if obs is not None:
                 try:
                     moves = plan_pair(obs,xyz,j,baseline,previous,fixed_angle,overhead)
-                    if not moves:
+                    if not moves and item.name in opposed.MODELS:
                         reason = 'no_side_plan'
                 except ValueError as e:
                     if str(e) not in ('outside vertical workspace','joint range'):

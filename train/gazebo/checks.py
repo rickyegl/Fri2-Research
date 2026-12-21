@@ -16,7 +16,7 @@ from .assets import CACHE, PIN, load_stl
 from .effort import adjustment, INCREMENT
 from .opposed import BOARD, BLOCKS, SKILLET, SUGAR, skillet_fit
 from .pinch import pinch
-from .bench import closure, execute, cross_section, perceive, plan, plan_pair, summarize, trials
+from .bench import MUG, mug_wall, closure, execute, cross_section, perceive, plan, plan_pair, summarize, trials
 from .world import cavity, load, model, reset, scenario
 
 
@@ -104,6 +104,44 @@ class Checks(unittest.TestCase):
         obj,_ = perceive('ycb_029_plate',(.4,.04),partial)
         np.testing.assert_allclose(obj.xy,[.4,.27],atol=.0015)
         self.assertAlmostEqual(obj.size[0],.20,delta=.002)
+
+    def test_mug_wall_tracks_handle_and_body_origin(self):
+        from train.grip.env import END
+        angles = np.linspace(0,2*np.pi,72,endpoint=False)
+        for j,turn in enumerate((.63,-2.5)):
+            center = np.array([.4,.27*(1-2*j)])
+            axis = np.array([np.cos(turn),np.sin(turn)])
+            rim = center+.046*np.column_stack((np.cos(angles),np.sin(angles)))
+            handle = center+np.linspace(.055,.069,18)[:,None]*axis
+            xyz = np.vstack((np.c_[rim,np.full(len(rim),.081)],
+                             np.c_[handle,np.full(len(handle),.05)]))
+            goal = (.43,.05*(1-2*j))
+            obs = perceive(MUG,goal,xyz)
+            start,end,yaw = mug_wall(obs[0],xyz)
+            np.testing.assert_allclose(start,center-.034*axis)
+            np.testing.assert_allclose(end,goal-.046*axis)
+            np.testing.assert_allclose([np.cos(yaw),np.sin(yaw)],-axis)
+            active,opened = plan_pair(obs,xyz,j)
+            self.assertEqual(active.strategy,'mug_wall')
+            self.assertEqual(active.owners[j],SIDES[j])
+            self.assertEqual(active.owners[1-j],'')
+            self.assertEqual(active.owners,opened.owners)
+            fingers = [8*j+6,8*j+7]
+            np.testing.assert_array_equal(np.delete(active.path,fingers,axis=1),
+                                          np.delete(opened.path,fingers,axis=1))
+            np.testing.assert_allclose(opened.path[:,fingers],.0245)
+            np.testing.assert_allclose(active.path[END['close']-1,fingers],.0015)
+            self.assertEqual(plan_pair(obs,xyz,j,fixed_angle=True)[0].strategy,'single')
+
+    def test_mug_rejects_incomplete_rim_or_ambiguous_handle(self):
+        a = np.linspace(0,2*np.pi,60,endpoint=False)
+        rim = np.column_stack((.046*np.cos(a),.046*np.sin(a),np.full(len(a),.081)))
+        handle = np.tile([.06,0.,.05],(16,1))
+        obs = perceive(MUG,(.4,.05),np.vstack((rim,handle)))
+        for points in (rim, np.vstack((rim[:32],handle)), np.tile(rim[0],(30,1)),
+                       np.vstack((rim,handle,handle*[-1,1,1])),
+                       np.vstack((rim,handle,[np.nan,0.,0.]))):
+            self.assertFalse(plan_pair(obs,points,0))
 
     def test_palm_clearance(self):
         obs = Item('ball','fruit',(.109,.112,.125),0.,0.,(.4,.27),(.4,.06),0.,(0.,0.),0.),0.
@@ -420,6 +458,32 @@ class PinnedModels(unittest.TestCase):
             lib = compile_trace(tmp)
             self.assertEqual(execute(lib,m,j,item,grip)['outcome'],'success')
             self.assertFalse(execute(lib,m,j,item,control)['lift'])
+
+    def test_mug_recovers_short_lifts_and_preserves_stable_release(self):
+        from train.plates.depth import scan, cloud
+        asset = load(MUG)
+        # The last scene released early with a narrow approach gap.
+        cases = [(984211,3,'no_lift'),(984211,4,'no_lift'),(511327,35,'success')]
+        with TemporaryDirectory() as tmp:
+            lib = compile_trace(tmp)
+            for seed,index,original in cases:
+                items,j = scenario(asset[0],seed,index)
+                m = model(asset,items,j)
+                reset(m,items,j)
+                item = items[j]
+                xyz = cloud(scan(m,j,'1080p',half_zone=.405),'1080p',seed,index,stream=j)
+                obs = perceive(item.name,item.goal,xyz)
+                old,_ = plan_pair(obs,xyz,j,fixed_angle=True)
+                grip,control = plan_pair(obs,xyz,j)
+                before = execute(lib,m,j,item,old)
+                after = execute(lib,m,j,item,grip)
+                empty = execute(lib,m,j,item,control)
+                self.assertEqual(before['outcome'],original)
+                self.assertEqual(after['outcome'],'success')
+                self.assertEqual(after['close_touching'],f'{SIDES[j]}0 {SIDES[j]}1')
+                self.assertEqual((empty['outcome'],empty['collision']),('no_lift',''))
+                self.assertEqual(empty['close_touching'],'none')
+                self.assertLess(empty['rise'],.01)
 
     def test_scissors_close_on_both_pads_before_lift(self):
         meta = load('ycb_037_scissors')[0]
